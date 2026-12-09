@@ -74,11 +74,6 @@ video {
   max-width: 100%;
 }
 
-audio {
-  width: 100%;
-  display: block;
-}
-
 .muted {
   color: var(--muted);
 }
@@ -269,13 +264,6 @@ a.card:active {
   aspect-ratio: 16 / 9; /* keeps the player proportioned at any width */
   border: 0;
   height: auto;
-}
-
-/* ---------- Audio page ---------- */
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
 }
 
 /* ---------- Q&A page ---------- */

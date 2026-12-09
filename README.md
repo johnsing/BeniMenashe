@@ -1,14 +1,14 @@
 # N-MENASHE
 
-Torah, zmanim, and community — a mobile-first web app. Daily prayer times as a live "train board," the full Tanakh as a bilingual reader, weekly parasha pages, curated video and audio teachings, and a community Q&A.
+Torah, zmanim, and community — a mobile-first web app. A multilingual community portal, daily prayer times as a live "train board," the full Tanakh as a bilingual reader, weekly parasha pages, curated video teachings, and a community Q&A.
 
 ## Features
 
+- **Portal** — the community home page with the full section map, in Thadou (default), Hebrew (RTL) and English.
 - **Zmanim Train** — daily zmanim (dawn → nightfall) on an animated transit-board: live clock, countdown pills, status indicators, and a location picker (Israeli cities + browser geolocation). On Fridays it shows **candle lighting**, on Saturdays **havdalah**, and the weekly **parasha** in the header.
 - **Library** — all 39 books of the Tanakh (Torah, Nevi'im, Ketuvim). Click a book → see all its chapters → read any chapter with **verse-by-verse Hebrew (RTL) + English**, powered by the free Sefaria API (no key required).
 - **Parashat** — weekly Torah portion pages, linked from the zmanim board.
 - **Videos** — curated Torah & holiday teachings (privacy-enhanced YouTube embeds).
-- **Audio** — shiurim with a persistent bottom **player bar** (keep listening while browsing).
 - **Q&A** — community question feed with detail pages.
 - Hebrew date in the header, computed locally via `@hebcal/core` (works offline).
 - Dark theme, mobile-first with a floating tab bar.
@@ -17,8 +17,9 @@ Torah, zmanim, and community — a mobile-first web app. Daily prayer times as a
 
 - Next.js 16 (App Router, Turbopack) · React 19 · TypeScript
 - Tailwind CSS v4 + CSS custom properties
+- next-intl (Thadou, Hebrew, English routing)
 - `@hebcal/core` (Hebrew dates) · Hebcal API (zmanim & shabbat times) · Sefaria API (biblical text)
-- zustand (audio player state) · framer-motion (animations) · react-icons
+- framer-motion (animations) · react-icons
 
 ## Getting Started
 
@@ -42,29 +43,30 @@ Open http://localhost:3000.
 
 ```javascript
 app/
-├── page.tsx                 # Home
-├── layout.tsx               # Root layout (nav, tab bar, providers)
-├── calendar/                # Zmanim Train timetable
-├── library/                 # Tanakh index → book → chapter reader
-│   ├── [book]/page.tsx      # Chapter list
-│   ├── [book]/[chapter]/    # Bilingual chapter reader (Sefaria API)
-│   └── parashat/            # Weekly parasha pages
-├── videos/                  # Video teachings
-├── audio/                   # Audio library + persistent player
-│   ├── AudioLibrary.tsx
-│   ├── tracks.ts
-│   └── player-store.ts      # zustand player state
-├── qa/                      # Community Q&A (+ [id] detail pages)
+├── [locale]/
+│   ├── layout.tsx            # Locale layout (header, tab bar, provider)
+│   ├── page.tsx              # Community portal home
+│   ├── [section]/            # Placeholder section pages
+│   ├── calendar/             # Zmanim Train timetable
+│   ├── library/              # Tanakh index → book → chapter reader
+│   │   ├── [book]/           # Chapter list
+│   │   ├── [book]/[chapter]/ # Bilingual chapter reader (Sefaria API)
+│   │   └── parashat/         # Weekly parasha pages
+│   ├── videos/               # Video teachings
+│   └── qa/                   # Community Q&A (+ [id] detail pages)
 ├── components/
-│   ├── Header/              # Nav, HebrewDate, TabBar
-│   ├── Zmanim/              # Transit board (app, header, stations)
-│   ├── icons/               # Animated WiFi status icon
-│   ├── audio/               # PlayerBar (global)
-│   └── providers/           # SmoothScroll (Lenis + GSAP)
+│   ├── Header/               # Brand, Hebrew date, locale switcher, tab bar
+│   ├── Zmanim/               # Transit board (app, header, stations)
+│   ├── icons/                # Animated WiFi status icon
+│   └── providers/            # SmoothScroll (Lenis + GSAP)
+├── data/                     # Shared data (books, parashat, Q&A seed)
 ├── lib/
-│   └── zmanim.ts            # Hebcal zmanim + shabbat API client
-├── data/                    # Shared data (books, parashat, Q&A seed)
-└── utils/                   # zmanimLocations, wifiStatus, sefaria
+│   └── zmanim.ts             # Hebcal zmanim + shabbat API client
+├── utils/                    # zmanimLocations, wifiStatus, sefaria
+└── globals.css
+i18n/                         # next-intl routing, navigation, request config
+messages/                     # td.json, he.json, en.json
+proxy.ts                      # Locale middleware
 ```
 
 ## Data Sources

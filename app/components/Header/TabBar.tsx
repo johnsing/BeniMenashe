@@ -5,7 +5,6 @@ import { Link, usePathname } from "@/i18n/navigation";
 import {
   FiBook,
   FiCalendar,
-  FiHeadphones,
   FiHome,
   FiMessageSquare,
   FiVideo,
@@ -15,7 +14,6 @@ const tabs = [
   { href: "/", key: "home", Icon: FiHome },
   { href: "/library", key: "library", Icon: FiBook },
   { href: "/videos", key: "videos", Icon: FiVideo },
-  { href: "/audio", key: "audio", Icon: FiHeadphones },
   { href: "/qa", key: "qa", Icon: FiMessageSquare },
   { href: "/calendar", key: "calendar", Icon: FiCalendar },
 ] as const;
