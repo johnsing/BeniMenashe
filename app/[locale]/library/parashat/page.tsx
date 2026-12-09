@@ -1,5 +1,5 @@
 // app/library/parashat/page.tsx — index of the 54 weekly portions
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
 import { PARASHIYOT } from "@/app/data/parashat-data";
 

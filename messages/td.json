@@ -1,0 +1,45 @@
+{
+  "Metadata": {
+    "title": "N-MENASHE",
+    "description": "Torah, thimjilna leh N-Menashe mipilte."
+  },
+  "Nav": {
+    "main": "Main",
+    "home": "IN",
+    "library": "LIBRARY",
+    "videos": "VIDEOS",
+    "audio": "AUDIO",
+    "qa": "Q&A",
+    "calendar": "CALENDAR"
+  },
+  "Portal": {
+    "title": "N-MENASHE",
+    "top": "MAIN",
+    "learning": "THIMJILNA",
+    "quick": "QUICK LINKS",
+    "history": "ISRAEL THUSIM",
+    "calendar": "CALENDAR",
+    "yeshiva": "YESHIVA THILGOUN",
+    "ask": "RAV HO DONAH NA",
+    "shiurim": "SHIURI TORAH",
+    "midrasha": "NUNEI TORAH LEH THIMJIL NA",
+    "yeshivaBoys": "TORAH & SEPAI JOP KHOMNA",
+    "scholarships": "THEMJIL NA LAMPANG",
+    "aliyah": "AHUNG THAHTA LAMTONA",
+    "soldiers": "SEPAI LUKHUH KISANNA",
+    "answers": "DAWNBUT",
+    "festivals": "FESTIVAL (KUT)",
+    "parasha": "HAPTA PARASHA",
+    "halakha": "HALAKHA",
+    "kids": "CHAPANG HO"
+  },
+  "Common": {
+    "loading": "Loading…",
+    "backHome": "BACK TO HOME",
+    "errorTitle": "Something went wrong",
+    "errorBody": "An unexpected error occurred.",
+    "tryAgain": "Try again",
+    "notFoundTitle": "404 — Page not found",
+    "notFoundBody": "The page you're looking for doesn't exist."
+  }
+}

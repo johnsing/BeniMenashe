@@ -7,7 +7,6 @@ Torah, zmanim, and community — a mobile-first web app. Daily prayer times as a
 - **Zmanim Train** — daily zmanim (dawn → nightfall) on an animated transit-board: live clock, countdown pills, status indicators, and a location picker (Israeli cities + browser geolocation). On Fridays it shows **candle lighting**, on Saturdays **havdalah**, and the weekly **parasha** in the header.
 - **Library** — all 39 books of the Tanakh (Torah, Nevi'im, Ketuvim). Click a book → see all its chapters → read any chapter with **verse-by-verse Hebrew (RTL) + English**, powered by the free Sefaria API (no key required).
 - **Parashat** — weekly Torah portion pages, linked from the zmanim board.
-- **Aliyah Reader** — read the parasha by aliyah.
 - **Videos** — curated Torah & holiday teachings (privacy-enhanced YouTube embeds).
 - **Audio** — shiurim with a persistent bottom **player bar** (keep listening while browsing).
 - **Q&A** — community question feed with detail pages.
@@ -47,11 +46,9 @@ app/
 ├── layout.tsx               # Root layout (nav, tab bar, providers)
 ├── calendar/                # Zmanim Train timetable
 ├── library/                 # Tanakh index → book → chapter reader
-│   ├── data.ts              # All 39 books (slugs, Sefaria names, chapter counts)
 │   ├── [book]/page.tsx      # Chapter list
 │   ├── [book]/[chapter]/    # Bilingual chapter reader (Sefaria API)
 │   └── parashat/            # Weekly parasha pages
-├── parashat/                # Parasha index
 ├── videos/                  # Video teachings
 ├── audio/                   # Audio library + persistent player
 │   ├── AudioLibrary.tsx
@@ -63,11 +60,11 @@ app/
 │   ├── Zmanim/              # Transit board (app, header, stations)
 │   ├── icons/               # Animated WiFi status icon
 │   ├── audio/               # PlayerBar (global)
-│   └── library/             # AliyahReader
+│   └── providers/           # SmoothScroll (Lenis + GSAP)
 ├── lib/
 │   └── zmanim.ts            # Hebcal zmanim + shabbat API client
-├── data/                    # Shared data (parashat, Q&A seed, etc.)
-└── utils/                   # zmanimLocations, wifiStatus, sefaria, ParashaThisWeek
+├── data/                    # Shared data (books, parashat, Q&A seed)
+└── utils/                   # zmanimLocations, wifiStatus, sefaria
 ```
 
 ## Data Sources

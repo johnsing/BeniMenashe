@@ -2,7 +2,7 @@
 "use client";
 
 import { use, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import {
   FiArrowLeft,
   FiArrowUp,
@@ -59,7 +59,7 @@ function publishQaChange() {
 export default function QuestionDetailPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ locale: string; id: string }>;
 }) {
   const { id } = use(params);
   const snapshot = useSyncExternalStore(

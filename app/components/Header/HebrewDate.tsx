@@ -9,7 +9,7 @@ export default function HebrewDate() {
   });
 
   return (
-    <span className="nav-date" lang="he">
+    <span className="nav-date" lang="he" dir="ltr">
       {date}
     </span>
   );

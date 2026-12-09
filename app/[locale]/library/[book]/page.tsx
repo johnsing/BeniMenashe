@@ -1,5 +1,5 @@
 // app/library/[book]/page.tsx — all chapters of one book
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { BOOKS, getBook } from "@/app/data/data";
@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ book: string }>;
+  params: Promise<{ locale: string; book: string }>;
 }): Promise<Metadata> {
   const { book: slug } = await params;
   const book = getBook(slug);
@@ -22,7 +22,7 @@ export async function generateMetadata({
 export default async function BookPage({
   params,
 }: {
-  params: Promise<{ book: string }>;
+  params: Promise<{ locale: string; book: string }>;
 }) {
   const { book: slug } = await params;
   const book = getBook(slug);

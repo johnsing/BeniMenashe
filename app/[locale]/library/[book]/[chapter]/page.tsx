@@ -1,13 +1,9 @@
-// app/library/parashat/[slug]/page.tsx — read a weekly portion (Hebrew only)
-// Fetches the portion's full range from the free Sefaria API, cached 24h.
-import Link from "next/link";
+// app/library/[book]/[chapter]/page.tsx — read one chapter, Hebrew only
+// Text comes from the free Sefaria API (no key required), cached 24h.
+import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import {
-  PARASHIYOT,
-  getParasha,
-  parashaIndex,
-} from "@/app/data/parashat-data";
+import { getBook } from "@/app/data/data";
 import { sanitizeSefariaHtml } from "@/app/utils/sefaria";
 import "@/app/library/css/reader.css";
 
@@ -19,7 +15,7 @@ interface SefariaResponse {
   error?: string;
 }
 
-/** Sefaria returns ranges nested by chapter → flatten to one verse list. */
+/** Normalize Sefaria's text shape (possibly nested by chapter) to flat verses. */
 function toVerses(data?: string[] | string[][]): string[] {
   if (!data) return [];
   if (typeof data === "string") return [data];
@@ -37,58 +33,53 @@ async function fetchText(ref: string) {
   return { hebrew: toVerses(data.he) };
 }
 
-// All 54 portions are generated at build time.
-export function generateStaticParams() {
-  return PARASHIYOT.map((p) => ({ slug: p.slug }));
-}
-
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; book: string; chapter: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
-  const parasha = getParasha(slug);
-  return { title: parasha ? parasha.name : "Parashat" };
+  const { book: slug, chapter } = await params;
+  const book = getBook(slug);
+  return { title: book ? `${book.name} ${chapter}` : "Library" };
 }
 
-export default async function ParashatReaderPage({
+export default async function ChapterPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; book: string; chapter: string }>;
 }) {
-  const { slug } = await params;
-  const parasha = getParasha(slug);
-  if (!parasha) notFound();
+  const { book: slug, chapter } = await params;
+  const book = getBook(slug);
+  const n = Number(chapter);
 
-  const content = await fetchText(parasha.ref);
+  if (!book || !Number.isInteger(n) || n < 1 || n > book.chapters) {
+    notFound();
+  }
+
+  const content = await fetchText(`${book.sefaria}.${n}`);
   const verses = content?.hebrew.length ?? 0;
 
-  const idx = parashaIndex(slug);
-  const prev = idx > 0 ? PARASHIYOT[idx - 1] : null;
-  const next =
-    idx >= 0 && idx < PARASHIYOT.length - 1 ? PARASHIYOT[idx + 1] : null;
+  const prev = n > 1 ? n - 1 : null;
+  const next = n < book.chapters ? n + 1 : null;
 
   return (
     <main className="container">
       <header className="hero">
         <p className="muted">
           <Link href="/library">Library</Link> /{" "}
-          <Link href="/library/parashat">Parashat</Link>
+          <Link href={`/library/${book.slug}`}>{book.name}</Link>
         </p>
         <h1>
-          <span className="parasha-he" lang="he">{parasha.hebrew}</span>{" "}
-          {parasha.name}
+          {book.name} {n}
         </h1>
-        <p className="muted">{parasha.range}</p>
       </header>
 
       {!content || verses === 0 ? (
         <div className="card">
           <p className="muted">
-            Couldn&apos;t load this portion right now.{" "}
+            Couldn&apos;t load this chapter right now.{" "}
             <a
-              href={`https://www.sefaria.org/${parasha.ref}`}
+              href={`https://www.sefaria.org/${book.sefaria}.${n}`}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -116,17 +107,17 @@ export default async function ParashatReaderPage({
 
       <nav className="reader-nav">
         {prev ? (
-          <Link className="btn" href={`/library/parashat/${prev.slug}`}>
-            ← {prev.name}
+          <Link className="btn" href={`/library/${book.slug}/${prev}`}>
+            ← Ch. {prev}
           </Link>
         ) : (
-          <Link className="btn" href="/library/parashat">
-            ← All portions
+          <Link className="btn" href={`/library/${book.slug}`}>
+            ← All chapters
           </Link>
         )}
         {next && (
-          <Link className="btn" href={`/library/parashat/${next.slug}`}>
-            {next.name} →
+          <Link className="btn" href={`/library/${book.slug}/${next}`}>
+            Ch. {next} →
           </Link>
         )}
       </nav>

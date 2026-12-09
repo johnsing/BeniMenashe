@@ -1,26 +1,31 @@
-// app/components/TabBar.tsx
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { FiBook, FiCalendar, FiHeadphones, FiHome, FiMessageSquare, FiVideo,  } from "react-icons/fi";
+import { useTranslations } from "next-intl";
+import { Link, usePathname } from "@/i18n/navigation";
+import {
+  FiBook,
+  FiCalendar,
+  FiHeadphones,
+  FiHome,
+  FiMessageSquare,
+  FiVideo,
+} from "react-icons/fi";
 
 const tabs = [
-  { href: "/", label: "Home", Icon: FiHome },
-  { href: "/library", label: "Library", Icon: FiBook },
-  { href: "/videos", label: "Videos", Icon: FiVideo },
-  { href: "/audio", label: "Audio", Icon: FiHeadphones },
-  { href: "/qa", label: "Q&A", Icon: FiMessageSquare },
-  { href: "/calendar", label: "Calendar", Icon: FiCalendar },
-];
+  { href: "/", key: "home", Icon: FiHome },
+  { href: "/library", key: "library", Icon: FiBook },
+  { href: "/videos", key: "videos", Icon: FiVideo },
+  { href: "/audio", key: "audio", Icon: FiHeadphones },
+  { href: "/qa", key: "qa", Icon: FiMessageSquare },
+  { href: "/calendar", key: "calendar", Icon: FiCalendar },
+] as const;
 
 export default function TabBar() {
-  // usePathname() tells us the current URL — reactively.
-  // Click a tab → URL changes → this re-renders → the active tab lights up.
+  const t = useTranslations("Nav");
   const pathname = usePathname();
 
   return (
-    <nav className="tabbar" aria-label="Main">
+    <nav className="tabbar" aria-label={t("main")}>
       {tabs.map((tab) => {
         const isActive =
           tab.href === "/"
@@ -32,8 +37,8 @@ export default function TabBar() {
             key={tab.href}
             href={tab.href}
             className={isActive ? "tabbar-item is-active" : "tabbar-item"}
-            aria-label={tab.label}
-            title={tab.label}
+            aria-label={t(tab.key)}
+            title={t(tab.key)}
           >
             <span className="tabbar-icon" aria-hidden="true">
               <tab.Icon />
