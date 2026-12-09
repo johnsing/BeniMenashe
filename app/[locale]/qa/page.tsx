@@ -218,7 +218,7 @@ export default function QAPage() {
                   <span className="qa-avatar" aria-hidden="true">
                     {q.avatar}
                   </span>
-                  <span>
+                  <span suppressHydrationWarning>
                     {q.author} · {relTime(q.createdAtTs)}
                   </span>
                   <span className="qa-stat">

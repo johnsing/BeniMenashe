@@ -201,7 +201,7 @@ export default function QuestionDetailPage({
             <span className="qa-avatar" aria-hidden="true">
               {question.avatar}
             </span>
-            <span>
+            <span suppressHydrationWarning>
               {question.author} · {relTime(question.createdAtTs)}
             </span>
             <span className="qa-stat">
@@ -232,7 +232,10 @@ export default function QuestionDetailPage({
                 <div className="qa-answer-body">
                   <div className="qa-answer-meta">
                     <strong>{a.author}</strong>
-                    <span className="muted"> · {relTime(a.createdAtTs)}</span>
+                    <span className="muted" suppressHydrationWarning>
+                      {" "}
+                      · {relTime(a.createdAtTs)}
+                    </span>
                   </div>
                   <p className="qa-answer-text">{a.body}</p>
                 </div>
