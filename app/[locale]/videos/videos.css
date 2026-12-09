@@ -1,0 +1,408 @@
+/* Privacy-enhanced video wall — posters, playlist, and click-to-load
+   youtube-nocookie.com playback. */
+
+.videos-page {
+  --videos-radius: 20px;
+  background:
+    radial-gradient(
+      60rem 34rem at 10% -10%,
+      rgb(245 197 24 / 0.1),
+      transparent 60%
+    ),
+    radial-gradient(
+      50rem 28rem at 100% 0%,
+      rgb(245 197 24 / 0.05),
+      transparent 55%
+    );
+  min-height: calc(100vh - 3.5rem);
+  padding: clamp(1.75rem, 4vw, 3.5rem) 0 4rem;
+}
+
+.videos-shell {
+  width: min(1100px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+/* ---------- Hero ---------- */
+.videos-hero {
+  max-width: 720px;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.videos-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.85rem;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.videos-kicker::before {
+  content: "";
+  width: 1.85rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+.videos-hero h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.videos-intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem);
+}
+
+/* ---------- Stage ---------- */
+.videos-stage {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .videos-stage {
+    grid-template-columns: minmax(0, 1.7fr) minmax(290px, 0.9fr);
+    gap: 1.5rem;
+  }
+}
+
+.videos-feature {
+  min-width: 0;
+}
+
+.videos-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--videos-radius);
+  background: #000;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.28);
+  isolation: isolate;
+}
+
+.videos-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #000;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.videos-poster-img {
+  object-fit: cover;
+  filter: saturate(0.95) brightness(0.82);
+  transform: scale(1.01);
+  transition:
+    transform 0.5s ease,
+    filter 0.5s ease;
+}
+
+.videos-poster:hover .videos-poster-img {
+  filter: saturate(1.05) brightness(0.92);
+  transform: scale(1.045);
+}
+
+.videos-poster-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.16) 52%),
+    radial-gradient(circle at 50% 50%, transparent 20%, rgb(0 0 0 / 0.32));
+}
+
+.videos-play {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(58px, 7vw, 78px);
+  aspect-ratio: 1;
+  padding-inline-start: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #111;
+  font-size: 1.55rem;
+  box-shadow: 0 12px 34px rgb(0 0 0 / 0.38);
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.videos-poster:hover .videos-play {
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.45);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.videos-poster-caption {
+  position: absolute;
+  z-index: 2;
+  inset-inline: clamp(1rem, 2.5vw, 1.75rem);
+  bottom: clamp(1rem, 2.5vw, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  text-align: start;
+  pointer-events: none;
+}
+
+.videos-poster-caption span {
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.videos-poster-caption strong {
+  max-width: 34ch;
+  font-size: clamp(0.95rem, 0.85rem + 0.5vw, 1.25rem);
+  line-height: 1.3;
+}
+
+.videos-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Selected video meta ---------- */
+.videos-feature-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1rem 0.25rem 0;
+}
+
+.videos-feature-meta > div {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.videos-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border: 1px solid rgb(245 197 24 / 0.35);
+  border-radius: 999px;
+  background: rgb(245 197 24 / 0.1);
+  color: var(--accent);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.videos-feature-meta h2 {
+  margin: 0.45rem 0 0.2rem;
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+  line-height: 1.25;
+}
+
+.videos-speaker {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.videos-desc {
+  flex: 1 1 260px;
+  max-width: 42ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* ---------- Playlist ---------- */
+.videos-playlist {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--videos-radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.videos-playlist-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.25rem 0.35rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.videos-count {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+
+.videos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-top: 0.6rem;
+}
+
+.videos-list-item {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.videos-list-item:hover {
+  background: var(--surface-hover);
+}
+
+.videos-list-item.is-active {
+  border-color: var(--border);
+  background: var(--surface-hover);
+}
+
+.videos-list-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #000;
+}
+
+.videos-list-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.82);
+  transition: filter 0.2s ease;
+}
+
+.videos-list-item:hover .videos-list-thumb img,
+.videos-list-item.is-active .videos-list-thumb img {
+  filter: brightness(1);
+}
+
+.videos-list-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.videos-list-copy small {
+  color: var(--accent);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.videos-list-copy strong {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.81rem;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.videos-list-copy > span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.69rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.videos-list-index {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.videos-list-item.is-active .videos-list-index {
+  background: var(--accent);
+  color: #111;
+}
+
+.videos-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0.85rem 0.3rem 0.1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+.videos-privacy svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--accent);
+}
+
+@media (max-width: 480px) {
+  .videos-list-item {
+    grid-template-columns: 80px minmax(0, 1fr) auto;
+    gap: 0.55rem;
+  }
+
+  .videos-list-copy strong {
+    font-size: 0.77rem;
+  }
+
+  .videos-poster-caption strong {
+    font-size: 0.9rem;
+  }
+}
