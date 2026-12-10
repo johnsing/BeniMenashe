@@ -200,23 +200,6 @@ a.card:active {
   flex-shrink: 0;
 }
 
-/* ---------- Library page ---------- */
-.book-section {
-  margin-bottom: 2.5rem;
-}
-
-.section-title {
-  font-size: 1.15rem;
-  margin-bottom: 0.75rem;
-}
-
-.book-card {
-  flex-direction: row-reverse;
-  align-items: flex-start;
-  gap: 0.15rem;
-  padding: 0.85rem 1rem;
-}
-
 /* ---------- Videos page ---------- */
 .video-embed {
   display: block;

@@ -70,6 +70,7 @@ app/
 └── icon.svg                  # App icon
 components/
 ├── Social/                   # Feed, posts, editor, profile, nav, auth UI
+├── Library/                  # Book browser, reader shell, chapter select
 ├── Zmanim/                   # Transit board (app, header, stations)
 ├── icons/                    # Animated WiFi status icon
 ├── providers/                # SmoothScroll (Lenis + GSAP)
@@ -81,11 +82,11 @@ lib/
 ├── auth.ts · community.ts · db.ts · seed.ts · password.ts · slug.ts
 ├── format.ts                 # Dates, initials, avatar hues
 ├── qa.ts                     # Q&A storage helpers
-├── sefaria.ts                # Sefaria HTML sanitizer
+├── sefaria.ts                # Sefaria API client + HTML sanitizer
 ├── wifiStatus.ts             # Zmanim board status logic
 ├── zmanim.ts                 # Hebcal API client + stations
 └── zmanimLocations.ts        # Preset cities + geolocation
-styles/                       # Global, reader, Q&A, videos, zmanim CSS
+styles/                       # Global, library, Q&A, videos, zmanim CSS
 i18n/                         # next-intl routing, navigation, request config
 messages/                     # td.json, he.json, en.json
 proxy.ts                      # Locale middleware

@@ -29,6 +29,12 @@ export default function SideNav({
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  // The library section contains Parashat, so only highlight one at a time.
+  const libraryActive =
+    pathname === "/library" ||
+    (pathname.startsWith("/library/") &&
+      !pathname.startsWith("/library/parashat"));
+
   return (
     <aside className="side-nav" aria-label={t("main")}>
       <nav className="side-group">
@@ -59,7 +65,7 @@ export default function SideNav({
         <p className="side-heading">{t("learn")}</p>
         <Link
           href="/library"
-          className={`side-link${isActive("/library") ? " is-active" : ""}`}
+          className={`side-link${libraryActive ? " is-active" : ""}`}
         >
           <FiBook aria-hidden="true" /> {t("library")}
         </Link>

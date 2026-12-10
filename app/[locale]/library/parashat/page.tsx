@@ -1,49 +1,101 @@
 // app/[locale]/library/parashat/page.tsx — index of the 54 weekly portions
-import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
+import { FiArrowRight } from "react-icons/fi";
+import { Link } from "@/i18n/navigation";
+import { getBook } from "@/content/books";
 import { PARASHIYOT } from "@/content/parashat";
 
-export const metadata: Metadata = { title: "Parashat" };
-
-const BOOK_LABELS: Record<string, string> = {
-  genesis: "Genesis",
-  exodus: "Exodus",
-  leviticus: "Leviticus",
-  numbers: "Numbers",
-  deuteronomy: "Deuteronomy",
+export const metadata: Metadata = {
+  title: "Parashat HaShavua",
+  description:
+    "The 54 weekly Torah portions, read in Hebrew with English translation from Sefaria.",
 };
 
+const BOOK_ORDER = [
+  "genesis",
+  "exodus",
+  "leviticus",
+  "numbers",
+  "deuteronomy",
+] as const;
+
 export default function ParashatIndexPage() {
-  const books = [...new Set(PARASHIYOT.map((p) => p.book))];
+  const groups = BOOK_ORDER.flatMap((slug) => {
+    const book = getBook(slug);
+    if (!book) return [];
+    return [
+      {
+        book,
+        portions: PARASHIYOT.filter((portion) => portion.book === slug),
+      },
+    ];
+  });
 
   return (
-    <main className="container">
-      <header className="hero">
-        <p className="muted">
-          <Link href="/library">Library</Link>
-        </p>
-        <h1>Parashat HaShavua</h1>
-      </header>
+    <>
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <Link href="/library">Library</Link>
+        <span aria-hidden="true">/</span>
+        <span>Parashat HaShavua</span>
+      </nav>
 
-      {books.map((book) => (
-        <section key={book} className="book-section mb-8">
-          <h2 className="section-title text-xl font-semibold mb-4">
-            {BOOK_LABELS[book] ?? book}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {PARASHIYOT.filter((p) => p.book === book).map((p) => (
+      <section className="lib-hero lib-hero-compact">
+        <div className="lib-hero-copy">
+          <p className="lib-kicker">פָּרָשַׁת הַשָּׁבוּעַ · Sefaria</p>
+          <h1>Parashat HaShavua</h1>
+          <p>
+            All 54 weekly portions across the five books of the Torah, in Hebrew
+            with the English translation.
+          </p>
+        </div>
+        <span className="lib-hero-mark" aria-hidden="true">
+          פרשת
+        </span>
+      </section>
+
+      {groups.map(({ book, portions }) => (
+        <section key={book.slug} className="lib-parasha-group">
+          <div className="lib-section-head">
+            <h2>
+              {book.name}{" "}
+              <span className="lib-section-he" lang="he" dir="rtl">
+                {book.hebrew}
+              </span>
+            </h2>
+            <span className="lib-count">
+              <bdi>
+                {portions.length}{" "}
+                {portions.length === 1 ? "portion" : "portions"}
+              </bdi>
+            </span>
+          </div>
+          <div className="lib-parasha-grid">
+            {portions.map((portion) => (
               <Link
-                key={p.slug}
-                href={`/library/parashat/${p.slug}`}
-                className="card book-card p-4 border rounded-lg hover:shadow-md transition-shadow flex flex-col justify-between"
+                key={portion.slug}
+                href={`/library/parashat/${portion.slug}`}
+                className="lib-parasha-card"
               >
-                <span className="parasha-he" lang="he">{p.hebrew}</span>
-                <strong>{p.name}</strong>
+                <span className="lib-parasha-he" lang="he" dir="rtl">
+                  {portion.hebrew}
+                </span>
+                <span className="lib-parasha-copy">
+                  <strong>{portion.name}</strong>
+                  <span className="muted">{portion.range}</span>
+                </span>
+                <FiArrowRight
+                  aria-hidden="true"
+                  className="dir-icon lib-parasha-arrow"
+                />
               </Link>
             ))}
           </div>
         </section>
       ))}
-    </main>
+
+      <Link href="/library" className="btn btn-ghost">
+        Back to the library
+      </Link>
+    </>
   );
 }

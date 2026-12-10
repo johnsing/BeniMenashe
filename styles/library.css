@@ -1,0 +1,729 @@
+/* styles/library.css — Tanakh library and Sefaria reader */
+
+.lib-page {
+  --lib-hebrew: "Times New Roman", "David", "FrankRuhlLibre", serif;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+/* ---------- Landing hero ---------- */
+.lib-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 1.6rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 55%),
+    linear-gradient(160deg, var(--surface), var(--bg));
+}
+
+.lib-hero-compact {
+  padding: 1.2rem 1.35rem;
+}
+
+.lib-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 52ch;
+}
+
+.lib-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--accent-strong);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.lib-hero h1 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem);
+  letter-spacing: -0.03em;
+}
+
+.lib-hero p {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.lib-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.1rem;
+}
+
+.lib-hero-mark {
+  position: absolute;
+  inset-inline-end: 1.2rem;
+  bottom: -2.2rem;
+  color: var(--fg);
+  font-family: var(--lib-hebrew);
+  font-size: clamp(6rem, 14vw, 9.5rem);
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.05;
+  pointer-events: none;
+  user-select: none;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+/* ---------- Book browser ---------- */
+.lib-browser {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.lib-browser-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.lib-browser-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.lib-count {
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.lib-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(280px, 100%);
+  padding: 0.48rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.lib-search:focus-within {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.lib-search svg {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.lib-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.lib-search input::placeholder {
+  color: var(--muted);
+}
+
+.lib-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.lib-tab {
+  padding: 0.38rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.79rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.lib-tab:hover {
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.lib-tab.is-active {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.lib-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 0.7rem;
+}
+
+.lib-book {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.lib-book:hover {
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--border));
+  background: var(--surface);
+  transform: translateY(-2px);
+}
+
+.lib-book-he {
+  color: var(--fg);
+  font-family: var(--lib-hebrew);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+  unicode-bidi: isolate;
+}
+
+.lib-book-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.lib-book-meta {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.71rem;
+}
+
+/* ---------- Book header ---------- */
+.lib-book-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 0% 100%, var(--accent-soft), transparent 55%),
+    var(--surface);
+}
+
+.lib-book-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 88px;
+  min-height: 88px;
+  padding: 0.45rem;
+  border-radius: 18px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-family: var(--lib-hebrew);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  unicode-bidi: isolate;
+}
+
+.lib-book-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.lib-book-copy h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 1.1rem + 1.3vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.lib-book-copy p {
+  margin: 0.15rem 0 0;
+  font-size: 0.84rem;
+}
+
+.lib-book-start {
+  margin-inline-start: auto;
+}
+
+.lib-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.lib-section-head h2 {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.lib-section-he {
+  color: var(--muted);
+  font-family: var(--lib-hebrew);
+  font-size: 1.05em;
+  font-weight: 400;
+  unicode-bidi: isolate;
+}
+
+.lib-section-link {
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-decoration: none;
+}
+
+.lib-section-link:hover {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+.lib-chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+  gap: 0.4rem;
+}
+
+.lib-chapter {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.lib-chapter:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+
+.lib-booknav,
+.lib-reader-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.lib-booknav .btn,
+.lib-reader-nav .btn {
+  max-width: 100%;
+}
+
+/* ---------- Reader header ---------- */
+.lib-reader-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem 1rem;
+}
+
+.lib-reader-head-copy {
+  min-width: 0;
+}
+
+.lib-reader-head h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 1.1rem + 1.3vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.lib-reader-head p {
+  margin: 0.2rem 0 0;
+  font-size: 0.83rem;
+}
+
+.lib-reader-he {
+  font-family: var(--lib-hebrew);
+  font-weight: 700;
+  unicode-bidi: isolate;
+}
+
+.lib-select-wrap {
+  flex-shrink: 0;
+}
+
+.lib-select {
+  padding: 0.48rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color-scheme: light dark;
+  cursor: pointer;
+}
+
+.lib-select:hover {
+  border-color: var(--muted);
+}
+
+/* ---------- Reader card ---------- */
+.lib-reader-shell {
+  --reader-he-size: 1.25rem;
+  --reader-en-size: 0.92rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.lib-reader-shell[data-size="sm"] {
+  --reader-he-size: 1.08rem;
+  --reader-en-size: 0.84rem;
+}
+
+.lib-reader-shell[data-size="lg"] {
+  --reader-he-size: 1.45rem;
+  --reader-en-size: 1rem;
+}
+
+.lib-toolbar {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  background: var(--surface);
+}
+
+.lib-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.lib-toolbar-label {
+  margin-inline-end: 0.25rem;
+  color: var(--muted);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.lib-toggle {
+  padding: 0.3rem 0.62rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.lib-toggle:hover {
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+
+.lib-toggle.is-active {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.lib-size {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+  direction: ltr;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lib-size:hover:not(:disabled) {
+  border-color: var(--muted);
+  color: var(--fg);
+}
+
+.lib-size:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.lib-size-large {
+  font-size: 0.9rem;
+}
+
+.lib-reader {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 1.25rem 1.1rem 1.5rem;
+}
+
+.lib-chapter-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.lib-chapter-title {
+  margin: 0;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lib-verse {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  column-gap: 0.5rem;
+  align-items: start;
+}
+
+.lib-verse-num {
+  padding-top: 0.38rem;
+  color: var(--accent-strong);
+  font-size: 0.66rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.lib-verse-he {
+  grid-column: 2;
+  margin: 0;
+  font-family: var(--lib-hebrew);
+  font-size: var(--reader-he-size);
+  line-height: 1.8;
+  text-align: start;
+  unicode-bidi: isolate;
+}
+
+.lib-verse-en {
+  grid-column: 2;
+  margin: 0.05rem 0 0;
+  color: var(--muted);
+  font-size: var(--reader-en-size);
+  line-height: 1.65;
+}
+
+.lib-reader-shell[data-lang="he"] .lib-verse-en {
+  display: none;
+}
+
+.lib-reader-shell[data-lang="en"] .lib-verse-he {
+  display: none;
+}
+
+.lib-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.8rem;
+  padding: 0.7rem 1.1rem 0.85rem;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 16px 16px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.67rem;
+  line-height: 1.5;
+}
+
+.lib-note a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lib-note a:hover {
+  color: var(--fg);
+}
+
+.lib-note svg {
+  font-size: 0.7em;
+}
+
+/* ---------- Parashat ---------- */
+.lib-parasha-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.lib-parasha-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  gap: 0.55rem;
+}
+
+.lib-parasha-card {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.lib-parasha-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--border));
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+
+.lib-parasha-he {
+  flex-shrink: 0;
+  min-width: 3.4rem;
+  color: var(--fg);
+  font-family: var(--lib-hebrew);
+  font-size: 1.08rem;
+  font-weight: 700;
+  text-align: center;
+  unicode-bidi: isolate;
+}
+
+.lib-parasha-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.lib-parasha-copy strong {
+  font-size: 0.86rem;
+}
+
+.lib-parasha-copy .muted {
+  margin-top: 0.1rem;
+  font-size: 0.7rem;
+}
+
+.lib-parasha-arrow {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 560px) {
+  .lib-hero {
+    padding: 1.2rem;
+  }
+
+  .lib-hero-mark {
+    inset-inline-end: -0.8rem;
+    font-size: 6rem;
+    opacity: 0.035;
+  }
+
+  .lib-browser-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lib-search {
+    width: 100%;
+  }
+
+  .lib-book-hero {
+    align-items: flex-start;
+  }
+
+  .lib-book-start {
+    width: 100%;
+    margin-inline-start: 0;
+  }
+
+  .lib-reader-head {
+    align-items: stretch;
+  }
+
+  .lib-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lib-toolbar-group {
+    width: 100%;
+  }
+
+  .lib-reader {
+    padding: 1rem 0.85rem 1.2rem;
+  }
+
+  .lib-verse {
+    grid-template-columns: 1.35rem minmax(0, 1fr);
+    column-gap: 0.35rem;
+  }
+
+  .lib-note {
+    padding-inline: 0.85rem;
+  }
+}
