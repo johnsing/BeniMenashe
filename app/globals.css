@@ -101,46 +101,6 @@ video {
   }
 }
 
-/* ---------- Header ---------- */
-.nav {
-  position: sticky; /* stays visible while scrolling */
-  top: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg);
-}
-
-.nav-brand {
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  color: var(--accent);
-  text-transform: uppercase;
-  text-decoration: none;
-  font-size: clamp(1rem, 0.9rem + 0.8vw, 1.25rem);
-  white-space: nowrap;
-}
-
-.nav-date {
-  flex: 1;
-  color: var(--muted);
-  font-size: 0.85rem;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-@media (max-width: 640px) {
-  .nav-date {
-    display: none;
-  }
-}
-
 /* ---------- Language switcher ---------- */
 .locale-switcher {
   display: flex;
@@ -335,89 +295,6 @@ a.card:active {
   gap: 1rem;
 }
 
-/* ---------- Bottom tab bar ---------- */
-.tabbar {
-  position: fixed; /* floats above content, stays on screen while scrolling */
-  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
-  left: 50%;
-  transform: translateX(-50%); /* centers it */
-  z-index: 20;
-
-  display: flex;
-  gap: 0.25rem;
-  padding: 0.4rem;
-  max-width: calc(100vw - 1.5rem);
-
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-
-  /* frosted glass — with graceful fallback for old browsers */
-  backdrop-filter: saturate(180%) blur(10px);
-  -webkit-backdrop-filter: saturate(180%) blur(10px);
-}
-
-@supports not (
-  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
-) {
-  .tabbar {
-    background: var(--bg); /* solid fallback, still fully usable */
-  }
-}
-
-.tabbar-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.15rem;
-  min-width: 44px; /* touch-friendly target */
-  min-height: 44px;
-  padding: 0.45rem 0.75rem;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.65rem;
-  transition:
-    background 0.15s ease,
-    color 0.15s ease;
-}
-
-.tabbar-item:hover {
-  background: var(--surface-hover);
-  color: var(--fg);
-}
-
-.tabbar-item.is-active {
-  background: var(--surface);
-  color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--border);
-}
-
-.tabbar-icon {
-  font-size: 1.1rem;
-  line-height: 1;
-}
-
-@media (max-width: 360px) {
-  .tabbar-item {
-    min-width: 40px;
-    padding: 0.5rem 0.55rem;
-  }
-}
-
-/* Push page content up so the bar never covers the footer */
-body {
-  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
-}
-
-@media (min-width: 1024px) {
-  /* on desktop the floating bar is small relative to the page; breathe a bit */
-  body {
-    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
-  }
-}
-
 /* ---------- Portal home ---------- */
 .portal {
   background:
@@ -437,18 +314,6 @@ body {
   display: grid;
   gap: 0.9rem;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-}
-
-.portal-columns {
-  display: grid;
-  gap: 1.25rem;
-  margin-top: 1.25rem;
-}
-
-.portal-group {
-  display: grid;
-  gap: 0.9rem;
-  align-content: start;
 }
 
 .portal-card {
@@ -2146,11 +2011,6 @@ a {
   box-shadow: none;
 }
 
-.explore-columns {
-  display: grid;
-  gap: 1.5rem;
-}
-
 /* ---------- Site footer ---------- */
 .site-footer {
   margin-top: 2rem;
@@ -2243,10 +2103,6 @@ a {
 
   .site-footer-note {
     grid-column: 1 / -1;
-  }
-
-  .explore-columns {
-    grid-template-columns: 1fr 1fr;
   }
 }
 

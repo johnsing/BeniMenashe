@@ -17,23 +17,6 @@ const TOP_ITEMS: PortalItem[] = [
   { key: "shiurim", href: "/videos" },
 ];
 
-const LEARNING_ITEMS: PortalItem[] = [
-  { key: "midrasha", href: "/midrasha" },
-  { key: "yeshivaBoys", href: "/yeshiva-boys" },
-  { key: "scholarships", href: "/scholarships" },
-  { key: "aliyah", href: "/aliyah" },
-  { key: "soldiers", href: "/soldiers" },
-];
-
-const QUICK_ITEMS: PortalItem[] = [
-  { key: "ask", href: "/qa" },
-  { key: "answers", href: "/qa" },
-  { key: "festivals", href: "/festivals" },
-  { key: "parasha", href: "/library/parashat" },
-  { key: "halakha", href: "/halakha" },
-  { key: "kids", href: "/kids" },
-];
-
 export async function generateMetadata({
   params,
 }: {
@@ -42,24 +25,6 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Social.explore" });
   return { title: t("title") };
-}
-
-function PortalCards({
-  items,
-  label,
-}: {
-  items: PortalItem[];
-  label: (key: string) => string;
-}) {
-  return (
-    <div className="portal-group">
-      {items.map((item) => (
-        <Link key={item.key} href={item.href} className="portal-card">
-          {label(item.key)}
-        </Link>
-      ))}
-    </div>
-  );
 }
 
 export default async function ExplorePage() {
@@ -90,18 +55,6 @@ export default async function ExplorePage() {
           ))}
         </div>
       </section>
-
-      <div className="explore-columns">
-        <section className="explore-block" aria-labelledby="explore-learning">
-          <h2 id="explore-learning">{t("learning")}</h2>
-          <PortalCards items={LEARNING_ITEMS} label={label} />
-        </section>
-
-        <section className="explore-block" aria-labelledby="explore-quick">
-          <h2 id="explore-quick">{t("quick")}</h2>
-          <PortalCards items={QUICK_ITEMS} label={label} />
-        </section>
-      </div>
     </SocialShell>
   );
 }

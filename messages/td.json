@@ -4,33 +4,15 @@
     "description": "Torah, thimjilna leh N-Menashe mipilte."
   },
   "Nav": {
-    "main": "Main",
-    "home": "IN",
-    "library": "LIBRARY",
-    "videos": "VIDEOS",
-    "qa": "Q&A",
-    "calendar": "CALENDAR"
+    "home": "IN"
   },
   "Portal": {
-    "title": "N-MENASHE",
     "top": "MAIN",
-    "learning": "THIMJILNA",
-    "quick": "QUICK LINKS",
     "history": "ISRAEL THUSIM",
     "calendar": "CALENDAR",
     "yeshiva": "YESHIVA THILGOUN",
     "ask": "RAV HO DONAH NA",
-    "shiurim": "SHIURI TORAH",
-    "midrasha": "NUNEI TORAH LEH THIMJIL NA",
-    "yeshivaBoys": "TORAH & SEPAI JOP KHOMNA",
-    "scholarships": "THEMJIL NA LAMPANG",
-    "aliyah": "AHUNG THAHTA LAMTONA",
-    "soldiers": "SEPAI LUKHUH KISANNA",
-    "answers": "DAWNBUT",
-    "festivals": "FESTIVAL (KUT)",
-    "parasha": "HAPTA PARASHA",
-    "halakha": "HALAKHA",
-    "kids": "CHAPANG HO"
+    "shiurim": "SHIURI TORAH"
   },
   "Common": {
     "loading": "Loading…",
@@ -222,10 +204,6 @@
     "explore": {
       "title": "Explore",
       "subtitle": "Thimjilna, community leh in lam tongna.",
-      "learning": "Thimjilna",
-      "community": "Community",
-      "quick": "Quick links",
-      "open": "Open",
       "tags": "Tags en in"
     },
     "footer": {

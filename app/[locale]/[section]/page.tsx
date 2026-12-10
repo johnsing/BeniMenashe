@@ -6,14 +6,6 @@ import { Link } from "@/i18n/navigation";
 const SECTIONS = {
   history: "history",
   yeshiva: "yeshiva",
-  midrasha: "midrasha",
-  "yeshiva-boys": "yeshivaBoys",
-  scholarships: "scholarships",
-  aliyah: "aliyah",
-  soldiers: "soldiers",
-  festivals: "festivals",
-  halakha: "halakha",
-  kids: "kids",
 } as const;
 
 type SectionSlug = keyof typeof SECTIONS;

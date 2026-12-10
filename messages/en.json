@@ -4,33 +4,15 @@
     "description": "Torah, learning and community — N-MENASHE."
   },
   "Nav": {
-    "main": "Main",
-    "home": "Home",
-    "library": "Library",
-    "videos": "Videos",
-    "qa": "Q&A",
-    "calendar": "Calendar"
+    "home": "Home"
   },
   "Portal": {
-    "title": "N-MENASHE",
     "top": "Main",
-    "learning": "Learning",
-    "quick": "Quick links",
     "history": "History of Israel",
     "calendar": "Calendar",
     "yeshiva": "Yeshiva in Ma'alot",
     "ask": "Ask the Rabbi",
-    "shiurim": "Torah lessons",
-    "midrasha": "Women's Midrasha",
-    "yeshivaBoys": "Boys' Yeshiva",
-    "scholarships": "Vocational scholarships",
-    "aliyah": "Welcoming Olim",
-    "soldiers": "Bnei Menashe soldiers",
-    "answers": "Previous answers",
-    "festivals": "Festivals",
-    "parasha": "Weekly Parasha",
-    "halakha": "Halakha",
-    "kids": "For children"
+    "shiurim": "Torah lessons"
   },
   "Common": {
     "loading": "Loading…",
@@ -222,10 +204,6 @@
     "explore": {
       "title": "Explore",
       "subtitle": "Learning, community and the road home.",
-      "learning": "Learning",
-      "community": "Community",
-      "quick": "Quick links",
-      "open": "Open",
       "tags": "Browse tags"
     },
     "footer": {

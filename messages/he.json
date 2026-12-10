@@ -4,33 +4,15 @@
     "description": "תורה, לימוד וקהילה — N-MENASHE."
   },
   "Nav": {
-    "main": "ניווט",
-    "home": "בית",
-    "library": "ספרייה",
-    "videos": "סרטונים",
-    "qa": "שאלות",
-    "calendar": "לוח"
+    "home": "בית"
   },
   "Portal": {
-    "title": "N-MENASHE",
     "top": "ראשי",
-    "learning": "לימוד",
-    "quick": "קישורים מהירים",
     "history": "היסטוריה של מדינת ישראל",
     "calendar": "זמני היום",
     "yeshiva": "הישיבה במעלות",
     "ask": "שאל את הרב",
-    "shiurim": "שיעורי תורה",
-    "midrasha": "מדרשה לבנות מנשה",
-    "yeshivaBoys": "ישיבה לבנים",
-    "scholarships": "מלגות ללימודי מקצוע",
-    "aliyah": "קבלת עולים",
-    "soldiers": "לוחמים בצה\"ל",
-    "answers": "תשובות לשאלות",
-    "festivals": "מועדים",
-    "parasha": "פרשת שבוע",
-    "halakha": "הלכה",
-    "kids": "לילדים"
+    "shiurim": "שיעורי תורה"
   },
   "Common": {
     "loading": "טוען…",
@@ -222,10 +204,6 @@
     "explore": {
       "title": "גילוי",
       "subtitle": "לימוד, קהילה והדרך הביתה.",
-      "learning": "לימוד",
-      "community": "קהילה",
-      "quick": "קישורים מהירים",
-      "open": "פתיחה",
       "tags": "עיון בתגיות"
     },
     "footer": {
