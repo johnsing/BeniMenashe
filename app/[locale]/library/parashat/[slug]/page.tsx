@@ -1,7 +1,7 @@
 // app/[locale]/library/parashat/[slug]/page.tsx — bilingual weekly portion reader
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { FiArrowLeft, FiArrowRight, FiExternalLink } from "react-icons/fi";
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { Link } from "@/i18n/navigation";
 import { getBook } from "@/content/books";
 import {
@@ -9,10 +9,7 @@ import {
   getParasha,
   parashaIndex,
 } from "@/content/parashat";
-import { getSefariaText, parseStart } from "@/lib/sefaria";
-import ReaderShell from "@/components/Library/ReaderShell";
-import ReaderText from "@/components/Library/ReaderText";
-import SefariaNote from "@/components/Library/SefariaNote";
+import ParashaReader from "@/components/Library/ParashaReader";
 
 export const revalidate = 86400;
 
@@ -45,20 +42,12 @@ export default async function ParashatReaderPage({
   const portion = getParasha(slug);
   if (!portion) notFound();
 
-  const start = parseStart(portion.ref);
-  const text = await getSefariaText(portion.ref, start.chapter, start.verse);
-  const verseCount =
-    text?.chapters.reduce((sum, item) => sum + item.verses.length, 0) ?? 0;
-
   const index = parashaIndex(slug);
   const previous = index > 0 ? PARASHIYOT[index - 1] : null;
   const next =
     index >= 0 && index < PARASHIYOT.length - 1 ? PARASHIYOT[index + 1] : null;
 
   const book = getBook(portion.book);
-  const sefariaHref = `https://www.sefaria.org/${encodeURIComponent(
-    portion.ref,
-  )}`;
 
   return (
     <>
@@ -70,47 +59,14 @@ export default async function ParashatReaderPage({
         <span>{portion.name}</span>
       </nav>
 
-      <header className="lib-reader-head">
-        <div className="lib-reader-head-copy">
-          <p className="lib-kicker">
-            Parashat HaShavua{book ? ` · ${book.name}` : ""}
-          </p>
-          <h1>
-            <span className="lib-reader-he" lang="he" dir="rtl">
-              {portion.hebrew}
-            </span>{" "}
-            {portion.name}
-          </h1>
-          <p className="muted">
-            {portion.range}
-            {verseCount > 0 ? ` · ${verseCount} verses` : ""}
-          </p>
-        </div>
-      </header>
-
-      {!text || verseCount === 0 ? (
-        <div className="empty-state">
-          <p>Couldn’t load this portion right now.</p>
-          <a
-            href={sefariaHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn"
-          >
-            Open on Sefaria
-            <FiExternalLink aria-hidden="true" />
-          </a>
-        </div>
-      ) : (
-        <ReaderShell
-          attribution={<SefariaNote text={text} href={sefariaHref} />}
-        >
-          <ReaderText
-            chapters={text.chapters}
-            bookName={book?.name ?? "Torah"}
-          />
-        </ReaderShell>
-      )}
+      <ParashaReader
+        name={portion.name}
+        hebrew={portion.hebrew}
+        sourceRef={portion.ref}
+        range={portion.range}
+        kicker={`Parashat HaShavua${book ? ` · ${book.name}` : ""}`}
+        bookName={book?.name ?? "Torah"}
+      />
 
       <nav className="lib-reader-nav" aria-label="Parasha navigation">
         {previous ? (
@@ -124,7 +80,7 @@ export default async function ParashatReaderPage({
         ) : (
           <Link className="btn" href="/library/parashat">
             <FiArrowLeft aria-hidden="true" className="dir-icon" />
-            All portions
+            This week
           </Link>
         )}
         {next ? (

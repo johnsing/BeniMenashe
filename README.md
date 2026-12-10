@@ -64,7 +64,7 @@ app/
 │   ├── library/              # Tanakh index → book → chapter reader
 │   │   ├── [book]/           # Chapter list
 │   │   ├── [book]/[chapter]/ # Bilingual chapter reader (Sefaria API)
-│   │   └── parashat/         # Weekly parasha pages
+│   │   └── parashat/         # This week's parasha (+ [slug] archive)
 │   ├── videos/               # Video teachings
 │   └── qa/                   # Community Q&A (+ [id] detail pages)
 └── icon.svg                  # App icon

@@ -151,3 +151,52 @@ export function parseStart(ref: string): { chapter: number; verse: number } {
   const verse = Number.parseInt((parts[2] ?? "1").split("-")[0], 10) || 1;
   return { chapter, verse };
 }
+
+export interface WeeklyParasha {
+  /** Sefaria ref, e.g. "Genesis.41.1-44.17" */
+  ref: string;
+  /** Transliterated name, e.g. "Miketz" */
+  name: string;
+  /** Hebrew name, e.g. "מקץ" */
+  hebrew: string;
+  /** Human-readable range, e.g. "Genesis 41:1-44:17" */
+  range: string;
+}
+
+interface SefariaCalendarItem {
+  title?: string | { en?: string; he?: string };
+  displayValue?: { en?: string; he?: string };
+  url?: string;
+  ref?: string;
+}
+
+/** The parasha for the upcoming Shabbat, from Sefaria's calendar. */
+export async function getWeeklyParasha(): Promise<WeeklyParasha | null> {
+  try {
+    const res = await fetch("https://www.sefaria.org/api/calendars", {
+      next: { revalidate: 3600 },
+    });
+    if (!res.ok) return null;
+
+    const data = (await res.json()) as {
+      calendar_items?: SefariaCalendarItem[];
+    };
+
+    const item = data.calendar_items?.find((entry) => {
+      const title =
+        typeof entry.title === "string" ? entry.title : entry.title?.en ?? "";
+      return title.toLowerCase().includes("parashat");
+    });
+
+    if (!item?.url || !item.displayValue?.en) return null;
+
+    return {
+      ref: item.url,
+      name: item.displayValue.en,
+      hebrew: item.displayValue.he ?? "",
+      range: item.ref ?? item.url,
+    };
+  } catch {
+    return null;
+  }
+}
