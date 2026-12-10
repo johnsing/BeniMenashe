@@ -1,4 +1,4 @@
-// app/qa/[id]/page.tsx — Question detail with answers thread
+// app/[locale]/qa/[id]/page.tsx — Question detail with answers thread
 "use client";
 
 import { use, useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -11,50 +11,29 @@ import {
   FiMessageSquare,
   FiSend,
 } from "react-icons/fi";
-import "@/app/qa/qa.css";
-import "@/app/qa/qa-extras.css";
+import "@/styles/qa.css";
+import "@/styles/qa-extras.css";
 
+import { type Answer, type Question } from "@/content/qa";
 import {
+  getQaSnapshot,
   loadQuestions,
+  nowMs,
   saveQuestions,
-  loadVoted,
   saveVoted,
   loadAnswers,
   saveAnswers,
+  publishQaChange,
+  subscribeToQa,
   relTime,
   initials,
-  type Question,
-  type Answer,
-} from "@/app/data/qa-data";
+} from "@/lib/qa";
 
 type QaSnapshot = {
   questions: Question[];
   answers: Record<string, Answer[]>;
   voted: string[];
 };
-
-const QA_STORAGE_CHANGE = "qa-storage-change";
-
-function subscribeToQaStorage(onStoreChange: () => void) {
-  window.addEventListener("storage", onStoreChange);
-  window.addEventListener(QA_STORAGE_CHANGE, onStoreChange);
-  return () => {
-    window.removeEventListener("storage", onStoreChange);
-    window.removeEventListener(QA_STORAGE_CHANGE, onStoreChange);
-  };
-}
-
-function getQaSnapshot(): string {
-  return JSON.stringify({
-    questions: loadQuestions(),
-    answers: loadAnswers(),
-    voted: [...loadVoted()],
-  });
-}
-
-function publishQaChange() {
-  window.dispatchEvent(new Event(QA_STORAGE_CHANGE));
-}
 
 export default function QuestionDetailPage({
   params,
@@ -63,7 +42,7 @@ export default function QuestionDetailPage({
 }) {
   const { id } = use(params);
   const snapshot = useSyncExternalStore(
-    subscribeToQaStorage,
+    subscribeToQa,
     getQaSnapshot,
     () => null,
   );
@@ -107,11 +86,12 @@ export default function QuestionDetailPage({
     if (!question || !answerBody.trim()) return;
 
     const author = answerAuthor.trim() || "Anonymous";
+    const createdAtTs = nowMs();
     const answer: Answer = {
-      id: Date.now().toString(),
+      id: createdAtTs.toString(),
       author,
       body: answerBody.trim(),
-      createdAtTs: Date.now(),
+      createdAtTs,
     };
 
     const store = loadAnswers();

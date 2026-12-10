@@ -1,8 +1,8 @@
-// app/library/[book]/page.tsx — all chapters of one book
+// app/[locale]/library/[book]/page.tsx — all chapters of one book
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { BOOKS, getBook } from "@/app/data/data";
+import { BOOKS, getBook } from "@/content/books";
 
 // All 39 book pages are generated at build time.
 export function generateStaticParams() {

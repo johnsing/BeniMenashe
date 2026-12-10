@@ -4,11 +4,11 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { getViewer } from "@/lib/auth";
-import SmoothScroll from "@/app/components/providers/SmoothScroll";
-import MobileNav from "@/app/components/Social/MobileNav";
-import SiteFooter from "@/app/components/Social/SiteFooter";
-import TopBar from "@/app/components/Social/TopBar";
-import "../globals.css";
+import SmoothScroll from "@/components/providers/SmoothScroll";
+import MobileNav from "@/components/Social/MobileNav";
+import SiteFooter from "@/components/Social/SiteFooter";
+import TopBar from "@/components/Social/TopBar";
+import "@/styles/globals.css";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

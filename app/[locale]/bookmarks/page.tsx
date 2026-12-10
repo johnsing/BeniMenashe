@@ -3,8 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { requireViewer } from "@/lib/auth";
 import { listPosts } from "@/lib/community";
-import PostCard from "@/app/components/Social/PostCard";
-import SocialShell from "@/app/components/Social/SocialShell";
+import PostCard from "@/components/Social/PostCard";
+import SocialShell from "@/components/Social/SocialShell";
 
 export async function generateMetadata({
   params,

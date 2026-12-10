@@ -1,7 +1,7 @@
-// app/qa/page.tsx — Community Q&A feed (list)
+// app/[locale]/qa/page.tsx — Community Q&A feed (list)
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link } from "@/i18n/navigation";
 import {
   FiArrowUp,
@@ -13,24 +13,37 @@ import {
   FiCheckCircle,
   FiX,
 } from "react-icons/fi";
-import "@/app/qa/qa.css";
-import "@/app/qa/qa-extras.css";
+import "@/styles/qa.css";
+import "@/styles/qa-extras.css";
 
 import {
   INITIAL_QUESTIONS,
   POPULAR_TAGS,
-  loadQuestions,
+  type Question,
+} from "@/content/qa";
+import {
+  getQaSnapshot,
+  nowMs,
+  publishQaChange,
   saveQuestions,
-  loadVoted,
   saveVoted,
+  subscribeToQa,
   relTime,
   initials,
-  type Question,
-} from "@/app/data/qa-data";
+} from "@/lib/qa";
+
+type QaSnapshot = {
+  questions: Question[];
+  voted: string[];
+};
 
 export default function QAPage() {
-  const [questions, setQuestions] = useState<Question[]>(loadQuestions);
-  const [voted, setVoted] = useState<Set<string>>(loadVoted);
+  // The server has no localStorage, so render the seed first and let the
+  // client snapshot take over after hydration.
+  const snapshot = useSyncExternalStore(subscribeToQa, getQaSnapshot, () => null);
+  const data: QaSnapshot | null = snapshot ? JSON.parse(snapshot) : null;
+  const questions = data?.questions ?? INITIAL_QUESTIONS;
+  const voted = new Set(data?.voted ?? []);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTag, setActiveTag] = useState("All");
   const [sortBy, setSortBy] = useState<"votes" | "newest">("votes");
@@ -40,15 +53,6 @@ export default function QAPage() {
   const [newExcerpt, setNewExcerpt] = useState("");
   const [newTags, setNewTags] = useState("");
   const [newAuthor, setNewAuthor] = useState("");
-
-  // ── persistence ────────────────────────────────────────────
-  useEffect(() => {
-    saveQuestions(questions);
-  }, [questions]);
-
-  useEffect(() => {
-    saveVoted(voted);
-  }, [voted]);
 
   // ── modal: Escape to close + body scroll lock ───────────────
   useEffect(() => {
@@ -64,36 +68,34 @@ export default function QAPage() {
     };
   }, [isModalOpen]);
 
-  const filtered = useMemo(() => {
-    return questions
-      .filter((q) => activeTag === "All" || q.tags.includes(activeTag))
-      .filter(
-        (q) =>
-          q.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          q.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          q.tags.some((t) =>
-            t.toLowerCase().includes(searchQuery.toLowerCase()),
-          ),
-      )
-      .sort((a, b) =>
-        sortBy === "votes" ? b.votes - a.votes : b.createdAtTs - a.createdAtTs,
-      );
-  }, [questions, searchQuery, activeTag, sortBy]);
+  const filtered = questions
+    .filter((q) => activeTag === "All" || q.tags.includes(activeTag))
+    .filter(
+      (q) =>
+        q.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        q.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        q.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase())),
+    )
+    .sort((a, b) =>
+      sortBy === "votes" ? b.votes - a.votes : b.createdAtTs - a.createdAtTs,
+    );
 
   const handleVote = (id: string) => {
     if (voted.has(id)) return; // one vote per question, per browser
-    setVoted(new Set(voted).add(id));
-    setQuestions((prev) =>
-      prev.map((q) => (q.id === id ? { ...q, votes: q.votes + 1 } : q)),
+    saveVoted(new Set(voted).add(id));
+    saveQuestions(
+      questions.map((q) => (q.id === id ? { ...q, votes: q.votes + 1 } : q)),
     );
+    publishQaChange();
   };
 
   const handleSubmitQuestion = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTitle.trim() || !newExcerpt.trim()) return;
     const author = newAuthor.trim() || "Anonymous";
+    const createdAtTs = nowMs();
     const question: Question = {
-      id: Date.now().toString(),
+      id: createdAtTs.toString(),
       title: newTitle,
       excerpt: newExcerpt,
       author,
@@ -105,11 +107,12 @@ export default function QAPage() {
         .split(",")
         .map((t) => t.trim())
         .filter(Boolean),
-      createdAtTs: Date.now(),
+      createdAtTs,
       isResolved: false,
     };
 
-    setQuestions((prev) => [question, ...prev]);
+    saveQuestions([question, ...questions]);
+    publishQaChange();
     setNewTitle("");
     setNewExcerpt("");
     setNewTags("");
@@ -316,6 +319,3 @@ export default function QAPage() {
     </main>
   );
 }
-
-// Re-export so older imports don't break
-export { INITIAL_QUESTIONS };

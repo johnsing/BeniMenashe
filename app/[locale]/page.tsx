@@ -4,9 +4,9 @@ import { FiArrowLeft, FiArrowRight, FiEdit3 } from "react-icons/fi";
 import { Link } from "@/i18n/navigation";
 import { getViewer } from "@/lib/auth";
 import { listPosts } from "@/lib/community";
-import FeedTabs from "@/app/components/Social/FeedTabs";
-import PostCard from "@/app/components/Social/PostCard";
-import SocialShell from "@/app/components/Social/SocialShell";
+import FeedTabs from "@/components/Social/FeedTabs";
+import PostCard from "@/components/Social/PostCard";
+import SocialShell from "@/components/Social/SocialShell";
 
 export async function generateMetadata({
   params,

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getViewer } from "@/lib/auth";
 import { listPosts } from "@/lib/community";
-import PostCard from "@/app/components/Social/PostCard";
-import SearchBox from "@/app/components/Social/SearchBox";
-import SocialShell from "@/app/components/Social/SocialShell";
+import PostCard from "@/components/Social/PostCard";
+import SearchBox from "@/components/Social/SearchBox";
+import SocialShell from "@/components/Social/SocialShell";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 

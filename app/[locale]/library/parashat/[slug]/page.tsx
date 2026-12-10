@@ -1,4 +1,4 @@
-// app/library/parashat/[slug]/page.tsx — read a weekly portion (Hebrew only)
+// app/[locale]/library/parashat/[slug]/page.tsx — read a weekly portion (Hebrew only)
 // Fetches the portion's full range from the free Sefaria API, cached 24h.
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
@@ -7,9 +7,9 @@ import {
   PARASHIYOT,
   getParasha,
   parashaIndex,
-} from "@/app/data/parashat-data";
-import { sanitizeSefariaHtml } from "@/app/utils/sefaria";
-import "@/app/library/css/reader.css";
+} from "@/content/parashat";
+import { sanitizeSefariaHtml } from "@/lib/sefaria";
+import "@/styles/reader.css";
 
 export const revalidate = 86400; // ISR
 

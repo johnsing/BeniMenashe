@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getViewer } from "@/lib/auth";
 import { getTags } from "@/lib/community";
-import SocialShell from "@/app/components/Social/SocialShell";
+import SocialShell from "@/components/Social/SocialShell";
 
 export async function generateMetadata({
   params,

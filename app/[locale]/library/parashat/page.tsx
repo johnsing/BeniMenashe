@@ -1,7 +1,7 @@
-// app/library/parashat/page.tsx — index of the 54 weekly portions
+// app/[locale]/library/parashat/page.tsx — index of the 54 weekly portions
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
-import { PARASHIYOT } from "@/app/data/parashat-data";
+import { PARASHIYOT } from "@/content/parashat";
 
 export const metadata: Metadata = { title: "Parashat" };
 

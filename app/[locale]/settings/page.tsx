@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { FiLogOut } from "react-icons/fi";
-import { signOut } from "@/app/actions/auth";
+import { signOut } from "@/lib/actions/auth";
 import { requireViewer } from "@/lib/auth";
-import SettingsForm from "@/app/components/Social/SettingsForm";
-import SocialShell from "@/app/components/Social/SocialShell";
+import SettingsForm from "@/components/Social/SettingsForm";
+import SocialShell from "@/components/Social/SocialShell";
 
 export async function generateMetadata({
   params,

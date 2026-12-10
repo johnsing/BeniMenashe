@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getViewer } from "@/lib/auth";
-import SocialShell from "@/app/components/Social/SocialShell";
+import SocialShell from "@/components/Social/SocialShell";
 
 type PortalItem = {
   key: string;

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { requireViewer } from "@/lib/auth";
-import PostEditor from "@/app/components/Social/PostEditor";
-import SocialShell from "@/app/components/Social/SocialShell";
+import PostEditor from "@/components/Social/PostEditor";
+import SocialShell from "@/components/Social/SocialShell";
 
 export async function generateMetadata({
   params,

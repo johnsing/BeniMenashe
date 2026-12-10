@@ -47,7 +47,7 @@ The community database is created on first run at `data/community.db` (gitignore
 
 ```javascript
 app/
-├── [locale]/
+├── [locale]/                 # Route files only
 │   ├── layout.tsx            # Locale shell (top bar, footer, mobile nav)
 │   ├── page.tsx              # Community feed
 │   ├── explore/              # Portal section map
@@ -59,7 +59,7 @@ app/
 │   ├── search/               # Search results
 │   ├── settings/             # Profile settings
 │   ├── login/ · signup/      # Auth pages
-│   ├── [section]/            # Legacy placeholder sections
+│   ├── [section]/            # Placeholder sections (history, yeshiva)
 │   ├── calendar/             # Zmanim Train timetable
 │   ├── library/              # Tanakh index → book → chapter reader
 │   │   ├── [book]/           # Chapter list
@@ -67,18 +67,25 @@ app/
 │   │   └── parashat/         # Weekly parasha pages
 │   ├── videos/               # Video teachings
 │   └── qa/                   # Community Q&A (+ [id] detail pages)
+└── icon.svg                  # App icon
+components/
+├── Social/                   # Feed, posts, editor, profile, nav, auth UI
+├── Zmanim/                   # Transit board (app, header, stations)
+├── icons/                    # Animated WiFi status icon
+├── providers/                # SmoothScroll (Lenis + GSAP)
+├── LocaleSwitcher.tsx        # TD / HE / EN switcher
+└── VideoGallery.tsx          # Video teachings gallery
+content/                      # Static content (books, parashiyot, Q&A seed)
+lib/
 ├── actions/                  # Server actions (auth, posts, social)
-├── components/
-│   ├── Social/               # Feed, posts, editor, profile, nav, auth UI
-│   ├── Header/               # Locale switcher
-│   ├── Zmanim/               # Transit board (app, header, stations)
-│   ├── icons/                # Animated WiFi status icon
-│   └── providers/            # SmoothScroll (Lenis + GSAP)
-├── data/                     # Shared data (books, parashat, Q&A seed)
-├── lib/                      # zmanim API client
-├── utils/                    # zmanimLocations, wifiStatus, sefaria
-└── globals.css
-lib/                          # db, auth, community queries, seed, password
+├── auth.ts · community.ts · db.ts · seed.ts · password.ts · slug.ts
+├── format.ts                 # Dates, initials, avatar hues
+├── qa.ts                     # Q&A storage helpers
+├── sefaria.ts                # Sefaria HTML sanitizer
+├── wifiStatus.ts             # Zmanim board status logic
+├── zmanim.ts                 # Hebcal API client + stations
+└── zmanimLocations.ts        # Preset cities + geolocation
+styles/                       # Global, reader, Q&A, videos, zmanim CSS
 i18n/                         # next-intl routing, navigation, request config
 messages/                     # td.json, he.json, en.json
 proxy.ts                      # Locale middleware

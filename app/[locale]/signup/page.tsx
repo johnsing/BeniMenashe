@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { getViewer } from "@/lib/auth";
-import AuthForm from "@/app/components/Social/AuthForm";
+import AuthForm from "@/components/Social/AuthForm";
 
 export async function generateMetadata({
   params,

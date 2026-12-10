@@ -6,10 +6,10 @@ import { Link } from "@/i18n/navigation";
 import { getViewer } from "@/lib/auth";
 import { getProfile, listPosts } from "@/lib/community";
 import { formatDate } from "@/lib/format";
-import Avatar from "@/app/components/Social/Avatar";
-import FollowButton from "@/app/components/Social/FollowButton";
-import PostCard from "@/app/components/Social/PostCard";
-import SocialShell from "@/app/components/Social/SocialShell";
+import Avatar from "@/components/Social/Avatar";
+import FollowButton from "@/components/Social/FollowButton";
+import PostCard from "@/components/Social/PostCard";
+import SocialShell from "@/components/Social/SocialShell";
 
 export async function generateMetadata({
   params,

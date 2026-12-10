@@ -1,11 +1,11 @@
-// app/library/[book]/[chapter]/page.tsx — read one chapter, Hebrew only
+// app/[locale]/library/[book]/[chapter]/page.tsx — read one chapter, Hebrew only
 // Text comes from the free Sefaria API (no key required), cached 24h.
 import { Link } from "@/i18n/navigation";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getBook } from "@/app/data/data";
-import { sanitizeSefariaHtml } from "@/app/utils/sefaria";
-import "@/app/library/css/reader.css";
+import { getBook } from "@/content/books";
+import { sanitizeSefariaHtml } from "@/lib/sefaria";
+import "@/styles/reader.css";
 
 export const revalidate = 86400; // ISR
 

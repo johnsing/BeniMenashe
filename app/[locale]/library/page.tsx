@@ -1,8 +1,8 @@
 "use client";
-// app/library/page.tsx — Tanakh index: section tabs + Parashat entry
+// app/[locale]/library/page.tsx — Tanakh index: section tabs + Parashat entry
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
-import { SECTIONS, booksBySection } from "@/app/data/data";
+import { SECTIONS, booksBySection } from "@/content/books";
 
 export default function LibraryPage() {
   const [activeTab, setActiveTab] = useState<(typeof SECTIONS)[number]>(SECTIONS[0]);

@@ -11,18 +11,18 @@ import {
   listPosts,
 } from "@/lib/community";
 import { formatDate, relativeTime } from "@/lib/format";
-import Avatar from "@/app/components/Social/Avatar";
-import BookmarkButton from "@/app/components/Social/BookmarkButton";
-import CommentForm from "@/app/components/Social/CommentForm";
-import DeleteCommentButton from "@/app/components/Social/DeleteCommentButton";
-import DeletePostButton from "@/app/components/Social/DeletePostButton";
-import FollowButton from "@/app/components/Social/FollowButton";
-import Markdown from "@/app/components/Social/Markdown";
-import PostCard from "@/app/components/Social/PostCard";
-import ReactionButton from "@/app/components/Social/ReactionButton";
-import ShareButton from "@/app/components/Social/ShareButton";
-import SocialShell from "@/app/components/Social/SocialShell";
-import TagChip from "@/app/components/Social/TagChip";
+import Avatar from "@/components/Social/Avatar";
+import BookmarkButton from "@/components/Social/BookmarkButton";
+import CommentForm from "@/components/Social/CommentForm";
+import DeleteCommentButton from "@/components/Social/DeleteCommentButton";
+import DeletePostButton from "@/components/Social/DeletePostButton";
+import FollowButton from "@/components/Social/FollowButton";
+import Markdown from "@/components/Social/Markdown";
+import PostCard from "@/components/Social/PostCard";
+import ReactionButton from "@/components/Social/ReactionButton";
+import ShareButton from "@/components/Social/ShareButton";
+import SocialShell from "@/components/Social/SocialShell";
+import TagChip from "@/components/Social/TagChip";
 
 export async function generateMetadata({
   params,
