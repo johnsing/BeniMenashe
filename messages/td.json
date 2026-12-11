@@ -201,6 +201,46 @@
       "empty": "La save lo.",
       "browse": "Feed en in"
     },
+    "calendar": {
+      "metaTitle": "CALENDAR",
+      "metaDescription": "Hebcal calendar a chag, parasha leh Shabbat hun ho.",
+      "kicker": "LUACH · HEBCAL",
+      "title": "CALENDAR",
+      "subtitle": "São Paulo, Brazil dinga chag ho, parasha ho leh Shabbat hun ho.",
+      "location": "São Paulo, Brazil",
+      "previousMonth": "Thla hlui",
+      "nextMonth": "Thla thasa",
+      "today": "Tuni",
+      "selectedDay": "Ni kite",
+      "eventCount": "{count, plural, =1 {event 1} other {event #}}",
+      "noEvents": "Hiche ni a event om lo.",
+      "more": "+{count} vah",
+      "comingUp": "Hung la ding",
+      "comingUpSubtitle": "Chag leh parasha hung la ding",
+      "errorTitle": "Calendar load thei lo",
+      "errorBody": "Hebcal in dawng lo. Khon la try leh in, ahin lah Hebcal hi direct a hon in.",
+      "openHebcal": "Hebcal hon in",
+      "legend": {
+        "holiday": "Holiday",
+        "shabbat": "Shabbat",
+        "rosh": "Rosh Chodesh",
+        "parasha": "Parasha",
+        "fast": "Fast"
+      },
+      "categories": {
+        "parasha": "Parasha",
+        "roshchodesh": "Rosh Chodesh",
+        "candles": "Candles",
+        "havdalah": "Havdalah",
+        "mevarchim": "Mevarchim",
+        "zmanim": "Zman",
+        "holiday": "Holiday",
+        "fast": "Fast",
+        "shabbat": "Shabbat",
+        "modern": "Modern holiday",
+        "event": "Event"
+      }
+    },
     "explore": {
       "title": "Explore",
       "subtitle": "Thimjilna, community leh in lam tongna.",

@@ -1,14 +1,14 @@
 # N-MENASHE
 
-Torah, zmanim, and community — a mobile-first web app. A trilingual community platform with posts, comments, tags and profiles, alongside daily prayer times as a live "train board," the full Tanakh as a bilingual reader, weekly parasha pages, curated video teachings, and a community Q&A.
+Torah, calendar, and community — a mobile-first web app. A trilingual community platform with posts, comments, tags and profiles, alongside a Hebrew calendar of holidays and Shabbat times, the full Tanakh as a bilingual reader, weekly parasha pages, curated video teachings, and a community Q&A.
 
 ## Features
 
 - **Community** — a DEV-style feed with accounts, Markdown posts, tags, reactions, comments, bookmarks, follows, profiles and search, in Thadou (default), Hebrew (RTL) and English.
 - **Explore** — the portal section map for the wider N-MENASHE project.
-- **Zmanim Train** — daily zmanim (dawn → nightfall) on an animated transit-board: live clock, countdown pills, status indicators, and a location picker (Israeli cities + browser geolocation). On Fridays it shows **candle lighting**, on Saturdays **havdalah**, and the weekly **parasha** in the header.
+- **Calendar** — a monthly Hebrew calendar for São Paulo with holidays, Rosh Chodesh, parashot, candle lighting and havdalah times, plus a "coming up" list. Events for the selected day appear in a detail panel beneath the month grid.
 - **Library** — all 39 books of the Tanakh (Torah, Nevi'im, Ketuvim). Click a book → see all its chapters → read any chapter with **verse-by-verse Hebrew (RTL) + English**, powered by the free Sefaria API (no key required).
-- **Parashat** — weekly Torah portion pages, linked from the zmanim board.
+- **Parashat** — weekly Torah portion pages, linked from the library.
 - **Videos** — curated Torah & holiday teachings (privacy-enhanced YouTube embeds).
 - **Q&A** — community question feed with detail pages.
 - Dark theme, mobile-first with a responsive social shell and bottom navigation.
@@ -20,7 +20,7 @@ Torah, zmanim, and community — a mobile-first web app. A trilingual community 
 - next-intl (Thadou, Hebrew, English routing)
 - SQLite via Node's built-in `node:sqlite` — local database in `data/`, seeded automatically
 - React Markdown + remark-gfm for post rendering
-- Hebcal API (zmanim & shabbat times) · Sefaria API (biblical text)
+- Hebcal API (Hebrew calendar & Shabbat times) · Sefaria API (biblical text)
 - framer-motion (animations) · react-icons
 
 ## Getting Started
@@ -60,7 +60,7 @@ app/
 │   ├── settings/             # Profile settings
 │   ├── login/ · signup/      # Auth pages
 │   ├── [section]/            # Placeholder sections (history, yeshiva)
-│   ├── calendar/             # Zmanim Train timetable
+│   ├── calendar/             # Monthly Hebrew calendar (Hebcal)
 │   ├── library/              # Tanakh index → book → chapter reader
 │   │   ├── [book]/           # Chapter list
 │   │   ├── [book]/[chapter]/ # Bilingual chapter reader (Sefaria API)
@@ -71,8 +71,7 @@ app/
 components/
 ├── Social/                   # Feed, posts, editor, profile, nav, auth UI
 ├── Library/                  # Book browser, reader shell, chapter select
-├── Zmanim/                   # Transit board (app, header, stations)
-├── icons/                    # Animated WiFi status icon
+├── Calendar/                 # Month grid + selected-day event list
 ├── providers/                # SmoothScroll (Lenis + GSAP)
 ├── LocaleSwitcher.tsx        # TD / HE / EN switcher
 └── VideoGallery.tsx          # Video teachings gallery
@@ -83,10 +82,9 @@ lib/
 ├── format.ts                 # Dates, initials, avatar hues
 ├── qa.ts                     # Q&A storage helpers
 ├── sefaria.ts                # Sefaria API client + HTML sanitizer
-├── wifiStatus.ts             # Zmanim board status logic
-├── zmanim.ts                 # Hebcal API client + stations
-└── zmanimLocations.ts        # Preset cities + geolocation
-styles/                       # Global, library, Q&A, videos, zmanim CSS
+├── hebcal.ts                 # Hebcal API client for the Jewish calendar
+└── calendarTone.ts           # Shared event colors + category labels
+styles/                       # Global, library, Q&A, videos, calendar CSS
 i18n/                         # next-intl routing, navigation, request config
 messages/                     # td.json, he.json, en.json
 proxy.ts                      # Locale middleware
@@ -94,7 +92,7 @@ proxy.ts                      # Locale middleware
 
 ## Data Sources
 
-- [Hebcal](https://www.hebcal.com/) — zmanim, shabbat times, Hebrew calendar
+- [Hebcal](https://www.hebcal.com/) — Hebrew calendar, holidays and Shabbat times
 - [Sefaria](https://www.sefaria.org/) — biblical text (Hebrew + English translations)
 
 Both are free, no API key required.

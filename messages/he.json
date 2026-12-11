@@ -9,7 +9,7 @@
   "Portal": {
     "top": "ראשי",
     "history": "היסטוריה של מדינת ישראל",
-    "calendar": "זמני היום",
+    "calendar": "לוח שנה",
     "yeshiva": "הישיבה במעלות",
     "ask": "שאל את הרב",
     "shiurim": "שיעורי תורה"
@@ -40,7 +40,7 @@
       "library": "ספריית תנ\"ך",
       "videos": "סרטונים",
       "qa": "שאלות ותשובות",
-      "calendar": "זמנים",
+      "calendar": "לוח שנה",
       "parashat": "פרשת השבוע",
       "popularTags": "תגיות פופולריות",
       "join": "הצטרפות לקהילה",
@@ -200,6 +200,46 @@
       "subtitle": "פוסטים ששמרתם להמשך.",
       "empty": "עדיין לא נשמר דבר.",
       "browse": "עיינו בפיד"
+    },
+    "calendar": {
+      "metaTitle": "לוח שנה יהודי",
+      "metaDescription": "חגים, פרשות וזמני שבת מלוח השנה של Hebcal.",
+      "kicker": "לוח · Hebcal",
+      "title": "לוח שנה יהודי",
+      "subtitle": "חגים, פרשות וזמני שבת ל{location}.",
+      "location": "סאו פאולו, ברזיל",
+      "previousMonth": "חודש קודם",
+      "nextMonth": "חודש הבא",
+      "today": "היום",
+      "selectedDay": "היום הנבחר",
+      "eventCount": "{count, plural, =1 {אירוע אחד} other {# אירועים}}",
+      "noEvents": "אין אירועים ביום זה.",
+      "more": "+{count} נוספים",
+      "comingUp": "בקרוב",
+      "comingUpSubtitle": "החגים והפרשות הבאים",
+      "errorTitle": "לא ניתן לטעון את הלוח",
+      "errorBody": "Hebcal לא הגיב. נסו שוב בעוד רגע, או פתחו את הלוח ישירות.",
+      "openHebcal": "פתחו את Hebcal",
+      "legend": {
+        "holiday": "חג",
+        "shabbat": "שבת",
+        "rosh": "ראש חודש",
+        "parasha": "פרשה",
+        "fast": "צום"
+      },
+      "categories": {
+        "parasha": "פרשה",
+        "roshchodesh": "ראש חודש",
+        "candles": "הדלקת נרות",
+        "havdalah": "הבדלה",
+        "mevarchim": "מברכים",
+        "zmanim": "זמן",
+        "holiday": "חג",
+        "fast": "צום",
+        "shabbat": "שבת",
+        "modern": "חג מודרני",
+        "event": "אירוע"
+      }
     },
     "explore": {
       "title": "גילוי",
