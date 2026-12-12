@@ -1,10 +1,12 @@
 // app/[locale]/calendar/page.tsx — Jewish calendar powered by Hebcal
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { getLocale, getTranslations } from "next-intl/server";
-import { FiAlertCircle, FiExternalLink, FiMapPin } from "react-icons/fi";
+import { FiAlertCircle, FiExternalLink } from "react-icons/fi";
 import { getViewer } from "@/lib/auth";
 import SocialShell from "@/components/Social/SocialShell";
 import CalendarMonth from "@/components/Calendar/CalendarMonth";
+import CalendarLocationPicker from "@/components/Calendar/CalendarLocationPicker";
 import {
   calendarCategoryKey,
   calendarDisplayTitle,
@@ -12,11 +14,16 @@ import {
   calendarTone,
 } from "@/lib/calendarTone";
 import {
-  CALENDAR_LOCATION,
+  CALENDAR_LOCATION_COOKIE,
+  DEFAULT_CALENDAR_LOCATION,
+  parseCalendarLocation,
+} from "@/lib/calendarLocation";
+import {
   getCalendarYear,
   shiftMonth,
   todayInCalendarZone,
 } from "@/lib/hebcal";
+import { intlLocale } from "@/lib/format";
 import "@/styles/calendar.css";
 
 export async function generateMetadata({
@@ -41,9 +48,10 @@ function normalizeMonth(value?: string | string[]): string | null {
 function dateBadge(dateKey: string, locale: string) {
   const date = new Date(`${dateKey}T12:00:00Z`);
   const format = (options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(
-      date,
-    );
+    new Intl.DateTimeFormat(intlLocale(locale), {
+      ...options,
+      timeZone: "UTC",
+    }).format(date);
 
   return {
     weekday: format({ weekday: "short" }),
@@ -58,7 +66,11 @@ export default async function CalendarPage({
   searchParams: Promise<{ month?: string | string[] }>;
 }) {
   const { month: rawMonth } = await searchParams;
-  const today = todayInCalendarZone();
+  const cookieStore = await cookies();
+  const location = parseCalendarLocation(
+    cookieStore.get(CALENDAR_LOCATION_COOKIE)?.value,
+  );
+  const today = todayInCalendarZone(location.tzid);
   const selectedMonth = normalizeMonth(rawMonth) ?? today.slice(0, 7);
   const [yearString, monthString] = selectedMonth.split("-");
   const year = Number(yearString);
@@ -66,7 +78,7 @@ export default async function CalendarPage({
 
   const [viewer, yearData, t, locale] = await Promise.all([
     getViewer(),
-    getCalendarYear(year),
+    getCalendarYear(year, location),
     getTranslations("Social.calendar"),
     getLocale(),
   ]);
@@ -74,11 +86,12 @@ export default async function CalendarPage({
   const monthEvents =
     yearData?.events.filter((event) => event.date.startsWith(selectedMonth)) ??
     [];
-  const locationTitle = yearData?.location.title ?? CALENDAR_LOCATION;
-  const location =
-    locationTitle === CALENDAR_LOCATION ? t("location") : locationTitle;
+  const locationLabel =
+    location.id === DEFAULT_CALENDAR_LOCATION.id
+      ? t("location")
+      : location.name;
 
-  const monthLabel = new Intl.DateTimeFormat(locale, {
+  const monthLabel = new Intl.DateTimeFormat(intlLocale(locale), {
     month: "long",
     year: "numeric",
     timeZone: "UTC",
@@ -99,11 +112,11 @@ export default async function CalendarPage({
           <div className="cal-hero-copy">
             <p className="cal-kicker">{t("kicker")}</p>
             <h1>{t("title")}</h1>
-            <p>{t("subtitle", { location })}</p>
-            <span className="cal-loc">
-              <FiMapPin aria-hidden="true" />
-              {location}
-            </span>
+            <p>{t("subtitle", { location: locationLabel })}</p>
+            <CalendarLocationPicker
+              current={location}
+              label={locationLabel}
+            />
           </div>
           <span className="cal-hero-mark" aria-hidden="true">
             לוּחַ

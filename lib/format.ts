@@ -4,7 +4,7 @@ const LOCALE_MAP: Record<string, string> = {
   en: "en",
 };
 
-function intlLocale(locale: string) {
+export function intlLocale(locale: string) {
   return LOCALE_MAP[locale] ?? "en";
 }
 

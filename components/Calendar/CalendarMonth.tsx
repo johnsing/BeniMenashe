@@ -11,6 +11,7 @@ import {
   calendarShortLabel,
   calendarTone,
 } from "@/lib/calendarTone";
+import { intlLocale } from "@/lib/format";
 import type { CalendarEvent } from "@/lib/hebcal";
 
 const WEEKDAY_DATES = [
@@ -28,7 +29,7 @@ function isGridEvent(event: CalendarEvent): boolean {
 }
 
 function formatLongDate(dateKey: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale, {
+  return new Intl.DateTimeFormat(intlLocale(locale), {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -38,7 +39,7 @@ function formatLongDate(dateKey: string, locale: string): string {
 }
 
 function weekdayLabels(locale: string): string[] {
-  const format = new Intl.DateTimeFormat(locale, {
+  const format = new Intl.DateTimeFormat(intlLocale(locale), {
     weekday: "short",
     timeZone: "UTC",
   });

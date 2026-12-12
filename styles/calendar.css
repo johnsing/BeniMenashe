@@ -108,6 +108,311 @@
   flex-shrink: 0;
 }
 
+.cal-loc-btn {
+  gap: 0.35rem;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.cal-loc-btn:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+
+.cal-loc-chevron {
+  margin-inline-start: 0.1rem;
+  color: var(--muted) !important;
+  font-size: 0.68rem;
+}
+
+/* ---------- Location dialog ---------- */
+.cal-loc-dialog {
+  width: min(480px, calc(100vw - 2rem));
+  max-height: min(86vh, 700px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+}
+
+.cal-loc-dialog[open] {
+  animation: cal-loc-in 0.18s ease-out;
+}
+
+.cal-loc-dialog::backdrop {
+  background: rgba(9, 9, 11, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes cal-loc-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cal-loc-dialog-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+
+.cal-loc-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.25rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cal-loc-dialog-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.cal-loc-dialog-head p.muted {
+  max-width: 42ch;
+  margin: 0.3rem 0 0;
+  font-size: 0.8rem;
+}
+
+.cal-loc-dialog-head .cal-kicker {
+  margin-bottom: 0.2rem;
+}
+
+.cal-loc-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.cal-loc-close:hover {
+  border-color: var(--muted);
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+
+.cal-loc-search {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.9rem 1.25rem 0.2rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.cal-loc-search:focus-within {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.cal-loc-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.cal-loc-search input::placeholder {
+  color: var(--muted);
+}
+
+.cal-loc-search > svg {
+  flex-shrink: 0;
+}
+
+.cal-loc-body {
+  flex: 1;
+  min-height: 190px;
+  overflow-y: auto;
+  padding: 0.5rem 1.25rem 1.15rem;
+}
+
+.cal-loc-section h3 {
+  margin: 0.55rem 0 0.45rem;
+  color: var(--muted);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.cal-loc-popular {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.cal-loc-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.83rem;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.cal-loc-chip > svg:first-child {
+  flex-shrink: 0;
+  color: var(--accent-strong);
+}
+
+.cal-loc-chip > svg:last-child {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  color: var(--accent-strong);
+}
+
+.cal-loc-chip > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cal-loc-chip:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.cal-loc-chip.is-current {
+  border-color: color-mix(in srgb, var(--accent-strong) 42%, var(--border));
+  background: var(--accent-soft);
+}
+
+.cal-loc-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cal-loc-option {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.84rem;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.cal-loc-option:hover {
+  border-color: var(--border);
+  background: var(--surface-hover);
+}
+
+.cal-loc-option.is-current {
+  border-color: var(--border);
+  background: var(--accent-soft);
+}
+
+.cal-loc-flag {
+  flex-shrink: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.cal-loc-option-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cal-loc-option > svg {
+  flex-shrink: 0;
+  color: var(--accent-strong);
+}
+
+.cal-loc-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 1.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.83rem;
+  text-align: center;
+}
+
+.cal-loc-status.is-error {
+  color: var(--cal-tone-fast);
+}
+
+.cal-loc-hint {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+.cal-spin {
+  animation: cal-spin 0.9s linear infinite;
+}
+
+@keyframes cal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .cal-hero-mark {
   position: absolute;
   inset-inline-end: 1.1rem;
@@ -683,5 +988,21 @@
   .cal-today {
     padding: 0.3rem 0.55rem;
     font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .cal-loc-dialog {
+    width: calc(100vw - 1rem);
+    max-height: 90vh;
+  }
+
+  .cal-loc-dialog-head,
+  .cal-loc-body {
+    padding-inline: 1rem;
+  }
+
+  .cal-loc-search {
+    margin-inline: 1rem;
   }
 }

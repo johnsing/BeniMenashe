@@ -1,8 +1,10 @@
 // lib/hebcal.ts — Jewish calendar events from the Hebcal API
-// Source: https://www.hebcal.com/hebcal (São Paulo by default)
+// Source: https://www.hebcal.com/hebcal
 
-export const CALENDAR_TZID = "America/Sao_Paulo";
-export const CALENDAR_LOCATION = "São Paulo, Brazil";
+import {
+  DEFAULT_CALENDAR_LOCATION,
+  type CalendarLocation,
+} from "@/lib/calendarLocation";
 
 export interface CalendarEvent {
   id: string;
@@ -38,7 +40,7 @@ interface HebcalResponse {
   items?: HebcalItem[];
 }
 
-function buildUrl(year: number) {
+function buildUrl(year: number, location: CalendarLocation) {
   const params = new URLSearchParams({
     v: "1",
     cfg: "json",
@@ -52,7 +54,7 @@ function buildUrl(year: number) {
     mf: "on",
     c: "on",
     geo: "geoname",
-    geonameid: "3448439",
+    geonameid: String(location.id),
     M: "on",
     s: "on",
   });
@@ -93,9 +95,12 @@ function normalizeItems(items: HebcalItem[]): CalendarEvent[] {
 }
 
 /** Fetch one Gregorian year of holidays, parashot and Shabbat times. */
-export async function getCalendarYear(year: number): Promise<CalendarYear | null> {
+export async function getCalendarYear(
+  year: number,
+  location: CalendarLocation = DEFAULT_CALENDAR_LOCATION,
+): Promise<CalendarYear | null> {
   try {
-    const res = await fetch(buildUrl(year), {
+    const res = await fetch(buildUrl(year, location), {
       next: { revalidate: 21600 },
     });
     if (!res.ok) return null;
@@ -106,8 +111,8 @@ export async function getCalendarYear(year: number): Promise<CalendarYear | null
     return {
       title: data.title ?? `Hebcal ${year}`,
       location: {
-        title: data.location?.title ?? CALENDAR_LOCATION,
-        tzid: data.location?.tzid ?? CALENDAR_TZID,
+        title: data.location?.title ?? location.name,
+        tzid: data.location?.tzid ?? location.tzid,
       },
       events: normalizeItems(data.items),
     };
@@ -117,7 +122,9 @@ export async function getCalendarYear(year: number): Promise<CalendarYear | null
 }
 
 /** Today as YYYY-MM-DD in the calendar's timezone. */
-export function todayInCalendarZone(tzid = CALENDAR_TZID): string {
+export function todayInCalendarZone(
+  tzid = DEFAULT_CALENDAR_LOCATION.tzid,
+): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: tzid,
     year: "numeric",
