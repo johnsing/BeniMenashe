@@ -3,7 +3,6 @@ import { getTranslations } from "next-intl/server";
 import { getViewer } from "@/lib/auth";
 import SocialShell from "@/components/Social/SocialShell";
 import QaDetail from "@/components/Qa/QaDetail";
-import "@/styles/qa.css";
 
 export async function generateMetadata({
   params,

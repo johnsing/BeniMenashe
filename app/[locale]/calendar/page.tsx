@@ -24,7 +24,6 @@ import {
   todayInCalendarZone,
 } from "@/lib/hebcal";
 import { intlLocale } from "@/lib/format";
-import "@/styles/calendar.css";
 
 export async function generateMetadata({
   params,

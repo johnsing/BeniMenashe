@@ -4,7 +4,6 @@ import { getTranslations } from "next-intl/server";
 import { getViewer } from "@/lib/auth";
 import SocialShell from "@/components/Social/SocialShell";
 import VideosBoard from "@/components/Videos/VideosBoard";
-import "@/styles/videos.css";
 
 export async function generateMetadata({
   params,
