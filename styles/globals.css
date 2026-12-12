@@ -209,23 +209,7 @@ a.card:active {
   height: auto;
 }
 
-/* ---------- Q&A page ---------- */
-.qa-form {
-  display: flex;
-  gap: 0.75rem;
-  margin-bottom: 2rem;
-}
-
-/* Forms: stack gracefully on narrow screens */
-@media (max-width: 560px) {
-  .qa-form {
-    flex-direction: column;
-  }
-  .qa-form .btn {
-    width: 100%;
-  }
-}
-
+/* ---------- Forms ---------- */
 .input {
   flex: 1;
   min-width: 0;
@@ -269,13 +253,6 @@ a.card:active {
 
 .btn:active {
   transform: scale(0.97);
-}
-
-.qa-card {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
 }
 
 /* ---------- Portal home ---------- */

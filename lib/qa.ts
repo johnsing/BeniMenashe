@@ -1,28 +1,146 @@
-// lib/qa.ts — client-side Q&A storage and formatting helpers
+// lib/qa.ts — client-side Q&A store (clean slate, versioned)
 
-import {
-  INITIAL_QUESTIONS,
-  type Answer,
-  type Question,
-} from "@/content/qa";
+export type QaQuestion = {
+  id: string;
+  title: string;
+  body: string;
+  author: string;
+  votes: number;
+  views: number;
+  tags: string[];
+  createdAt: number;
+};
 
-export const STORAGE_Q = "n-menashe:qa";
-export const STORAGE_VOTED = "n-menashe:qa-voted";
-export const STORAGE_ANSWERS = "n-menashe:qa-answers";
+export type QaAnswer = {
+  id: string;
+  author: string;
+  body: string;
+  createdAt: number;
+};
 
+export type QaStore = {
+  questions: QaQuestion[];
+  answers: Record<string, QaAnswer[]>;
+  votes: string[];
+};
+
+/** The old Q&A keys are deliberately removed so no legacy demo data survives. */
+const LEGACY_STORAGE_KEYS = [
+  "n-menashe:qa",
+  "n-menashe:qa-voted",
+  "n-menashe:qa-answers",
+];
+
+const STORAGE_KEY = "n-menashe:qa:v2";
 const QA_STORAGE_CHANGE = "qa-storage-change";
+
+const EMPTY_STORE: QaStore = { questions: [], answers: {}, votes: [] };
+const EMPTY_SNAPSHOT = JSON.stringify(EMPTY_STORE);
+
 let cachedSnapshot: string | null = null;
 
-/** Stable snapshot for useSyncExternalStore (hydrated client state). */
-export function getQaSnapshot(): string {
-  if (cachedSnapshot === null) {
-    cachedSnapshot = JSON.stringify({
-      questions: loadQuestions(),
-      answers: loadAnswers(),
-      voted: [...loadVoted()],
-    });
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isQuestion(value: unknown): value is QaQuestion {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value.id === "string" &&
+    typeof value.title === "string" &&
+    typeof value.body === "string" &&
+    typeof value.author === "string" &&
+    typeof value.createdAt === "number"
+  );
+}
+
+function isAnswer(value: unknown): value is QaAnswer {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value.id === "string" &&
+    typeof value.author === "string" &&
+    typeof value.body === "string" &&
+    typeof value.createdAt === "number"
+  );
+}
+
+function normalizeQuestion(question: QaQuestion): QaQuestion {
+  return {
+    ...question,
+    votes: Number.isFinite(question.votes) ? Math.max(0, question.votes) : 0,
+    views: Number.isFinite(question.views) ? Math.max(0, question.views) : 0,
+    tags: Array.isArray(question.tags)
+      ? question.tags.filter((tag): tag is string => typeof tag === "string")
+      : [],
+  };
+}
+
+function normalizeStore(value: unknown): QaStore {
+  if (!isRecord(value)) return { questions: [], answers: {}, votes: [] };
+
+  const questions = Array.isArray(value.questions)
+    ? value.questions.filter(isQuestion).map(normalizeQuestion)
+    : [];
+
+  const questionIds = new Set(questions.map((question) => question.id));
+
+  const answers: Record<string, QaAnswer[]> = {};
+  if (isRecord(value.answers)) {
+    for (const [questionId, entries] of Object.entries(value.answers)) {
+      if (!questionIds.has(questionId) || !Array.isArray(entries)) continue;
+      answers[questionId] = entries.filter(isAnswer);
+    }
   }
+
+  const votes = Array.isArray(value.votes)
+    ? value.votes.filter(
+        (id): id is string => typeof id === "string" && questionIds.has(id),
+      )
+    : [];
+
+  return { questions, answers, votes };
+}
+
+function purgeLegacyStorage() {
+  if (typeof window === "undefined") return;
+  try {
+    for (const key of LEGACY_STORAGE_KEYS) window.localStorage.removeItem(key);
+  } catch {
+    // Private mode or blocked storage: nothing to clean up.
+  }
+}
+
+purgeLegacyStorage();
+
+export function loadQaStore(): QaStore {
+  if (typeof window === "undefined") return { questions: [], answers: {}, votes: [] };
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { questions: [], answers: {}, votes: [] };
+    return normalizeStore(JSON.parse(raw));
+  } catch {
+    return { questions: [], answers: {}, votes: [] };
+  }
+}
+
+function saveQaStore(store: QaStore): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+  } catch {
+    // Private mode: the UI still works for the current render.
+  }
+}
+
+/** Stable snapshot for useSyncExternalStore. */
+export function getQaSnapshot(): string {
+  if (cachedSnapshot === null) cachedSnapshot = JSON.stringify(loadQaStore());
   return cachedSnapshot;
+}
+
+/** Server and first-hydration snapshot: no browser storage exists yet. */
+export function getServerQaSnapshot(): string {
+  return EMPTY_SNAPSHOT;
 }
 
 export function subscribeToQa(onStoreChange: () => void): () => void {
@@ -30,8 +148,10 @@ export function subscribeToQa(onStoreChange: () => void): () => void {
     cachedSnapshot = null;
     onStoreChange();
   };
+
   window.addEventListener("storage", onChange);
   window.addEventListener(QA_STORAGE_CHANGE, onChange);
+
   return () => {
     window.removeEventListener("storage", onChange);
     window.removeEventListener(QA_STORAGE_CHANGE, onChange);
@@ -39,98 +159,108 @@ export function subscribeToQa(onStoreChange: () => void): () => void {
 }
 
 export function publishQaChange(): void {
+  if (typeof window === "undefined") return;
   cachedSnapshot = null;
   window.dispatchEvent(new Event(QA_STORAGE_CHANGE));
 }
 
-/** Timestamp helper for event handlers (keeps render pure). */
-export function nowMs(): number {
-  return Date.now();
-}
-
-// ── storage helpers (safe on server: return defaults) ──────
-
-export function loadQuestions(): Question[] {
-  if (typeof window === "undefined") return INITIAL_QUESTIONS;
-  try {
-    const raw = window.localStorage.getItem(STORAGE_Q);
-    if (!raw) return INITIAL_QUESTIONS;
-    const parsed = JSON.parse(raw) as Question[];
-    // Tolerate older stored shapes missing newer fields.
-    return parsed.map((q) => ({
-      ...q,
-      answers: q.answers ?? 0,
-      views: q.views ?? 0,
-      tags: q.tags ?? [],
-      createdAtTs: q.createdAtTs ?? Date.now(),
-    }));
-  } catch {
-    return INITIAL_QUESTIONS;
+function makeId(prefix: string): string {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+    return `${prefix}-${crypto.randomUUID()}`;
   }
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 }
 
-export function saveQuestions(questions: Question[]): void {
-  try {
-    window.localStorage.setItem(STORAGE_Q, JSON.stringify(questions));
-  } catch {
-    /* private mode */
+export function addQaQuestion(input: {
+  title: string;
+  body: string;
+  tags: string[];
+  author: string;
+}): QaQuestion {
+  const store = loadQaStore();
+  const question: QaQuestion = {
+    id: makeId("q"),
+    title: input.title.trim(),
+    body: input.body.trim(),
+    tags: input.tags,
+    author: input.author.trim() || "Anonymous",
+    votes: 0,
+    views: 0,
+    createdAt: Date.now(),
+  };
+
+  store.questions.unshift(question);
+  saveQaStore(store);
+  publishQaChange();
+  return question;
+}
+
+export function addQaAnswer(
+  questionId: string,
+  input: { body: string; author: string },
+): QaAnswer | null {
+  const store = loadQaStore();
+  if (!store.questions.some((question) => question.id === questionId)) return null;
+
+  const answer: QaAnswer = {
+    id: makeId("a"),
+    body: input.body.trim(),
+    author: input.author.trim() || "Anonymous",
+    createdAt: Date.now(),
+  };
+
+  store.answers[questionId] = [...(store.answers[questionId] ?? []), answer];
+  saveQaStore(store);
+  publishQaChange();
+  return answer;
+}
+
+export function toggleQaVote(questionId: string): boolean {
+  const store = loadQaStore();
+  const question = store.questions.find((item) => item.id === questionId);
+  if (!question) return false;
+
+  const hasVoted = store.votes.includes(questionId);
+  if (hasVoted) {
+    store.votes = store.votes.filter((id) => id !== questionId);
+    question.votes = Math.max(0, question.votes - 1);
+  } else {
+    store.votes.push(questionId);
+    question.votes += 1;
   }
+
+  saveQaStore(store);
+  publishQaChange();
+  return !hasVoted;
 }
 
-export function loadVoted(): Set<string> {
-  if (typeof window === "undefined") return new Set();
-  try {
-    const raw = window.localStorage.getItem(STORAGE_VOTED);
-    return new Set(raw ? (JSON.parse(raw) as string[]) : []);
-  } catch {
-    return new Set();
+export function recordQaView(questionId: string): void {
+  const store = loadQaStore();
+  const question = store.questions.find((item) => item.id === questionId);
+  if (!question) return;
+
+  question.views += 1;
+  saveQaStore(store);
+  publishQaChange();
+}
+
+export function answerCount(store: QaStore, questionId: string): number {
+  return store.answers[questionId]?.length ?? 0;
+}
+
+export function sanitizeTags(value: string): string[] {
+  const seen = new Set<string>();
+  const tags: string[] = [];
+
+  for (const part of value.split(",")) {
+    const tag = part.trim().replace(/^#/, "").replace(/\s+/g, " ");
+    if (!tag) continue;
+    const key = tag.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    tags.push(tag.slice(0, 24));
+    if (tags.length === 4) break;
   }
+
+  return tags;
 }
-
-export function saveVoted(voted: Set<string>): void {
-  try {
-    window.localStorage.setItem(STORAGE_VOTED, JSON.stringify([...voted]));
-  } catch {
-    /* private mode */
-  }
-}
-
-export type AnswersStore = Record<string, Answer[]>;
-
-export function loadAnswers(): AnswersStore {
-  if (typeof window === "undefined") return {};
-  try {
-    const raw = window.localStorage.getItem(STORAGE_ANSWERS);
-    return raw ? (JSON.parse(raw) as AnswersStore) : {};
-  } catch {
-    return {};
-  }
-}
-
-export function saveAnswers(store: AnswersStore): void {
-  try {
-    window.localStorage.setItem(STORAGE_ANSWERS, JSON.stringify(store));
-  } catch {
-    /* private mode */
-  }
-}
-
-// ── misc helpers ────────────────────────────────────────────
-
-export const relTime = (ts: number): string => {
-  const diffMin = Math.round((Date.now() - ts) / 60_000);
-  const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
-  if (diffMin < 1) return "just now";
-  if (diffMin < 60) return rtf.format(-diffMin, "minute");
-  const h = Math.round(diffMin / 60);
-  if (h < 24) return rtf.format(-h, "hour");
-  return rtf.format(-Math.round(h / 24), "day");
-};
-
-export const initials = (name: string): string =>
-  name
-    .split(" ")
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
