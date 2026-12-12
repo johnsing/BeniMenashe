@@ -1,0 +1,240 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { FiCheckCircle, FiX } from "react-icons/fi";
+import {
+  addVideo,
+  parseYouTubeId,
+  sanitizeVideoTags,
+  videoThumbnail,
+  type Video,
+} from "@/lib/videos";
+
+export default function AddVideoDialog({
+  onClose,
+  onCreated,
+}: {
+  onClose: () => void;
+  onCreated: (video: Video) => void;
+}) {
+  const t = useTranslations("Social.videos");
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const [url, setUrl] = useState("");
+  const [title, setTitle] = useState("");
+  const [speaker, setSpeaker] = useState("");
+  const [description, setDescription] = useState("");
+  const [tags, setTags] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (!dialog.open) dialog.showModal();
+    dialog.querySelector<HTMLInputElement>("input")?.focus();
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (dialog.open) dialog.close();
+    };
+  }, []);
+
+  const previewId = parseYouTubeId(url);
+
+  function clearError() {
+    if (error) setError(null);
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const trimmedTitle = title.trim();
+    if (!previewId) {
+      setError(t("addDialog.urlError"));
+      return;
+    }
+    if (trimmedTitle.length < 3 || trimmedTitle.length > 120) {
+      setError(t("addDialog.titleError"));
+      return;
+    }
+    if (speaker.trim().length > 80) {
+      setError(t("addDialog.speakerError"));
+      return;
+    }
+    if (description.trim().length > 800) {
+      setError(t("addDialog.descriptionError"));
+      return;
+    }
+
+    const result = addVideo({
+      url,
+      title: trimmedTitle,
+      speaker,
+      description,
+      tags: sanitizeVideoTags(tags),
+    });
+
+    if (!result.ok) {
+      setError(
+        result.reason === "duplicate"
+          ? t("addDialog.duplicateError")
+          : t("addDialog.urlError"),
+      );
+      return;
+    }
+
+    onCreated(result.video);
+  }
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="videos-dialog videos-add-dialog"
+      aria-labelledby="videos-add-title"
+      aria-describedby="videos-add-subtitle"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onMouseDown={(event) => {
+        if (event.target === dialogRef.current) onClose();
+      }}
+    >
+      <form className="videos-add-form" onSubmit={handleSubmit} noValidate>
+        <div className="videos-dialog-head">
+          <div>
+            <p className="videos-kicker">{t("addDialog.kicker")}</p>
+            <h2 id="videos-add-title">{t("addDialog.title")}</h2>
+            <p className="muted" id="videos-add-subtitle">
+              {t("addDialog.subtitle")}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="videos-dialog-close"
+            onClick={onClose}
+            aria-label={t("addDialog.close")}
+          >
+            <FiX aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="videos-dialog-body">
+          <label className="field">
+            {t("addDialog.url")}
+            <input
+              className="input"
+              type="url"
+              value={url}
+              onChange={(event) => {
+                setUrl(event.target.value);
+                clearError();
+              }}
+              placeholder={t("addDialog.urlPlaceholder")}
+              dir="ltr"
+              spellCheck={false}
+            />
+            <span className="field-hint">{t("addDialog.urlHint")}</span>
+          </label>
+
+          {previewId && (
+            <div className="videos-url-preview">
+              <Image
+                src={videoThumbnail(previewId)}
+                alt=""
+                fill
+                sizes="(min-width: 560px) 440px, 100vw"
+                className="videos-url-preview-img"
+              />
+              <span>
+                <FiCheckCircle aria-hidden="true" />
+                {t("addDialog.preview")}
+              </span>
+            </div>
+          )}
+
+          <label className="field">
+            {t("addDialog.titleLabel")}
+            <input
+              className="input"
+              value={title}
+              onChange={(event) => {
+                setTitle(event.target.value);
+                clearError();
+              }}
+              placeholder={t("addDialog.titlePlaceholder")}
+              maxLength={120}
+            />
+            <span className="field-hint">{t("addDialog.titleHint")}</span>
+          </label>
+
+          <label className="field">
+            {t("addDialog.speaker")}
+            <input
+              className="input"
+              value={speaker}
+              onChange={(event) => {
+                setSpeaker(event.target.value);
+                clearError();
+              }}
+              placeholder={t("addDialog.speakerPlaceholder")}
+              maxLength={80}
+            />
+          </label>
+
+          <label className="field">
+            {t("addDialog.description")}
+            <textarea
+              className="input videos-add-textarea"
+              value={description}
+              onChange={(event) => {
+                setDescription(event.target.value);
+                clearError();
+              }}
+              placeholder={t("addDialog.descriptionPlaceholder")}
+              rows={4}
+              maxLength={800}
+            />
+          </label>
+
+          <label className="field">
+            {t("addDialog.tags")}
+            <input
+              className="input"
+              value={tags}
+              onChange={(event) => {
+                setTags(event.target.value);
+                clearError();
+              }}
+              placeholder={t("addDialog.tagsPlaceholder")}
+            />
+            <span className="field-hint">{t("addDialog.tagsHint")}</span>
+          </label>
+
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
+        </div>
+
+        <div className="videos-dialog-foot">
+          <button type="button" className="btn" onClick={onClose}>
+            {t("addDialog.cancel")}
+          </button>
+          <button type="submit" className="btn btn-primary">
+            {t("addDialog.submit")}
+          </button>
+        </div>
+      </form>
+    </dialog>
+  );
+}

@@ -183,6 +183,72 @@
         "answerGuideline": "Be kind and constructive."
       }
     },
+    "videos": {
+      "metaTitle": "Videos",
+      "metaDescription": "Torah and holiday teachings from the Bnei Menashe community — watch, learn, and share.",
+      "kicker": "Beit Midrash · Media",
+      "title": "Videos",
+      "subtitle": "Torah and holiday teachings — watch, learn, and share.",
+      "add": "Add a video",
+      "community": "Community",
+      "playVideo": "Play video",
+      "privacy": "Privacy-enhanced playback via youtube-nocookie.com. Nothing loads until you press play.",
+      "stats": {
+        "videos": "Videos",
+        "speakers": "Speakers",
+        "topics": "Topics"
+      },
+      "searchPlaceholder": "Search videos, speakers and topics…",
+      "searchLabel": "Search videos",
+      "clearSearch": "Clear search",
+      "tabsLabel": "Sort videos",
+      "tabs": {
+        "latest": "Latest",
+        "title": "A–Z"
+      },
+      "filterLabel": "Filter by topic",
+      "allTags": "All",
+      "emptyTitle": "No videos yet",
+      "emptyBody": "Add a teaching, a shiur, or a holiday explainer to start the collection.",
+      "emptyCta": "Add the first video",
+      "noResultsTitle": "No videos match",
+      "noResultsBody": "Try another word, or clear the filters.",
+      "clearFilters": "Clear filters",
+      "player": {
+        "kicker": "Now playing",
+        "close": "Close",
+        "watchOnYouTube": "Watch on YouTube",
+        "remove": "Remove video",
+        "confirmRemove": "Tap again to remove"
+      },
+      "addDialog": {
+        "kicker": "New video",
+        "title": "Add a video",
+        "subtitle": "Paste a YouTube link and describe what people will learn.",
+        "close": "Close",
+        "url": "YouTube link",
+        "urlPlaceholder": "https://www.youtube.com/watch?v=…",
+        "urlHint": "Watch, share, Shorts and embed links all work.",
+        "preview": "Thumbnail found",
+        "titleLabel": "Title",
+        "titlePlaceholder": "What is this teaching about?",
+        "titleHint": "Keep it clear and specific.",
+        "speaker": "Speaker or channel",
+        "speakerPlaceholder": "e.g. Rabbi David L.",
+        "description": "Description",
+        "descriptionPlaceholder": "What will people learn? Add sources or timestamps…",
+        "tags": "Topics",
+        "tagsPlaceholder": "Torah, Parasha",
+        "tagsHint": "Up to 4 topics, separated by commas.",
+        "submit": "Add video",
+        "cancel": "Cancel",
+        "urlError": "Paste a valid YouTube link or 11-character video ID.",
+        "duplicateError": "This video is already in the collection.",
+        "titleError": "Add a title between 3 and 120 characters.",
+        "speakerError": "Keep the speaker under 80 characters.",
+        "descriptionError": "Keep the description under 800 characters."
+      }
+    },
     "post": {
       "by": "by",
       "minRead": "{count} min read",

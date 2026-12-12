@@ -183,6 +183,72 @@
         "answerGuideline": "Chomcha a, thilpha a gelh in."
       }
     },
+    "videos": {
+      "metaTitle": "VIDEO HO",
+      "metaDescription": "Bnei Menashe community a kon Torah leh chag thuhil ho — vah in, thimjil in, sem khom in.",
+      "kicker": "BEIT MIDRASH · MEDIA",
+      "title": "VIDEO HO",
+      "subtitle": "Torah leh chag thuhil ho — vah in, thimjil in, sem khom in.",
+      "add": "Video belh in",
+      "community": "Community",
+      "playVideo": "Video vah in",
+      "privacy": "youtube-nocookie.com toh private a vah ahi. Play na toh mateng bangma load lo.",
+      "stats": {
+        "videos": "video",
+        "speakers": "speaker",
+        "topics": "topic"
+      },
+      "searchPlaceholder": "Video, speaker leh topic zong in…",
+      "searchLabel": "Video zongna",
+      "clearSearch": "Zongna lakkhi",
+      "tabsLabel": "Video sort bolna",
+      "tabs": {
+        "latest": "Athasa",
+        "title": "A–Z"
+      },
+      "filterLabel": "Topic in filter bolna",
+      "allTags": "VAH",
+      "emptyTitle": "Video la om lo",
+      "emptyBody": "Thuhil, shiur ahin lah chag genna belh in, collection kipan dingin.",
+      "emptyCta": "Video masa belh in",
+      "noResultsTitle": "Na zong dan toh video kimu lo",
+      "noResultsBody": "Mikhat lai zong in, ahin lah filter lakkhi in.",
+      "clearFilters": "Filter lakkhi",
+      "player": {
+        "kicker": "TUNA VAH",
+        "close": "KHAR",
+        "watchOnYouTube": "YouTube ah vah in",
+        "remove": "Video lakhin",
+        "confirmRemove": "Lakhin dingin khat lai click in"
+      },
+      "addDialog": {
+        "kicker": "VIDEO THASA",
+        "title": "Video belh in",
+        "subtitle": "YouTube link paste in, mi ho in bang thimjil ding ti gen in.",
+        "close": "KHAR",
+        "url": "YouTube link",
+        "urlPlaceholder": "https://www.youtube.com/watch?v=…",
+        "urlHint": "Watch, share, Shorts ahin lah embed link a pha.",
+        "preview": "Thumbnail kimu",
+        "titleLabel": "Title",
+        "titlePlaceholder": "Hiche thuhil hi bang chan?",
+        "titleHint": "A chomcha leh a khena theih in gelh in.",
+        "speaker": "Speaker ahin lah channel",
+        "speakerPlaceholder": "chunnem: Rabbi David L.",
+        "description": "Description",
+        "descriptionPlaceholder": "Mi ho in bang thimjil ding? Source ahin lah hun gelh in…",
+        "tags": "Topic ho",
+        "tagsPlaceholder": "Torah, Parasha",
+        "tagsHint": "Topic 4 lai, comma in khen.",
+        "submit": "Video belh in",
+        "cancel": "Cancel",
+        "urlError": "YouTube link pha ahin lah video ID character 11 gelh in.",
+        "duplicateError": "Hiche video hi collection ah a om ta.",
+        "titleError": "Title hi character 3–120 sunga om in.",
+        "speakerError": "Speaker hi character 80 sunga om in.",
+        "descriptionError": "Description hi character 800 sunga om in."
+      }
+    },
     "post": {
       "by": "gelh",
       "minRead": "{count} min sunga simthei",

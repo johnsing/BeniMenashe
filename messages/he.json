@@ -183,6 +183,72 @@
         "answerGuideline": "כתבו בטוב טעם ובכבוד."
       }
     },
+    "videos": {
+      "metaTitle": "סרטונים",
+      "metaDescription": "שיעורי תורה וחגים מקהילת בני מנשה — לצפייה, לימוד ושיתוף.",
+      "kicker": "בית מדרש · מדיה",
+      "title": "סרטונים",
+      "subtitle": "שיעורי תורה וחגים — לצפייה, לימוד ושיתוף.",
+      "add": "הוספת סרטון",
+      "community": "קהילה",
+      "playVideo": "נגינת הסרטון",
+      "privacy": "נגינה מוגנת פרטיות דרך youtube-nocookie.com. שום דבר לא נטען עד שלוחצים על נגן.",
+      "stats": {
+        "videos": "סרטונים",
+        "speakers": "מרצים",
+        "topics": "נושאים"
+      },
+      "searchPlaceholder": "חיפוש סרטונים, מרצים ונושאים…",
+      "searchLabel": "חיפוש סרטונים",
+      "clearSearch": "ניקוי החיפוש",
+      "tabsLabel": "מיון סרטונים",
+      "tabs": {
+        "latest": "אחרונים",
+        "title": "א–ת"
+      },
+      "filterLabel": "סינון לפי נושא",
+      "allTags": "הכל",
+      "emptyTitle": "אין עדיין סרטונים",
+      "emptyBody": "הוסיפו שיעור, שיחה או הסבר על חג כדי להתחיל את האוסף.",
+      "emptyCta": "הוספת הסרטון הראשון",
+      "noResultsTitle": "לא נמצאו סרטונים מתאימים",
+      "noResultsBody": "נסו מילה אחרת, או נקו את הסינון.",
+      "clearFilters": "ניקוי הסינון",
+      "player": {
+        "kicker": "מתנגן עכשיו",
+        "close": "סגירה",
+        "watchOnYouTube": "צפייה ב־YouTube",
+        "remove": "הסרת הסרטון",
+        "confirmRemove": "לחצו שוב להסרה"
+      },
+      "addDialog": {
+        "kicker": "סרטון חדש",
+        "title": "הוספת סרטון",
+        "subtitle": "הדביקו קישור ל־YouTube ותארו מה אפשר ללמוד ממנו.",
+        "close": "סגירה",
+        "url": "קישור ל־YouTube",
+        "urlPlaceholder": "https://www.youtube.com/watch?v=…",
+        "urlHint": "קישורי צפייה, שיתוף, Shorts ו־embed עובדים.",
+        "preview": "התמונה נמצאה",
+        "titleLabel": "כותרת",
+        "titlePlaceholder": "על מה השיעור?",
+        "titleHint": "כותרת ברורה וממוקדת.",
+        "speaker": "מרצה או ערוץ",
+        "speakerPlaceholder": "למשל: הרב דוד ל.",
+        "description": "תיאור",
+        "descriptionPlaceholder": "מה אפשר ללמוד? הוסיפו מקורות או זמנים…",
+        "tags": "נושאים",
+        "tagsPlaceholder": "תורה, פרשה",
+        "tagsHint": "עד 4 נושאים, מופרדים בפסיקים.",
+        "submit": "הוספת הסרטון",
+        "cancel": "ביטול",
+        "urlError": "הדביקו קישור YouTube תקין או מזהה סרטון בן 11 תווים.",
+        "duplicateError": "הסרטון הזה כבר נמצא באוסף.",
+        "titleError": "הכותרת צריכה להיות באורך 3–120 תווים.",
+        "speakerError": "שם המרצה עד 80 תווים.",
+        "descriptionError": "התיאור עד 800 תווים."
+      }
+    },
     "post": {
       "by": "מאת",
       "minRead": "{count} דקות קריאה",

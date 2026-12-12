@@ -1,14 +1,33 @@
-// app/[locale]/videos/page.tsx — Torah & holiday teachings
+// app/[locale]/videos/page.tsx — community video library
 import type { Metadata } from "next";
-import VideoGallery from "@/components/VideoGallery";
+import { getTranslations } from "next-intl/server";
+import { getViewer } from "@/lib/auth";
+import SocialShell from "@/components/Social/SocialShell";
+import VideosBoard from "@/components/Videos/VideosBoard";
 import "@/styles/videos.css";
 
-export const metadata: Metadata = {
-  title: "Videos",
-  description:
-    "Torah and holiday teachings — privacy-enhanced video lessons via youtube-nocookie.com.",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Social.videos" });
 
-export default function VideosPage() {
-  return <VideoGallery />;
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+  };
+}
+
+export default async function VideosPage() {
+  const viewer = await getViewer();
+
+  return (
+    <SocialShell viewer={viewer}>
+      <main className="videos-page">
+        <VideosBoard />
+      </main>
+    </SocialShell>
+  );
 }
