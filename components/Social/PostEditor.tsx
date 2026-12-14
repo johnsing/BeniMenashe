@@ -43,7 +43,6 @@ function ToolButton({
       className="editor-tool"
       title={label}
       aria-label={label}
-      onMouseDown={(event) => event.preventDefault()}
       onClick={onClick}
     >
       {children}
@@ -78,6 +77,7 @@ export default function PostEditor({
     end: number;
   } | null>(null);
   const bodyRef = useRef<HTMLTextAreaElement>(null);
+  const savedSelection = useRef<{ start: number; end: number } | null>(null);
 
   const action = mode === "edit" ? updatePost : createPost;
   const [state, formAction, pending] = useActionState(action, undefined);
@@ -102,12 +102,41 @@ export default function PostEditor({
     setPendingSelection({ start: selectionStart, end: selectionEnd });
   }
 
-  function wrapSelection(before: string, after: string) {
+  function rememberSelection() {
     const textarea = bodyRef.current;
     if (!textarea) return;
 
-    const start = textarea.selectionStart;
-    const end = textarea.selectionEnd;
+    savedSelection.current = {
+      start: textarea.selectionStart,
+      end: textarea.selectionEnd,
+    };
+  }
+
+  function getSelection() {
+    const textarea = bodyRef.current;
+    if (!textarea) return null;
+
+    const current = {
+      start: textarea.selectionStart,
+      end: textarea.selectionEnd,
+    };
+    const saved = savedSelection.current;
+    savedSelection.current = null;
+
+    // Tapping a toolbar button can blur the textarea and collapse the
+    // selection; fall back to the range captured on pointer-down.
+    if (current.start === current.end && saved && saved.start !== saved.end) {
+      return saved;
+    }
+
+    return current;
+  }
+
+  function wrapSelection(before: string, after: string) {
+    const selection = getSelection();
+    if (!selection) return;
+
+    const { start, end } = selection;
     const selected = body.slice(start, end);
     const next =
       body.slice(0, start) + before + selected + after + body.slice(end);
@@ -117,11 +146,10 @@ export default function PostEditor({
   }
 
   function toggleLinePrefix(prefix: string, stripPattern: RegExp) {
-    const textarea = bodyRef.current;
-    if (!textarea) return;
+    const selection = getSelection();
+    if (!selection) return;
 
-    const start = textarea.selectionStart;
-    const end = textarea.selectionEnd;
+    const { start, end } = selection;
     const lineStart = body.lastIndexOf("\n", start - 1) + 1;
     const nextBreak = body.indexOf("\n", end);
     const lineEnd = nextBreak === -1 ? body.length : nextBreak;
@@ -145,11 +173,10 @@ export default function PostEditor({
   }
 
   function insertLink() {
-    const textarea = bodyRef.current;
-    if (!textarea) return;
+    const selection = getSelection();
+    if (!selection) return;
 
-    const start = textarea.selectionStart;
-    const end = textarea.selectionEnd;
+    const { start, end } = selection;
     const selected = body.slice(start, end) || t("linkPlaceholder");
     const url = "https://";
     const next = `${body.slice(0, start)}[${selected}](${url})${body.slice(end)}`;
@@ -251,6 +278,8 @@ export default function PostEditor({
             className="editor-toolbar"
             role="toolbar"
             aria-label={t("formatting")}
+            onPointerDown={rememberSelection}
+            onMouseDown={rememberSelection}
           >
             <ToolButton
               label={t("heading")}
@@ -303,6 +332,9 @@ export default function PostEditor({
             value={body}
             onChange={(event) => setBody(event.target.value)}
             onKeyDown={handleBodyKeyDown}
+            onFocus={() => {
+              savedSelection.current = null;
+            }}
             placeholder={t("bodyPlaceholder")}
             minLength={20}
             maxLength={30000}
