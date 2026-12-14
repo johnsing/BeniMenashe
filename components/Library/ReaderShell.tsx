@@ -14,13 +14,7 @@ const LANGUAGE_OPTIONS: { value: Language; label: string }[] = [
 
 const SIZE_ORDER: TextSize[] = ["sm", "md", "lg"];
 
-export default function ReaderShell({
-  children,
-  attribution,
-}: {
-  children: ReactNode;
-  attribution?: ReactNode;
-}) {
+export default function ReaderShell({ children }: { children: ReactNode }) {
   const locale = useLocale();
   const [language, setLanguage] = useState<Language>(
     locale === "he" ? "he" : "both",
@@ -77,8 +71,6 @@ export default function ReaderShell({
       </div>
 
       <article className="lib-reader">{children}</article>
-
-      {attribution && <div className="lib-note">{attribution}</div>}
     </section>
   );
 }

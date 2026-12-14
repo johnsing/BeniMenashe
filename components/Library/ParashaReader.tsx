@@ -2,7 +2,6 @@ import { FiExternalLink } from "react-icons/fi";
 import { getSefariaText, parseStart } from "@/lib/sefaria";
 import ReaderShell from "./ReaderShell";
 import ReaderText from "./ReaderText";
-import SefariaNote from "./SefariaNote";
 
 /** Header + bilingual reader shared by the weekly and per-portion pages. */
 export default async function ParashaReader({
@@ -58,9 +57,7 @@ export default async function ParashaReader({
           </a>
         </div>
       ) : (
-        <ReaderShell
-          attribution={<SefariaNote text={text} href={sefariaHref} />}
-        >
+        <ReaderShell>
           <ReaderText chapters={text.chapters} bookName={bookName} />
         </ReaderShell>
       )}

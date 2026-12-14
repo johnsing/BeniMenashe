@@ -8,7 +8,6 @@ import { getSefariaText } from "@/lib/sefaria";
 import ChapterSelect from "@/components/Library/ChapterSelect";
 import ReaderShell from "@/components/Library/ReaderShell";
 import ReaderText from "@/components/Library/ReaderText";
-import SefariaNote from "@/components/Library/SefariaNote";
 
 export const revalidate = 86400;
 
@@ -95,9 +94,7 @@ export default async function ChapterPage({
           </a>
         </div>
       ) : (
-        <ReaderShell
-          attribution={<SefariaNote text={text} href={sefariaHref} />}
-        >
+        <ReaderShell>
           <ReaderText chapters={text.chapters} bookName={book.name} />
         </ReaderShell>
       )}
