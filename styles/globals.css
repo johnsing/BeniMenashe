@@ -1329,6 +1329,57 @@ a {
   color: var(--fg);
 }
 
+.editor-write {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem;
+  max-width: 100%;
+  width: fit-content;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.editor-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.editor-tool:hover {
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+
+.editor-tool:active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.editor-tool-sep {
+  width: 1px;
+  height: 20px;
+  margin-inline: 0.2rem;
+  background: var(--border);
+}
+
 .editor-body {
   width: 100%;
   min-height: 340px;

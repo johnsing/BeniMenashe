@@ -1,11 +1,55 @@
 "use client";
 
-import { useActionState, useState } from "react";
-import { FiEdit3, FiEye } from "react-icons/fi";
+import {
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
+import {
+  FiBold,
+  FiCode,
+  FiEdit3,
+  FiEye,
+  FiItalic,
+  FiLink,
+  FiList,
+  FiMessageSquare,
+  FiType,
+} from "react-icons/fi";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { createPost, updatePost } from "@/lib/actions/posts";
 import Markdown from "./Markdown";
+
+const HEADING_PREFIX = /^#{1,6}\s+/;
+const QUOTE_PREFIX = /^>\s?/;
+const LIST_PREFIX = /^[-*+]\s+/;
+
+function ToolButton({
+  label,
+  onClick,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      className="editor-tool"
+      title={label}
+      aria-label={label}
+      onMouseDown={(event) => event.preventDefault()}
+      onClick={onClick}
+    >
+      {children}
+    </button>
+  );
+}
 
 export default function PostEditor({
   mode,
@@ -29,10 +73,106 @@ export default function PostEditor({
   const [tags, setTags] = useState(initialTags);
   const [body, setBody] = useState(initialBody);
   const [tab, setTab] = useState<"write" | "preview">("write");
+  const [pendingSelection, setPendingSelection] = useState<{
+    start: number;
+    end: number;
+  } | null>(null);
+  const bodyRef = useRef<HTMLTextAreaElement>(null);
 
   const action = mode === "edit" ? updatePost : createPost;
   const [state, formAction, pending] = useActionState(action, undefined);
   const error = state?.error ? tErrors(state.error) : null;
+
+  useEffect(() => {
+    if (!pendingSelection) return;
+
+    const textarea = bodyRef.current;
+    if (!textarea) return;
+
+    textarea.focus();
+    textarea.setSelectionRange(pendingSelection.start, pendingSelection.end);
+  }, [pendingSelection]);
+
+  function replaceBody(
+    next: string,
+    selectionStart: number,
+    selectionEnd: number,
+  ) {
+    setBody(next);
+    setPendingSelection({ start: selectionStart, end: selectionEnd });
+  }
+
+  function wrapSelection(before: string, after: string) {
+    const textarea = bodyRef.current;
+    if (!textarea) return;
+
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const selected = body.slice(start, end);
+    const next =
+      body.slice(0, start) + before + selected + after + body.slice(end);
+    const innerStart = start + before.length;
+
+    replaceBody(next, innerStart, innerStart + selected.length);
+  }
+
+  function toggleLinePrefix(prefix: string, stripPattern: RegExp) {
+    const textarea = bodyRef.current;
+    if (!textarea) return;
+
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const lineStart = body.lastIndexOf("\n", start - 1) + 1;
+    const nextBreak = body.indexOf("\n", end);
+    const lineEnd = nextBreak === -1 ? body.length : nextBreak;
+    const lines = body.slice(lineStart, lineEnd).split("\n");
+    const removing = lines.every((line) => stripPattern.test(line));
+    const block = lines
+      .map((line) => {
+        const stripped = line.replace(stripPattern, "");
+        return removing ? stripped : prefix + stripped;
+      })
+      .join("\n");
+
+    const next = body.slice(0, lineStart) + block + body.slice(lineEnd);
+    const blockEnd = lineStart + block.length;
+
+    if (start === end) {
+      replaceBody(next, blockEnd, blockEnd);
+    } else {
+      replaceBody(next, lineStart, blockEnd);
+    }
+  }
+
+  function insertLink() {
+    const textarea = bodyRef.current;
+    if (!textarea) return;
+
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const selected = body.slice(start, end) || t("linkPlaceholder");
+    const url = "https://";
+    const next = `${body.slice(0, start)}[${selected}](${url})${body.slice(end)}`;
+    const urlStart = start + selected.length + 3;
+
+    replaceBody(next, urlStart, urlStart + url.length);
+  }
+
+  function handleBodyKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (!(event.metaKey || event.ctrlKey) || event.altKey) return;
+
+    const key = event.key.toLowerCase();
+    if (key === "b") {
+      event.preventDefault();
+      wrapSelection("**", "**");
+    } else if (key === "i") {
+      event.preventDefault();
+      wrapSelection("*", "*");
+    } else if (key === "k") {
+      event.preventDefault();
+      insertLink();
+    }
+  }
 
   return (
     <form action={formAction} className="editor">
@@ -106,17 +246,71 @@ export default function PostEditor({
       </div>
 
       {tab === "write" ? (
-        <textarea
-          name="body"
-          className="input editor-body"
-          value={body}
-          onChange={(event) => setBody(event.target.value)}
-          placeholder={t("bodyPlaceholder")}
-          minLength={20}
-          maxLength={30000}
-          rows={18}
-          required
-        />
+        <div className="editor-write">
+          <div
+            className="editor-toolbar"
+            role="toolbar"
+            aria-label={t("formatting")}
+          >
+            <ToolButton
+              label={t("heading")}
+              onClick={() => toggleLinePrefix("## ", HEADING_PREFIX)}
+            >
+              <FiType aria-hidden="true" />
+            </ToolButton>
+            <span className="editor-tool-sep" aria-hidden="true" />
+            <ToolButton
+              label={t("bold")}
+              onClick={() => wrapSelection("**", "**")}
+            >
+              <FiBold aria-hidden="true" />
+            </ToolButton>
+            <ToolButton
+              label={t("italic")}
+              onClick={() => wrapSelection("*", "*")}
+            >
+              <FiItalic aria-hidden="true" />
+            </ToolButton>
+            <ToolButton
+              label={t("code")}
+              onClick={() => wrapSelection("`", "`")}
+            >
+              <FiCode aria-hidden="true" />
+            </ToolButton>
+            <span className="editor-tool-sep" aria-hidden="true" />
+            <ToolButton
+              label={t("quote")}
+              onClick={() => toggleLinePrefix("> ", QUOTE_PREFIX)}
+            >
+              <FiMessageSquare aria-hidden="true" />
+            </ToolButton>
+            <ToolButton
+              label={t("list")}
+              onClick={() => toggleLinePrefix("- ", LIST_PREFIX)}
+            >
+              <FiList aria-hidden="true" />
+            </ToolButton>
+            <span className="editor-tool-sep" aria-hidden="true" />
+            <ToolButton label={t("link")} onClick={insertLink}>
+              <FiLink aria-hidden="true" />
+            </ToolButton>
+          </div>
+
+          <textarea
+            ref={bodyRef}
+            name="body"
+            className="input editor-body"
+            value={body}
+            onChange={(event) => setBody(event.target.value)}
+            onKeyDown={handleBodyKeyDown}
+            placeholder={t("bodyPlaceholder")}
+            minLength={20}
+            maxLength={30000}
+            rows={18}
+            dir="auto"
+            required
+          />
+        </div>
       ) : (
         <>
           <input type="hidden" name="body" value={body} />
