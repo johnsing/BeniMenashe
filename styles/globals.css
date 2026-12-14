@@ -4437,6 +4437,14 @@ a {
 }
 
 /* ---------- Ask dialog ---------- */
+/* Tailwind's preflight strips the UA `dialog { margin: auto }`, which pins
+   modal dialogs to the top-left. Restore it for the Ask and Add Video forms
+   so both open centered in LTR and RTL. */
+.qa-dialog:has(.qa-dialog-form),
+.videos-dialog:has(.videos-add-form) {
+  margin: auto;
+}
+
 .qa-dialog {
   width: min(600px, calc(100vw - 2rem));
   max-height: min(88vh, 760px);
