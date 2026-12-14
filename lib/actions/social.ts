@@ -12,8 +12,8 @@ import {
 } from "@/lib/community";
 
 function localeFrom(formData: FormData) {
-  const value = String(formData.get("locale") ?? "td");
-  return value === "he" || value === "en" ? value : "td";
+  const value = String(formData.get("locale") ?? "en");
+  return value === "he" ? "he" : "en";
 }
 
 export async function toggleReactionAction(postId: string) {

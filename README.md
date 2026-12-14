@@ -1,10 +1,10 @@
 # N-MENASHE
 
-Torah, calendar, and community — a mobile-first web app. A trilingual community platform with posts, comments, tags and profiles, alongside a Hebrew calendar of holidays and Shabbat times, the full Tanakh as a bilingual reader, weekly parasha pages, curated video teachings, and a community Q&A.
+Torah, calendar, and community — a mobile-first web app. A bilingual community platform with posts, comments, tags and profiles, alongside a Hebrew calendar of holidays and Shabbat times, the full Tanakh as a bilingual reader, weekly parasha pages, curated video teachings, and a community Q&A.
 
 ## Features
 
-- **Community** — a DEV-style feed with accounts, Markdown posts, tags, reactions, comments, bookmarks, follows, profiles and search, in Thadou (default), Hebrew (RTL) and English.
+- **Community** — a DEV-style feed with accounts, Markdown posts, tags, reactions, comments, bookmarks, follows, profiles and search, in English (default) and Hebrew (RTL).
 - **Explore** — the portal section map for the wider N-MENASHE project.
 - **Calendar** — a monthly Hebrew calendar for São Paulo with holidays, Rosh Chodesh, parashot, candle lighting and havdalah times, plus a "coming up" list. Events for the selected day appear in a detail panel beneath the month grid.
 - **Library** — all 39 books of the Tanakh (Torah, Nevi'im, Ketuvim). Click a book → see all its chapters → read any chapter with **verse-by-verse Hebrew (RTL) + English**, powered by the free Sefaria API (no key required).
@@ -17,7 +17,7 @@ Torah, calendar, and community — a mobile-first web app. A trilingual communit
 
 - Next.js 16 (App Router, Turbopack) · React 19 · TypeScript
 - Tailwind CSS v4 + CSS custom properties
-- next-intl (Thadou, Hebrew, English routing)
+- next-intl (English, Hebrew routing)
 - SQLite via Node's built-in `node:sqlite` — local database in `data/`, seeded automatically
 - React Markdown + remark-gfm for post rendering
 - Hebcal API (Hebrew calendar & Shabbat times) · Sefaria API (biblical text)
@@ -73,8 +73,8 @@ components/
 ├── Library/                  # Book browser, reader shell, chapter select
 ├── Calendar/                 # Month grid + selected-day event list
 ├── providers/                # SmoothScroll (Lenis + GSAP)
-├── LocaleSwitcher.tsx        # TD / HE / EN switcher
-└── VideoGallery.tsx          # Video teachings gallery
+├── LocaleSwitcher.tsx        # HE / EN switcher
+└── Videos/                   # Community video library
 content/                      # Static content (books, parashiyot, Q&A seed)
 lib/
 ├── actions/                  # Server actions (auth, posts, social)
@@ -84,9 +84,9 @@ lib/
 ├── sefaria.ts                # Sefaria API client + HTML sanitizer
 ├── hebcal.ts                 # Hebcal API client for the Jewish calendar
 └── calendarTone.ts           # Shared event colors + category labels
-styles/                       # Global, library, Q&A, videos, calendar CSS
+styles/                       # Single global stylesheet (tokens, shell, all pages)
 i18n/                         # next-intl routing, navigation, request config
-messages/                     # td.json, he.json, en.json
+messages/                     # en.json, he.json
 proxy.ts                      # Locale middleware
 ```
 

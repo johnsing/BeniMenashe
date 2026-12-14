@@ -1,12 +1,11 @@
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  // Thadou (Kuki) is the community's first language.
-  // Hebrew is the local language in Israel; English is kept as a fallback.
-  locales: ["td", "he", "en"],
-  defaultLocale: "td",
+  // English is the default; Hebrew is the local language in Israel.
+  locales: ["he", "en"],
+  defaultLocale: "en",
 
-  // `/` serves Thadou, `/he` Hebrew, `/en` English.
+  // `/` serves English, `/he` Hebrew.
   localePrefix: "as-needed",
 
   // Keep the default predictable until the language preference is chosen.

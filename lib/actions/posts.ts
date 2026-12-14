@@ -24,8 +24,8 @@ export type CommentState = { error?: string; success?: boolean } | undefined;
 const TAG_RE = /^[a-z0-9-]{1,24}$/;
 
 function localeFrom(formData: FormData) {
-  const value = String(formData.get("locale") ?? "td");
-  return value === "he" || value === "en" ? value : "td";
+  const value = String(formData.get("locale") ?? "en");
+  return value === "he" ? "he" : "en";
 }
 
 function parseTags(value: string) {

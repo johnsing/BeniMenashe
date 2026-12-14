@@ -6,13 +6,11 @@ import { getPathname, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
 const LABELS: Record<string, string> = {
-  td: "TD",
   he: "עב",
   en: "EN",
 };
 
 const NAMES: Record<string, string> = {
-  td: "Thadou",
   he: "עברית",
   en: "English",
 };

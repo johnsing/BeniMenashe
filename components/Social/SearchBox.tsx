@@ -2,6 +2,7 @@
 
 import { FiSearch } from "react-icons/fi";
 import { useLocale, useTranslations } from "next-intl";
+import { routing } from "@/i18n/routing";
 
 export default function SearchBox({
   defaultValue = "",
@@ -14,7 +15,8 @@ export default function SearchBox({
 }) {
   const locale = useLocale();
   const t = useTranslations("Social.search");
-  const action = locale === "td" ? "/search" : `/${locale}/search`;
+  const action =
+    locale === routing.defaultLocale ? "/search" : `/${locale}/search`;
 
   return (
     <form

@@ -22,8 +22,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const USERNAME_RE = /^[a-zA-Z0-9_]{3,24}$/;
 
 function localeFrom(formData: FormData) {
-  const value = String(formData.get("locale") ?? "td");
-  return value === "he" || value === "en" ? value : "td";
+  const value = String(formData.get("locale") ?? "en");
+  return value === "he" ? "he" : "en";
 }
 
 export async function signUp(

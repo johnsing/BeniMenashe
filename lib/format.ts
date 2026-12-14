@@ -1,5 +1,4 @@
 const LOCALE_MAP: Record<string, string> = {
-  td: "en",
   he: "he",
   en: "en",
 };
