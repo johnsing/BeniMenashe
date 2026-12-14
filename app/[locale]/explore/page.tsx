@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import {
+  FiBookOpen,
+  FiCalendar,
+  FiClock,
+  FiMessageSquare,
+  FiTag,
+  FiVideo,
+} from "react-icons/fi";
 import { Link } from "@/i18n/navigation";
 import { getViewer } from "@/lib/auth";
 import SocialShell from "@/components/Social/SocialShell";
@@ -7,14 +15,15 @@ import SocialShell from "@/components/Social/SocialShell";
 type PortalItem = {
   key: string;
   href: string;
+  icon: typeof FiClock;
 };
 
 const TOP_ITEMS: PortalItem[] = [
-  { key: "history", href: "/history" },
-  { key: "calendar", href: "/calendar" },
-  { key: "yeshiva", href: "/yeshiva" },
-  { key: "ask", href: "/qa" },
-  { key: "shiurim", href: "/videos" },
+  { key: "history", href: "/history", icon: FiClock },
+  { key: "calendar", href: "/calendar", icon: FiCalendar },
+  { key: "yeshiva", href: "/yeshiva", icon: FiBookOpen },
+  { key: "ask", href: "/qa", icon: FiMessageSquare },
+  { key: "shiurim", href: "/videos", icon: FiVideo },
 ];
 
 export async function generateMetadata({
@@ -41,6 +50,7 @@ export default async function ExplorePage() {
           <p className="muted">{t("subtitle")}</p>
         </div>
         <Link href="/tags" className="btn btn-sm">
+          <FiTag aria-hidden="true" />
           {t("tags")}
         </Link>
       </section>
@@ -48,11 +58,15 @@ export default async function ExplorePage() {
       <section className="explore-block" aria-labelledby="explore-top">
         <h2 id="explore-top">{portal("top")}</h2>
         <div className="portal-top">
-          {TOP_ITEMS.map((item) => (
-            <Link key={item.key} href={item.href} className="portal-card">
-              {label(item.key)}
-            </Link>
-          ))}
+          {TOP_ITEMS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link key={item.key} href={item.href} className="portal-card">
+                <Icon aria-hidden="true" />
+                <span>{label(item.key)}</span>
+              </Link>
+            );
+          })}
         </div>
       </section>
     </SocialShell>

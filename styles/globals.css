@@ -1925,6 +1925,7 @@ a {
 .explore-block .portal-card {
   min-height: 62px;
   justify-content: flex-start;
+  gap: 0.65rem;
   padding: 0.85rem 1rem;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -1935,11 +1936,22 @@ a {
   box-shadow: none;
 }
 
+.explore-block .portal-card svg {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  transition: color 0.15s ease;
+}
+
 .explore-block .portal-card:hover {
   border-color: var(--muted);
   background: var(--surface-hover);
   transform: none;
   box-shadow: none;
+}
+
+.explore-block .portal-card:hover svg {
+  color: var(--accent-strong);
 }
 
 /* ---------- Site footer ---------- */
