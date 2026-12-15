@@ -15,6 +15,7 @@ import {
   getServerVideosSnapshot,
   getVideosSnapshot,
   subscribeToVideos,
+  videoWatchHref,
   type VideoStore,
 } from "@/lib/videos";
 import AddVideoDialog from "./AddVideoDialog";
@@ -258,7 +259,7 @@ export default function VideosBoard() {
           onClose={() => setAddOpen(false)}
           onCreated={(video) => {
             setAddOpen(false);
-            router.push(`/videos/${video.youtubeId}`);
+            router.push(videoWatchHref(video.youtubeId));
           }}
         />
       )}

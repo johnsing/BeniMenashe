@@ -1,43 +1,17 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
-import { getViewer } from "@/lib/auth";
+import { redirect } from "@/i18n/navigation";
 import { isYouTubeId } from "@/lib/videos";
-import SocialShell from "@/components/Social/SocialShell";
-import VideoWatch from "@/components/Videos/VideoWatch";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string; youtubeId: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({
-    locale,
-    namespace: "Social.videos.watch",
-  });
-
-  return {
-    title: t("metaTitle"),
-    description: t("metaDescription"),
-  };
-}
-
-export default async function VideoWatchPage({
+export default async function LegacyVideoWatchPage({
   params,
 }: {
   params: Promise<{ locale: string; youtubeId: string }>;
 }) {
-  const { youtubeId } = await params;
+  const { locale, youtubeId } = await params;
   if (!isYouTubeId(youtubeId)) notFound();
 
-  const viewer = await getViewer();
-
-  return (
-    <SocialShell viewer={viewer}>
-      <main className="videos-page">
-        <VideoWatch youtubeId={youtubeId} />
-      </main>
-    </SocialShell>
-  );
+  redirect({
+    href: { pathname: "/watch", query: { nm: youtubeId } },
+    locale,
+  });
 }

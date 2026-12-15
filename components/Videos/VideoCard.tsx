@@ -7,7 +7,11 @@ import { FiPlay } from "react-icons/fi";
 import { Link } from "@/i18n/navigation";
 import Avatar from "@/components/Social/Avatar";
 import { avatarHue, relativeTime } from "@/lib/format";
-import { videoThumbnail, type Video } from "@/lib/videos";
+import {
+  videoThumbnail,
+  videoWatchHref,
+  type Video,
+} from "@/lib/videos";
 
 export default function VideoCard({
   video,
@@ -20,7 +24,7 @@ export default function VideoCard({
 
   return (
     <Link
-      href={`/videos/${video.youtubeId}`}
+      href={videoWatchHref(video.youtubeId)}
       className="videos-card"
       aria-label={`${t("playVideo")}: ${video.title}`}
     >

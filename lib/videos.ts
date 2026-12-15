@@ -158,6 +158,10 @@ export function videoThumbnail(youtubeId: string): string {
   return `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
 }
 
+export function videoWatchHref(youtubeId: string): string {
+  return `/watch?nm=${encodeURIComponent(youtubeId)}`;
+}
+
 /**
  * Privacy-enhanced embed. `rel=0` keeps related videos limited to the same
  * channel, and the watch page never renders a related-video list.
