@@ -31,6 +31,10 @@ let cachedSnapshot: string | null = null;
 
 const YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 
+export function isYouTubeId(value: string): boolean {
+  return YOUTUBE_ID_PATTERN.test(value.trim());
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -150,56 +154,34 @@ function makeId(): string {
   return `v-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 }
 
-/** Accept a full YouTube URL or a bare 11-character video ID. */
-export function parseYouTubeId(input: string): string | null {
-  const value = input.trim();
-  if (!value) return null;
-  if (YOUTUBE_ID_PATTERN.test(value)) return value;
-
-  try {
-    const url = new URL(
-      /^https?:\/\//i.test(value) ? value : `https://${value}`,
-    );
-    const host = url.hostname.replace(/^www\./i, "").toLowerCase();
-    let candidate: string | null = null;
-
-    if (host === "youtu.be") {
-      candidate = url.pathname.split("/").filter(Boolean)[0] ?? null;
-    } else if (
-      host === "youtube.com" ||
-      host.endsWith(".youtube.com") ||
-      host === "youtube-nocookie.com" ||
-      host.endsWith(".youtube-nocookie.com")
-    ) {
-      if (url.pathname === "/watch") {
-        candidate = url.searchParams.get("v");
-      } else {
-        const parts = url.pathname.split("/").filter(Boolean);
-        if (["embed", "shorts", "live", "v"].includes(parts[0] ?? "")) {
-          candidate = parts[1] ?? null;
-        }
-      }
-    }
-
-    return candidate && YOUTUBE_ID_PATTERN.test(candidate) ? candidate : null;
-  } catch {
-    return null;
-  }
-}
-
 export function videoThumbnail(youtubeId: string): string {
   return `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
 }
 
+/**
+ * Privacy-enhanced embed. `rel=0` keeps related videos limited to the same
+ * channel, and the watch page never renders a related-video list.
+ */
+export function videoEmbedUrl(youtubeId: string, autoplay = false): string {
+  const params = new URLSearchParams({
+    rel: "0",
+    modestbranding: "1",
+    playsinline: "1",
+    iv_load_policy: "3",
+  });
+  if (autoplay) params.set("autoplay", "1");
+  return `https://www.youtube-nocookie.com/embed/${youtubeId}?${params.toString()}`;
+}
+
 export function addVideo(input: {
-  url: string;
+  youtubeId: string;
   title: string;
   speaker: string;
   description: string;
   tags: string[];
 }): AddVideoResult {
-  const youtubeId = parseYouTubeId(input.url);
-  if (!youtubeId) return { ok: false, reason: "invalid" };
+  const youtubeId = input.youtubeId.trim();
+  if (!isYouTubeId(youtubeId)) return { ok: false, reason: "invalid" };
 
   const store = loadVideoStore();
   if (store.videos.some((video) => video.youtubeId === youtubeId)) {

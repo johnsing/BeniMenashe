@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { FiCheckCircle, FiX } from "react-icons/fi";
 import {
   addVideo,
-  parseYouTubeId,
+  isYouTubeId,
   sanitizeVideoTags,
   videoThumbnail,
   type Video,
@@ -23,7 +23,7 @@ export default function AddVideoDialog({
   const t = useTranslations("Social.videos");
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const [url, setUrl] = useState("");
+  const [youtubeId, setYoutubeId] = useState("");
   const [title, setTitle] = useState("");
   const [speaker, setSpeaker] = useState("");
   const [description, setDescription] = useState("");
@@ -46,7 +46,8 @@ export default function AddVideoDialog({
     };
   }, []);
 
-  const previewId = parseYouTubeId(url);
+  const cleanId = youtubeId.trim();
+  const previewId = isYouTubeId(cleanId) ? cleanId : null;
 
   function clearError() {
     if (error) setError(null);
@@ -57,7 +58,7 @@ export default function AddVideoDialog({
 
     const trimmedTitle = title.trim();
     if (!previewId) {
-      setError(t("addDialog.urlError"));
+      setError(t("addDialog.youtubeIdError"));
       return;
     }
     if (trimmedTitle.length < 3 || trimmedTitle.length > 120) {
@@ -74,7 +75,7 @@ export default function AddVideoDialog({
     }
 
     const result = addVideo({
-      url,
+      youtubeId: cleanId,
       title: trimmedTitle,
       speaker,
       description,
@@ -85,7 +86,7 @@ export default function AddVideoDialog({
       setError(
         result.reason === "duplicate"
           ? t("addDialog.duplicateError")
-          : t("addDialog.urlError"),
+          : t("addDialog.youtubeIdError"),
       );
       return;
     }
@@ -129,20 +130,24 @@ export default function AddVideoDialog({
 
         <div className="videos-dialog-body" data-lenis-prevent>
           <label className="field">
-            {t("addDialog.url")}
+            {t("addDialog.youtubeId")}
             <input
-              className="input"
-              type="url"
-              value={url}
+              className="input videos-id-input"
+              type="text"
+              value={youtubeId}
               onChange={(event) => {
-                setUrl(event.target.value);
+                setYoutubeId(event.target.value);
                 clearError();
               }}
-              placeholder={t("addDialog.urlPlaceholder")}
+              placeholder={t("addDialog.youtubeIdPlaceholder")}
               dir="ltr"
+              maxLength={11}
+              autoCapitalize="none"
+              autoComplete="off"
               spellCheck={false}
+              required
             />
-            <span className="field-hint">{t("addDialog.urlHint")}</span>
+            <span className="field-hint">{t("addDialog.youtubeIdHint")}</span>
           </label>
 
           {previewId && (

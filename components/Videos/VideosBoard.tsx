@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { useRouter } from "@/i18n/navigation";
 import {
   FiFilm,
   FiHelpCircle,
@@ -14,18 +15,17 @@ import {
   getServerVideosSnapshot,
   getVideosSnapshot,
   subscribeToVideos,
-  type Video,
   type VideoStore,
 } from "@/lib/videos";
 import AddVideoDialog from "./AddVideoDialog";
 import VideoCard from "./VideoCard";
-import VideoPlayerDialog from "./VideoPlayerDialog";
 
 type VideoTab = "latest" | "title";
 
 export default function VideosBoard() {
   const t = useTranslations("Social.videos");
   const locale = useLocale();
+  const router = useRouter();
 
   const snapshot = useSyncExternalStore(
     subscribeToVideos,
@@ -38,7 +38,6 @@ export default function VideosBoard() {
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<string | null>(null);
   const [addOpen, setAddOpen] = useState(false);
-  const [playerVideo, setPlayerVideo] = useState<Video | null>(null);
 
   const tagCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -249,12 +248,7 @@ export default function VideosBoard() {
       ) : (
         <div className="videos-grid">
           {videos.map((video) => (
-            <VideoCard
-              key={video.id}
-              video={video}
-              locale={locale}
-              onOpen={() => setPlayerVideo(video)}
-            />
+            <VideoCard key={video.id} video={video} locale={locale} />
           ))}
         </div>
       )}
@@ -264,16 +258,8 @@ export default function VideosBoard() {
           onClose={() => setAddOpen(false)}
           onCreated={(video) => {
             setAddOpen(false);
-            setPlayerVideo(video);
+            router.push(`/videos/${video.youtubeId}`);
           }}
-        />
-      )}
-
-      {playerVideo && (
-        <VideoPlayerDialog
-          video={playerVideo}
-          locale={locale}
-          onClose={() => setPlayerVideo(null)}
         />
       )}
     </>

@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { FiPlay } from "react-icons/fi";
+import { Link } from "@/i18n/navigation";
 import Avatar from "@/components/Social/Avatar";
 import { avatarHue, relativeTime } from "@/lib/format";
 import { videoThumbnail, type Video } from "@/lib/videos";
@@ -11,19 +12,16 @@ import { videoThumbnail, type Video } from "@/lib/videos";
 export default function VideoCard({
   video,
   locale,
-  onOpen,
 }: {
   video: Video;
   locale: string;
-  onOpen: () => void;
 }) {
   const t = useTranslations("Social.videos");
 
   return (
-    <button
-      type="button"
+    <Link
+      href={`/videos/${video.youtubeId}`}
       className="videos-card"
-      onClick={onOpen}
       aria-label={`${t("playVideo")}: ${video.title}`}
     >
       <span className="videos-card-thumb">
@@ -79,6 +77,6 @@ export default function VideoCard({
           <span>{relativeTime(video.createdAt, locale)}</span>
         </span>
       </span>
-    </button>
+    </Link>
   );
 }
