@@ -1,6 +1,11 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   FiHelpCircle,
@@ -19,6 +24,7 @@ import {
   toggleQaVote,
   type QaStore,
 } from "@/lib/qa";
+import { fetchQaViewCounts } from "@/lib/qa-views-client";
 import AskQuestionDialog from "./AskQuestionDialog";
 import QaCard from "./QaCard";
 
@@ -40,6 +46,31 @@ export default function QaBoard({ viewerName }: { viewerName: string | null }) {
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<string | null>(null);
   const [askOpen, setAskOpen] = useState(false);
+  const [viewCounts, setViewCounts] = useState<Record<string, number>>({});
+
+  const questionIds = useMemo(
+    () => store.questions.map((question) => question.id),
+    [store.questions],
+  );
+
+  useEffect(() => {
+    if (questionIds.length === 0) return;
+
+    let cancelled = false;
+    fetchQaViewCounts(questionIds).then((counts) => {
+      if (cancelled || !counts) return;
+
+      const next: Record<string, number> = {};
+      for (const questionId of questionIds) {
+        next[questionId] = counts[questionId] ?? 0;
+      }
+      setViewCounts(next);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [questionIds]);
 
   const tagCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -264,6 +295,7 @@ export default function QaBoard({ viewerName }: { viewerName: string | null }) {
               key={question.id}
               question={question}
               answerCount={question.answerCount}
+              viewCount={viewCounts[question.id] ?? question.views}
               voted={voted.has(question.id)}
               locale={locale}
               onVote={toggleQaVote}

@@ -11,12 +11,14 @@ import Avatar from "@/components/Social/Avatar";
 export default function QaCard({
   question,
   answerCount,
+  viewCount,
   voted,
   locale,
   onVote,
 }: {
   question: QaQuestion;
   answerCount: number;
+  viewCount: number;
   voted: boolean;
   locale: string;
   onVote: (questionId: string) => void;
@@ -94,7 +96,7 @@ export default function QaCard({
           </span>
           <span className="qa-card-stat">
             <FiEye aria-hidden="true" />
-            {t("views", { count: question.views })}
+            {t("views", { count: viewCount })}
           </span>
           <Link href={`/qa/${question.id}`} className="qa-card-more">
             {answered ? t("viewAnswers") : t("answerQuestion")}

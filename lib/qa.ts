@@ -234,16 +234,6 @@ export function toggleQaVote(questionId: string): boolean {
   return !hasVoted;
 }
 
-export function recordQaView(questionId: string): void {
-  const store = loadQaStore();
-  const question = store.questions.find((item) => item.id === questionId);
-  if (!question) return;
-
-  question.views += 1;
-  saveQaStore(store);
-  publishQaChange();
-}
-
 export function answerCount(store: QaStore, questionId: string): number {
   return store.answers[questionId]?.length ?? 0;
 }

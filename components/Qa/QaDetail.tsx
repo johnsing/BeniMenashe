@@ -4,7 +4,6 @@ import type { CSSProperties } from "react";
 import {
   useEffect,
   useMemo,
-  useRef,
   useState,
   useSyncExternalStore,
 } from "react";
@@ -23,11 +22,11 @@ import {
   answerCount as countAnswers,
   getQaSnapshot,
   getServerQaSnapshot,
-  recordQaView,
   subscribeToQa,
   toggleQaVote,
   type QaStore,
 } from "@/lib/qa";
+import { recordQaView } from "@/lib/qa-views-client";
 import Avatar from "@/components/Social/Avatar";
 
 const subscribeToClient = () => () => {};
@@ -60,20 +59,27 @@ export default function QaDetail({
   const [answerName, setAnswerName] = useState(viewerName ?? "");
   const [answerBody, setAnswerBody] = useState("");
   const [error, setError] = useState<string | null>(null);
-  const viewedQuestionId = useRef<string | null>(null);
+  const [viewCount, setViewCount] = useState<number | null>(null);
 
   const question = store.questions.find((item) => item.id === questionId);
   const answers = question ? (store.answers[question.id] ?? []) : [];
   const answerTotal = question ? countAnswers(store, question.id) : 0;
   const voted = store.votes.includes(questionId);
 
-  useEffect(() => {
-    if (!mounted || !question) return;
-    if (viewedQuestionId.current === question.id) return;
+  const viewedQuestionId = question?.id ?? null;
 
-    viewedQuestionId.current = question.id;
-    recordQaView(question.id);
-  }, [mounted, question]);
+  useEffect(() => {
+    if (!mounted || !viewedQuestionId) return;
+
+    let cancelled = false;
+    recordQaView(viewedQuestionId).then((count) => {
+      if (!cancelled && count !== null) setViewCount(count);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [mounted, viewedQuestionId]);
 
   function handleVote() {
     if (!question) return;
@@ -182,7 +188,7 @@ export default function QaDetail({
           </div>
           <span className="qa-detail-stat">
             <FiEye aria-hidden="true" />
-            {t("views", { count: question.views })}
+            {t("views", { count: viewCount ?? question.views })}
           </span>
         </div>
       </header>

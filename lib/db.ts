@@ -72,12 +72,20 @@ CREATE TABLE IF NOT EXISTS follows (
   CHECK (follower_id <> following_id)
 );
 
+CREATE TABLE IF NOT EXISTS qa_views (
+  question_id TEXT NOT NULL,
+  viewer_key TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (question_id, viewer_key)
+);
+
 CREATE INDEX IF NOT EXISTS idx_posts_created ON posts(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_posts_author ON posts(author_id);
 CREATE INDEX IF NOT EXISTS idx_post_tags_tag ON post_tags(tag);
 CREATE INDEX IF NOT EXISTS idx_comments_post ON comments(post_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_reactions_post ON reactions(post_id);
 CREATE INDEX IF NOT EXISTS idx_bookmarks_user ON bookmarks(user_id);
+CREATE INDEX IF NOT EXISTS idx_qa_views_question ON qa_views(question_id);
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 CREATE INDEX IF NOT EXISTS idx_sessions_expiry ON sessions(expires_at);
 `;
