@@ -4,13 +4,7 @@ import type { CSSProperties } from "react";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import {
-  FiExternalLink,
-  FiFilm,
-  FiPlay,
-  FiShield,
-  FiTrash2,
-} from "react-icons/fi";
+import { FiFilm, FiPlay, FiShield, FiTrash2 } from "react-icons/fi";
 import { Link, useRouter } from "@/i18n/navigation";
 import Avatar from "@/components/Social/Avatar";
 import { avatarHue, relativeTime } from "@/lib/format";
@@ -171,16 +165,6 @@ export default function VideoWatch({ youtubeId }: { youtubeId: string }) {
           </p>
 
           <div className="videos-player-actions">
-            <a
-              className="btn btn-sm"
-              href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t("player.watchOnYouTube")}
-              <FiExternalLink aria-hidden="true" />
-            </a>
-
             <button
               type="button"
               className="btn btn-danger btn-sm"
