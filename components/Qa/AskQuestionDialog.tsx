@@ -116,7 +116,7 @@ export default function AskQuestionDialog({
           </button>
         </div>
 
-        <div className="qa-dialog-body">
+        <div className="qa-dialog-body" data-lenis-prevent>
           {defaultAuthor ? (
             <div className="qa-dialog-identity">
               <Avatar name={defaultAuthor} username={defaultAuthor} size={32} />

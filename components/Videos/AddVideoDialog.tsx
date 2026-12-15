@@ -127,7 +127,7 @@ export default function AddVideoDialog({
           </button>
         </div>
 
-        <div className="videos-dialog-body">
+        <div className="videos-dialog-body" data-lenis-prevent>
           <label className="field">
             {t("addDialog.url")}
             <input

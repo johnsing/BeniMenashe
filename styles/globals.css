@@ -4448,6 +4448,7 @@ a {
 .qa-dialog {
   width: min(600px, calc(100vw - 2rem));
   max-height: min(88vh, 760px);
+  max-height: min(88dvh, 760px);
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -4525,7 +4526,10 @@ a {
 }
 
 .qa-dialog-body {
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1rem 1.3rem 1.1rem;
 }
 
@@ -4872,6 +4876,7 @@ a {
   .qa-dialog {
     width: calc(100vw - 1rem);
     max-height: 92vh;
+    max-height: 92dvh;
   }
 
   .qa-dialog-head,
@@ -5469,6 +5474,7 @@ a {
 
 .videos-dialog-body {
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1rem 1.3rem 1.1rem;
 }
 
@@ -5676,6 +5682,7 @@ a {
   .videos-dialog {
     width: calc(100vw - 1rem);
     max-height: 92vh;
+    max-height: 92dvh;
   }
 
   .videos-dialog-head,
