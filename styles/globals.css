@@ -1925,6 +1925,10 @@ a {
   font-size: 1.15rem;
 }
 
+.profile-posts .post-card-excerpt {
+  text-align: justify;
+}
+
 /* ---------- Settings ---------- */
 .settings-form {
   max-width: 580px;
