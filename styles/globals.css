@@ -5569,13 +5569,6 @@ a {
   box-shadow: var(--shadow);
 }
 
-.videos-watch-crumb {
-  overflow: hidden;
-  max-width: 46ch;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .videos-watch-head {
   display: flex;
   flex-direction: column;

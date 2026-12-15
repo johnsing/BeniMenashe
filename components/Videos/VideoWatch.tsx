@@ -91,14 +91,6 @@ export default function VideoWatch({ youtubeId }: { youtubeId: string }) {
 
   return (
     <article className="videos-watch">
-      <nav className="crumbs" aria-label={t("watch.back")}>
-        <Link href="/videos">{t("title")}</Link>
-        <span aria-hidden="true">/</span>
-        <span className="videos-watch-crumb" dir="auto">
-          {video.title}
-        </span>
-      </nav>
-
       <div className="videos-watch-card">
         <div className="videos-player-frame">
           {playing ? (
