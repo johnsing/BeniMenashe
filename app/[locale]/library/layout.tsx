@@ -1,17 +1,9 @@
 import type { ReactNode } from "react";
-import { getViewer } from "@/lib/auth";
-import SocialShell from "@/components/Social/SocialShell";
 
-export default async function LibraryLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
-  const viewer = await getViewer();
-
+export default function LibraryLayout({ children }: { children: ReactNode }) {
   return (
-    <SocialShell viewer={viewer}>
-      <main className="lib-page">{children}</main>
-    </SocialShell>
+    <main className="library-shell">
+      <div className="lib-page">{children}</div>
+    </main>
   );
 }

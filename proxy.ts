@@ -14,6 +14,14 @@ export default function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // The app only has Library and Weekly Parasha; send the home routes there.
+  if (pathname === "/" || pathname === "/en" || pathname === "/en/") {
+    return NextResponse.redirect(new URL("/library", request.url));
+  }
+  if (pathname === "/he" || pathname === "/he/") {
+    return NextResponse.redirect(new URL("/he/library", request.url));
+  }
+
   return handleI18nRouting(request);
 }
 

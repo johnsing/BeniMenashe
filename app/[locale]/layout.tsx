@@ -3,11 +3,10 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { getViewer } from "@/lib/auth";
 import SmoothScroll from "@/components/providers/SmoothScroll";
-import MobileNav from "@/components/Social/MobileNav";
-import SiteFooter from "@/components/Social/SiteFooter";
-import TopBar from "@/components/Social/TopBar";
+import MobileNav from "@/components/MobileNav";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 import "@/styles/globals.css";
 
 export function generateStaticParams() {
@@ -56,7 +55,7 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const [messages, viewer] = await Promise.all([getMessages(), getViewer()]);
+  const messages = await getMessages();
   const dir = locale === "he" ? "rtl" : "ltr";
 
   return (
@@ -64,10 +63,10 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <SmoothScroll>
-            <TopBar viewer={viewer} locale={locale} />
+            <SiteHeader />
             <div className="site-content">{children}</div>
             <SiteFooter />
-            <MobileNav viewer={viewer} />
+            <MobileNav />
           </SmoothScroll>
         </NextIntlClientProvider>
       </body>

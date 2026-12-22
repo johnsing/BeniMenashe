@@ -1,0 +1,33 @@
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import LocaleSwitcher from "@/components/LocaleSwitcher";
+
+export default async function SiteHeader() {
+  const t = await getTranslations("Nav");
+
+  return (
+    <header className="topbar">
+      <div className="topbar-inner">
+        <Link href="/library" className="brand" aria-label="N-MENASHE">
+          <span className="brand-mark" aria-hidden="true">
+            N
+          </span>
+          <span className="brand-word">N-MENASHE</span>
+        </Link>
+
+        <nav className="topbar-nav" aria-label={t("main")}>
+          <Link href="/library">{t("library")}</Link>
+          <Link href="/library/parashat">{t("parashat")}</Link>
+        </nav>
+
+        <div className="topbar-spacer" aria-hidden="true" />
+
+        <div className="topbar-actions">
+          <div className="topbar-locale">
+            <LocaleSwitcher />
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}

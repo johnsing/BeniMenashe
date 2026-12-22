@@ -1,38 +1,62 @@
 # N-MENASHE
 
-Torah, calendar, and community — a mobile-first web app. A bilingual community platform with posts, comments, tags and profiles, alongside a Hebrew calendar of holidays and Shabbat times, the full Tanakh as a bilingual reader, weekly parasha pages, curated video teachings, and a community Q&A.
+A bilingual Tanakh library and weekly Parasha reader — a mobile-first web app built for the Bnei Menashe community.
 
 ## Features
 
-- **Community** — a DEV-style feed with accounts, Markdown posts, tags, reactions, comments, bookmarks, follows, profiles and search, in English (default) and Hebrew (RTL).
-- **Explore** — the portal section map for the wider N-MENASHE project.
-- **Calendar** — a monthly Hebrew calendar for São Paulo with holidays, Rosh Chodesh, parashot, candle lighting and havdalah times, plus a "coming up" list. Events for the selected day appear in a detail panel beneath the month grid.
-- **Library** — all 39 books of the Tanakh (Torah, Nevi'im, Ketuvim). Click a book → see all its chapters → read any chapter with **verse-by-verse Hebrew (RTL) + English**, powered by the free Sefaria API (no key required).
-- **Parashat** — weekly Torah portion pages, linked from the library.
-- **Videos** — curated Torah & holiday teachings (privacy-enhanced YouTube embeds).
-- **Q&A** — community question feed with detail pages.
-- Dark theme, mobile-first with a responsive social shell and bottom navigation.
+- **Library** — all 39 books of the Tanakh (Torah, Nevi'im, Ketuvim). Pick a book, browse its chapters, and read every chapter with **verse-by-verse Hebrew (RTL) + English** from the Sefaria API.
+- **Weekly Parasha** — this week's Torah portion, plus all 54 parashiyot with bilingual reading, text size, and language controls.
+- English and Hebrew routing (RTL) with light and dark themes.
 
 ## Tech Stack
 
 - Next.js 16 (App Router, Turbopack) · React 19 · TypeScript
 - Tailwind CSS v4 + CSS custom properties
 - next-intl (English, Hebrew routing)
-- SQLite via Node's built-in `node:sqlite` — local database in `data/`, created automatically
-- React Markdown + remark-gfm for post rendering
-- Hebcal API (Hebrew calendar & Shabbat times) · Sefaria API (biblical text)
-- framer-motion (animations) · react-icons
+- Supabase (`@supabase/supabase-js` + `@supabase/ssr`) for future app data
+- Sefaria API (biblical text and weekly Parasha)
+- framer-motion · GSAP · Lenis · react-icons
 
 ## Getting Started
 
 ```bash
 npm install
+```
+
+Create a local environment file and add your Supabase project values:
+
+```bash
+cp .env.example .env.local
+```
+
+On PowerShell:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Then start the dev server and open http://localhost:3000:
+
+```bash
 npm run dev
 ```
 
-Open http://localhost:3000.
+## Supabase
 
-The community database is created on first run at `data/community.db` (gitignored). In read-only or serverless environments it falls back to the OS temp directory; set `COMMUNITY_DB_PATH` to use a custom path. Sign up a new account to use authenticated features.
+Supabase client helpers are ready in `lib/supabase/`:
+
+- `client.ts` — browser client
+- `server.ts` — server client for Server Components, Server Actions, and Route Handlers
+- `config.ts` — shared environment validation
+
+Set these variables in `.env.local` (from **Project Settings → API**):
+
+| Variable | Description |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase anon/public key |
+
+No tables, auth flows, or data features are enabled yet. The app starts clean so new Supabase-backed features can be added later.
 
 ## Scripts
 
@@ -47,44 +71,26 @@ The community database is created on first run at `data/community.db` (gitignore
 
 ```javascript
 app/
-├── [locale]/                 # Route files only
-│   ├── layout.tsx            # Locale shell (top bar, footer, mobile nav)
-│   ├── page.tsx              # Community feed
-│   ├── explore/              # Portal section map
-│   ├── posts/                # Post detail + edit
-│   ├── write/                # Post editor
-│   ├── u/[username]/         # Profiles
-│   ├── tags/                 # Tag index + tag feeds
-│   ├── bookmarks/            # Saved posts
-│   ├── search/               # Search results
-│   ├── settings/             # Profile settings
-│   ├── login/ · signup/      # Auth pages
-│   ├── [section]/            # Placeholder sections (history, yeshiva)
-│   ├── calendar/             # Monthly Hebrew calendar (Hebcal)
-│   ├── library/              # Tanakh index → book → chapter reader
-│   │   ├── [book]/           # Chapter list
-│   │   ├── [book]/[chapter]/ # Bilingual chapter reader (Sefaria API)
-│   │   └── parashat/         # This week's parasha (+ [slug] archive)
-│   ├── videos/               # Video teachings
-│   └── qa/                   # Community Q&A (+ [id] detail pages)
-└── icon.svg                  # App icon
+├── [locale]/
+│   ├── layout.tsx            # Locale shell (header, footer, mobile nav)
+│   ├── page.tsx              # Redirects to /library
+│   └── library/              # Tanakh index → book → chapter reader
+│       ├── [book]/           # Chapter list
+│       ├── [book]/[chapter]/ # Bilingual chapter reader (Sefaria API)
+│       └── parashat/         # This week's parasha (+ [slug] archive)
+└── icon.svg
 components/
-├── Social/                   # Feed, posts, editor, profile, nav, auth UI
-├── Library/                  # Book browser, reader shell, chapter select
-├── Calendar/                 # Month grid + selected-day event list
+├── Library/                  # Book browser, chapter select, reader shell
 ├── providers/                # SmoothScroll (Lenis + GSAP)
 ├── LocaleSwitcher.tsx        # HE / EN switcher
-└── Videos/                   # Community video library
-content/                      # Static content (books, parashiyot)
+├── MobileNav.tsx
+├── SiteFooter.tsx
+└── SiteHeader.tsx
+content/                      # Static books and parashiyot metadata
 lib/
-├── actions/                  # Server actions (auth, posts, social)
-├── auth.ts · community.ts · db.ts · password.ts · slug.ts
-├── format.ts                 # Dates, initials, avatar hues
-├── qa.ts                     # Q&A storage helpers
 ├── sefaria.ts                # Sefaria API client + HTML sanitizer
-├── hebcal.ts                 # Hebcal API client for the Jewish calendar
-└── calendarTone.ts           # Shared event colors + category labels
-styles/                       # Single global stylesheet (tokens, shell, all pages)
+└── supabase/                 # Browser/server clients + env config
+styles/                       # Single global stylesheet
 i18n/                         # next-intl routing, navigation, request config
 messages/                     # en.json, he.json
 proxy.ts                      # Locale middleware
@@ -92,10 +98,8 @@ proxy.ts                      # Locale middleware
 
 ## Data Sources
 
-- [Hebcal](https://www.hebcal.com/) — Hebrew calendar, holidays and Shabbat times
-- [Sefaria](https://www.sefaria.org/) — biblical text (Hebrew + English translations)
-
-Both are free, no API key required.
+- [Sefaria](https://www.sefaria.org/) — biblical text (Hebrew + English translations) and the weekly Parasha
+- [Supabase](https://supabase.com/) — configured for future app data
 
 ## License
 
