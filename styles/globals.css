@@ -47,7 +47,9 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
-
+p{
+  text-align: justify;
+}
 body {
   margin: 0;
   font-family:
@@ -941,6 +943,7 @@ a {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   line-clamp: 3;
+  text-align: justify;
 }
 
 .post-card-tags {
