@@ -18,7 +18,7 @@ Torah, calendar, and community — a mobile-first web app. A bilingual community
 - Next.js 16 (App Router, Turbopack) · React 19 · TypeScript
 - Tailwind CSS v4 + CSS custom properties
 - next-intl (English, Hebrew routing)
-- SQLite via Node's built-in `node:sqlite` — local database in `data/`, seeded automatically
+- SQLite via Node's built-in `node:sqlite` — local database in `data/`, created automatically
 - React Markdown + remark-gfm for post rendering
 - Hebcal API (Hebrew calendar & Shabbat times) · Sefaria API (biblical text)
 - framer-motion (animations) · react-icons
@@ -32,7 +32,7 @@ npm run dev
 
 Open http://localhost:3000.
 
-The community database is created on first run at `data/community.db` (gitignored). In read-only or serverless environments it falls back to the OS temp directory; set `COMMUNITY_DB_PATH` to use a custom path. Seeded demo accounts have no password, so sign up a new account to use authenticated features.
+The community database is created on first run at `data/community.db` (gitignored). In read-only or serverless environments it falls back to the OS temp directory; set `COMMUNITY_DB_PATH` to use a custom path. Sign up a new account to use authenticated features.
 
 ## Scripts
 
@@ -75,10 +75,10 @@ components/
 ├── providers/                # SmoothScroll (Lenis + GSAP)
 ├── LocaleSwitcher.tsx        # HE / EN switcher
 └── Videos/                   # Community video library
-content/                      # Static content (books, parashiyot, Q&A seed)
+content/                      # Static content (books, parashiyot)
 lib/
 ├── actions/                  # Server actions (auth, posts, social)
-├── auth.ts · community.ts · db.ts · seed.ts · password.ts · slug.ts
+├── auth.ts · community.ts · db.ts · password.ts · slug.ts
 ├── format.ts                 # Dates, initials, avatar hues
 ├── qa.ts                     # Q&A storage helpers
 ├── sefaria.ts                # Sefaria API client + HTML sanitizer

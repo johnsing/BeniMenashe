@@ -4,7 +4,6 @@ import { mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { seedDatabase } from "@/lib/seed";
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users (
@@ -99,8 +98,6 @@ function openDatabase(dbPath: string) {
   database.exec("PRAGMA foreign_keys = ON;");
   database.exec("PRAGMA busy_timeout = 5000;");
   database.exec(SCHEMA);
-
-  seedDatabase(database);
 
   return database;
 }
