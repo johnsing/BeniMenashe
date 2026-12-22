@@ -5,7 +5,6 @@ import { Link } from "@/i18n/navigation";
 import { getViewer } from "@/lib/auth";
 import { listPosts } from "@/lib/community";
 import { normalizeTag } from "@/lib/slug";
-import FeedTabs from "@/components/Social/FeedTabs";
 import PostCard from "@/components/Social/PostCard";
 import SocialShell from "@/components/Social/SocialShell";
 
@@ -40,11 +39,9 @@ export default async function TagPage({
   const t = await getTranslations("Social.feed");
   const tagsT = await getTranslations("Social.tags");
 
-  const sort = first(query.sort) === "top" ? "top" : "latest";
   const page = Math.max(1, Number.parseInt(first(query.page) ?? "1", 10) || 1);
   const { posts, hasMore } = listPosts({
     tag: cleanTag,
-    sort,
     viewerId: viewer?.id,
     page,
     pageSize: 10,
@@ -58,13 +55,6 @@ export default async function TagPage({
           <p className="muted">{tagsT("subtitle")}</p>
         </div>
       </section>
-
-      <FeedTabs
-        active={sort === "top" ? "top" : "latest"}
-        basePath={`/tags/${cleanTag}`}
-        tag={cleanTag}
-        showFollowing={false}
-      />
 
       {posts.length === 0 ? (
         <div className="empty-state">
@@ -83,7 +73,7 @@ export default async function TagPage({
           <span />
           <span className="muted">{t("page", { page })}</span>
           <Link
-            href={`/tags/${cleanTag}?sort=${sort}&page=${page + 1}`}
+            href={`/tags/${cleanTag}?page=${page + 1}`}
             className="btn btn-ghost btn-sm"
           >
             {t("older")}

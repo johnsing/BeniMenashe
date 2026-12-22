@@ -37,33 +37,16 @@ export default async function HomePage({
   const t = await getTranslations("Social.feed");
   const navT = await getTranslations("Social.nav");
 
-  const tab = first(query.tab) === "following" ? "following" : "latest";
-  const sort = first(query.sort) === "top" ? "top" : "latest";
   const page = Math.max(1, Number.parseInt(first(query.page) ?? "1", 10) || 1);
 
-  const following = tab === "following";
-  const canSeeFollowing = following && Boolean(viewer);
-
-  const { posts, hasMore } =
-    following && !viewer
-      ? { posts: [], hasMore: false }
-      : listPosts({
-          viewerId: viewer?.id,
-          sort,
-          followingOf: following ? viewer?.id : undefined,
-          page,
-          pageSize: 10,
-        });
-
-  const heading = following ? t("following") : sort === "top" ? t("top") : t("latest");
-  const active = following ? "following" : sort === "top" ? "top" : "latest";
+  const { posts, hasMore } = listPosts({
+    viewerId: viewer?.id,
+    page,
+    pageSize: 10,
+  });
 
   function pageHref(target: number) {
-    const parts: string[] = [];
-    if (following) parts.push("tab=following");
-    if (sort === "top") parts.push("sort=top");
-    if (target > 1) parts.push(`page=${target}`);
-    return parts.length > 0 ? `/?${parts.join("&")}` : "/";
+    return target > 1 ? `/?page=${target}` : "/";
   }
 
   return (
@@ -85,20 +68,13 @@ export default async function HomePage({
         )}
       </section>
 
-      <FeedTabs active={active} basePath="/" />
+      <FeedTabs />
 
-      <h2 className="sr-only">{heading}</h2>
+      <h2 className="sr-only">{t("latest")}</h2>
 
-      {following && !canSeeFollowing ? (
+      {posts.length === 0 ? (
         <div className="empty-state">
-          <p>{t("signInFollowing")}</p>
-          <Link href="/login" className="btn btn-primary">
-            {t("discover")}
-          </Link>
-        </div>
-      ) : posts.length === 0 ? (
-        <div className="empty-state">
-          <p>{following ? t("emptyFollowing") : t("empty")}</p>
+          <p>{t("empty")}</p>
           <Link href="/explore" className="btn">
             {t("discover")}
           </Link>

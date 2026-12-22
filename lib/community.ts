@@ -98,10 +98,8 @@ const FEED_SELECT = `
 
 type ListPostsOptions = {
   viewerId?: string | null;
-  sort?: "latest" | "top";
   tag?: string;
   authorId?: string;
-  followingOf?: string;
   bookmarkedBy?: string;
   query?: string;
   page?: number;
@@ -175,13 +173,6 @@ export function listPosts(options: ListPostsOptions = {}) {
     params.push(options.authorId);
   }
 
-  if (options.followingOf) {
-    where.push(
-      "p.author_id IN (SELECT following_id FROM follows WHERE follower_id = ?)",
-    );
-    params.push(options.followingOf);
-  }
-
   if (options.bookmarkedBy) {
     where.push(
       "EXISTS(SELECT 1 FROM bookmarks bm WHERE bm.post_id = p.id AND bm.user_id = ?)",
@@ -208,14 +199,9 @@ export function listPosts(options: ListPostsOptions = {}) {
     params.push(pattern, pattern, pattern, pattern, pattern, pattern);
   }
 
-  const orderBy =
-    options.sort === "top"
-      ? "reaction_count DESC, comment_count DESC, p.created_at DESC"
-      : "p.created_at DESC";
-
   const sql = `${FEED_SELECT}
     ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
-    ORDER BY ${orderBy}
+    ORDER BY p.created_at DESC
     LIMIT ? OFFSET ?`;
 
   params.push(pageSize + 1, (page - 1) * pageSize);
