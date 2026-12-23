@@ -27,17 +27,7 @@ A bilingual Tanakh library, weekly Parasha reader, Jewish calendar and Torah vid
 npm install
 ```
 
-Create a local environment file and add your Supabase project values:
-
-```bash
-cp .env.example .env.local
-```
-
-On PowerShell:
-
-```powershell
-Copy-Item .env.example .env.local
-```
+Create a `.env.local` file in the project root (ignored by git) and add your Supabase project values:
 
 Then start the dev server and open http://localhost:3000:
 
