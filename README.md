@@ -8,6 +8,7 @@ A bilingual Tanakh library, weekly Parasha reader, Jewish calendar and Torah vid
 - **Weekly Parasha** — this week's Torah portion, plus all 54 parashiyot with bilingual reading, text size, and language controls.
 - **Calendar** — a monthly Hebrew calendar with holidays, Rosh Chodesh, parashot, candle lighting and Havdalah times from Hebcal. Choose a city (persisted in a cookie), browse months, tap a day for its events, and see what's coming up.
 - **Videos** — a Torah teaching library stored in the browser: add a YouTube video ID with title, speaker, description and topics, then search, filter, sort, watch with privacy-enhanced embeds, or remove entries.
+- **Site-wide refresh** — a header refresh button reloads the current page on every route and device while keeping the app shell in place.
 - English and Hebrew routing (RTL) with light and dark themes.
 
 ## Tech Stack
@@ -16,6 +17,7 @@ A bilingual Tanakh library, weekly Parasha reader, Jewish calendar and Torah vid
 - Tailwind CSS v4 + CSS custom properties
 - next-intl (English, Hebrew routing)
 - Supabase (`@supabase/supabase-js` + `@supabase/ssr`) configured for future app data
+- Vercel Speed Insights (Core Web Vitals on every route and device)
 - Sefaria API (biblical text and weekly Parasha) · Hebcal API (Jewish calendar and Shabbat times)
 - framer-motion · GSAP · Lenis · react-icons
 
@@ -120,6 +122,8 @@ proxy.ts                      # Locale middleware
 ## Deployment
 
 Vercel deploys are configured in `vercel.json`. The install and build commands drop the unsupported `npm_config_cache_dir` environment variable that Vercel injects into npm builds, which otherwise makes npm 11 log `Unknown env config "cache-dir"`. Local scripts are unchanged.
+
+`<SpeedInsights />` is mounted in the locale layout, so Vercel Speed Insights collects Core Web Vitals for every route and device once deployed.
 
 ## License
 

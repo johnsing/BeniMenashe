@@ -7,6 +7,7 @@ import SmoothScroll from "@/components/providers/SmoothScroll";
 import MobileNav from "@/components/MobileNav";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/styles/globals.css";
 
 export function generateStaticParams() {
@@ -69,6 +70,7 @@ export default async function LocaleLayout({
             <MobileNav />
           </SmoothScroll>
         </NextIntlClientProvider>
+        <SpeedInsights />
       </body>
     </html>
   );

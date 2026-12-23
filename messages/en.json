@@ -8,7 +8,8 @@
     "library": "Library",
     "parashat": "Weekly Parasha",
     "calendar": "Calendar",
-    "videos": "Videos"
+    "videos": "Videos",
+    "refresh": "Refresh"
   },
   "Footer": {
     "tagline": "Torah, learning and community.",

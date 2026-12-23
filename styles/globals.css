@@ -293,6 +293,55 @@ a {
   align-items: center;
 }
 
+.topbar-refresh {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.topbar-refresh:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--fg);
+}
+
+.topbar-refresh:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.topbar-refresh:disabled {
+  cursor: default;
+}
+
+.topbar-refresh.is-refreshing {
+  color: var(--fg);
+}
+
+.topbar-refresh svg {
+  font-size: 1rem;
+}
+
+.topbar-refresh.is-refreshing svg {
+  animation: topbar-refresh-spin 0.65s linear infinite;
+}
+
+@keyframes topbar-refresh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* ---------- Forms ---------- */
 .input {
   flex: 1;
@@ -589,6 +638,11 @@ a {
 
   .topbar-locale .locale-switcher a {
     padding-inline: 0.35rem;
+  }
+
+  .topbar-refresh {
+    width: 32px;
+    height: 32px;
   }
 
   .brand-mark {

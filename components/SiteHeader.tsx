@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
+import RefreshButton from "@/components/RefreshButton";
 
 export default async function SiteHeader() {
   const t = await getTranslations("Nav");
@@ -25,6 +26,7 @@ export default async function SiteHeader() {
         <div className="topbar-spacer" aria-hidden="true" />
 
         <div className="topbar-actions">
+          <RefreshButton />
           <div className="topbar-locale">
             <LocaleSwitcher />
           </div>
