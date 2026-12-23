@@ -1,12 +1,14 @@
 {
   "Metadata": {
     "title": "N-MENASHE",
-    "description": "ספריית תנ״ך ופרשת השבוע — N-MENASHE."
+    "description": "ספריית תנ״ך, פרשת השבוע, לוח שנה יהודי וסרטוני תורה — N-MENASHE."
   },
   "Nav": {
     "main": "ניווט",
     "library": "ספריית תנ״ך",
-    "parashat": "פרשת השבוע"
+    "parashat": "פרשת השבוע",
+    "calendar": "לוח שנה",
+    "videos": "סרטונים"
   },
   "Footer": {
     "tagline": "תורה, לימוד וקהילה.",
@@ -20,5 +22,134 @@
     "tryAgain": "נסו שוב",
     "notFoundTitle": "404 — הדף לא נמצא",
     "notFoundBody": "הדף שחיפשת אינו קיים."
+  },
+  "Social": {
+    "calendar": {
+      "metaTitle": "לוח שנה יהודי",
+      "metaDescription": "חגים, פרשות וזמני שבת מלוח השנה של Hebcal.",
+      "kicker": "לוח · Hebcal",
+      "title": "לוח שנה יהודי",
+      "subtitle": "חגים, פרשות וזמני שבת עבור {location}.",
+      "location": "סאו פאולו, ברזיל",
+      "locationPicker": {
+        "open": "שינוי מיקום",
+        "kicker": "מיקום",
+        "title": "בחירת מיקום",
+        "subtitle": "זמני הדלקת נרות, הבדלה ושבת מחושבים לפי העיר הזו.",
+        "searchPlaceholder": "חיפוש עיר…",
+        "searchLabel": "חיפוש עיר",
+        "searching": "מחפש ערים…",
+        "popular": "מיקומים נפוצים",
+        "noResults": "לא נמצאו ערים. נסו איות אחר.",
+        "error": "לא הצלחנו לחפש ערים כרגע. נסו שוב.",
+        "close": "סגירה",
+        "hint": "הזמנים מגיעים מ־Hebcal ומ־GeoNames."
+      },
+      "previousMonth": "חודש קודם",
+      "nextMonth": "חודש הבא",
+      "today": "היום",
+      "selectedDay": "היום הנבחר",
+      "eventCount": "{count, plural, =1 {אירוע אחד} other {# אירועים}}",
+      "noEvents": "אין אירועים ביום זה.",
+      "more": "+{count} נוספים",
+      "comingUp": "בקרוב",
+      "comingUpSubtitle": "החגים והפרשות הבאים",
+      "errorTitle": "לא ניתן לטעון את הלוח",
+      "errorBody": "Hebcal לא הגיב. נסו שוב בעוד רגע, או פתחו את הלוח ישירות.",
+      "openHebcal": "פתחו את Hebcal",
+      "legend": {
+        "holiday": "חג",
+        "shabbat": "שבת",
+        "rosh": "ראש חודש",
+        "parasha": "פרשה",
+        "fast": "צום"
+      },
+      "categories": {
+        "parasha": "פרשה",
+        "roshchodesh": "ראש חודש",
+        "candles": "הדלקת נרות",
+        "havdalah": "הבדלה",
+        "mevarchim": "מברכים",
+        "zmanim": "זמן",
+        "holiday": "חג",
+        "fast": "צום",
+        "shabbat": "שבת",
+        "modern": "חג מודרני",
+        "event": "אירוע"
+      }
+    },
+    "videos": {
+      "metaTitle": "סרטונים",
+      "metaDescription": "שיעורי תורה וחגים מקהילת בני מנשה — לצפייה, לימוד ושיתוף.",
+      "kicker": "בית מדרש · מדיה",
+      "title": "סרטונים",
+      "subtitle": "שיעורי תורה וחגים — לצפייה, לימוד ושיתוף.",
+      "add": "הוספת סרטון",
+      "community": "קהילה",
+      "playVideo": "נגינת הסרטון",
+      "privacy": "נגינה מוגנת פרטיות דרך youtube-nocookie.com. שום דבר לא נטען עד שלוחצים על נגן.",
+      "stats": {
+        "videos": "סרטונים",
+        "speakers": "מרצים",
+        "topics": "נושאים"
+      },
+      "searchPlaceholder": "חיפוש סרטונים, מרצים ונושאים…",
+      "searchLabel": "חיפוש סרטונים",
+      "clearSearch": "ניקוי החיפוש",
+      "tabsLabel": "מיון סרטונים",
+      "tabs": {
+        "latest": "אחרונים",
+        "title": "א–ת"
+      },
+      "filterLabel": "סינון לפי נושא",
+      "allTags": "הכל",
+      "emptyTitle": "אין עדיין סרטונים",
+      "emptyBody": "הוסיפו שיעור, שיחה או הסבר על חג כדי להתחיל את האוסף.",
+      "emptyCta": "הוספת הסרטון הראשון",
+      "noResultsTitle": "לא נמצאו סרטונים מתאימים",
+      "noResultsBody": "נסו מילה אחרת, או נקו את הסינון.",
+      "clearFilters": "ניקוי הסינון",
+      "player": {
+        "kicker": "מתנגן עכשיו",
+        "close": "סגירה",
+        "remove": "הסרת הסרטון",
+        "confirmRemove": "לחצו שוב להסרה"
+      },
+      "watch": {
+        "metaTitle": "צפייה בסרטון",
+        "metaDescription": "צפייה בשיעור תורה מקהילת בני מנשה.",
+        "loading": "טוען סרטון…",
+        "notFoundTitle": "הסרטון לא נמצא",
+        "notFoundBody": "הסרטון הזה לא נמצא בספרייה של הדפדפן הזה. ייתכן שהוא נוסף בדפדפן אחר.",
+        "browse": "לכל הסרטונים"
+      },
+      "addDialog": {
+        "kicker": "סרטון חדש",
+        "title": "הוספת סרטון",
+        "subtitle": "הדביקו את מזהה הסרטון ב־YouTube ותארו מה אפשר ללמוד ממנו.",
+        "close": "סגירה",
+        "youtubeId": "מזהה הסרטון ב־YouTube",
+        "youtubeIdPlaceholder": "לדוגמה: dQw4w9WgXcQ",
+        "youtubeIdHint": "מזהה בן 11 תווים, אחרי v= או youtu.be/.",
+        "preview": "התמונה נמצאה",
+        "titleLabel": "כותרת",
+        "titlePlaceholder": "על מה השיעור?",
+        "titleHint": "כותרת ברורה וממוקדת.",
+        "speaker": "מרצה או ערוץ",
+        "speakerPlaceholder": "למשל: הרב דוד ל.",
+        "description": "תיאור",
+        "descriptionPlaceholder": "מה אפשר ללמוד? הוסיפו מקורות או זמנים…",
+        "tags": "נושאים",
+        "tagsPlaceholder": "תורה, פרשה",
+        "tagsHint": "עד 4 נושאים, מופרדים בפסיקים.",
+        "submit": "הוספת הסרטון",
+        "cancel": "ביטול",
+        "youtubeIdError": "הזינו מזהה סרטון תקין בן 11 תווים.",
+        "duplicateError": "הסרטון הזה כבר נמצא באוסף.",
+        "titleError": "הכותרת צריכה להיות באורך 3–120 תווים.",
+        "speakerError": "שם המרצה עד 80 תווים.",
+        "descriptionError": "התיאור עד 800 תווים."
+      }
+    }
   }
 }

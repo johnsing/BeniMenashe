@@ -1,6 +1,6 @@
 "use client";
 
-import { FiBookOpen, FiCalendar } from "react-icons/fi";
+import { FiBookOpen, FiCalendar, FiClock, FiVideo } from "react-icons/fi";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
@@ -23,6 +23,19 @@ export default function MobileNav() {
       Icon: FiCalendar,
       active: pathname.startsWith("/library/parashat"),
     },
+    {
+      href: "/calendar",
+      label: t("calendar"),
+      Icon: FiClock,
+      active: pathname.startsWith("/calendar"),
+    },
+    {
+      href: "/videos",
+      label: t("videos"),
+      Icon: FiVideo,
+      active:
+        pathname.startsWith("/videos") || pathname.startsWith("/watch"),
+    },
   ];
 
   return (
@@ -32,6 +45,7 @@ export default function MobileNav() {
           key={href}
           href={href}
           className={`mobile-nav-item${active ? " is-active" : ""}`}
+          aria-current={active ? "page" : undefined}
         >
           <Icon aria-hidden="true" />
           <span>{label}</span>

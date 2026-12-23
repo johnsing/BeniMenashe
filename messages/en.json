@@ -1,12 +1,14 @@
 {
   "Metadata": {
     "title": "N-MENASHE",
-    "description": "Tanakh library and weekly Parasha — N-MENASHE."
+    "description": "Tanakh library, weekly Parasha, Jewish calendar and Torah videos — N-MENASHE."
   },
   "Nav": {
     "main": "Navigation",
     "library": "Library",
-    "parashat": "Weekly Parasha"
+    "parashat": "Weekly Parasha",
+    "calendar": "Calendar",
+    "videos": "Videos"
   },
   "Footer": {
     "tagline": "Torah, learning and community.",
@@ -20,5 +22,134 @@
     "tryAgain": "Try again",
     "notFoundTitle": "404 — Page not found",
     "notFoundBody": "The page you're looking for doesn't exist."
+  },
+  "Social": {
+    "calendar": {
+      "metaTitle": "Jewish Calendar",
+      "metaDescription": "Holidays, parashot and Shabbat times from the Hebcal calendar.",
+      "kicker": "Luach · Hebcal",
+      "title": "Jewish Calendar",
+      "subtitle": "Holidays, parashot and Shabbat times for {location}.",
+      "location": "São Paulo, Brazil",
+      "locationPicker": {
+        "open": "Change location",
+        "kicker": "Location",
+        "title": "Choose your location",
+        "subtitle": "Candle lighting, Havdalah and Shabbat times are calculated for this city.",
+        "searchPlaceholder": "Search for a city…",
+        "searchLabel": "Search for a city",
+        "searching": "Searching cities…",
+        "popular": "Popular locations",
+        "noResults": "No cities found. Try a different spelling.",
+        "error": "Couldn’t search cities just now. Try again.",
+        "close": "Close",
+        "hint": "Times come from Hebcal and GeoNames."
+      },
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "today": "Today",
+      "selectedDay": "Selected day",
+      "eventCount": "{count, plural, =1 {1 event} other {# events}}",
+      "noEvents": "No events on this day.",
+      "more": "+{count} more",
+      "comingUp": "Coming up",
+      "comingUpSubtitle": "Next holidays and readings",
+      "errorTitle": "Couldn’t load the calendar",
+      "errorBody": "Hebcal didn’t respond. Try again in a moment, or open the calendar directly.",
+      "openHebcal": "Open Hebcal",
+      "legend": {
+        "holiday": "Holiday",
+        "shabbat": "Shabbat",
+        "rosh": "Rosh Chodesh",
+        "parasha": "Parasha",
+        "fast": "Fast"
+      },
+      "categories": {
+        "parasha": "Parasha",
+        "roshchodesh": "Rosh Chodesh",
+        "candles": "Candles",
+        "havdalah": "Havdalah",
+        "mevarchim": "Mevarchim",
+        "zmanim": "Zman",
+        "holiday": "Holiday",
+        "fast": "Fast",
+        "shabbat": "Shabbat",
+        "modern": "Modern holiday",
+        "event": "Event"
+      }
+    },
+    "videos": {
+      "metaTitle": "Videos",
+      "metaDescription": "Torah and holiday teachings from the Bnei Menashe community — watch, learn, and share.",
+      "kicker": "Beit Midrash · Media",
+      "title": "Videos",
+      "subtitle": "Torah and holiday teachings — watch, learn, and share.",
+      "add": "Add a video",
+      "community": "Community",
+      "playVideo": "Play video",
+      "privacy": "Privacy-enhanced playback via youtube-nocookie.com. Nothing loads until you press play.",
+      "stats": {
+        "videos": "Videos",
+        "speakers": "Speakers",
+        "topics": "Topics"
+      },
+      "searchPlaceholder": "Search videos, speakers and topics…",
+      "searchLabel": "Search videos",
+      "clearSearch": "Clear search",
+      "tabsLabel": "Sort videos",
+      "tabs": {
+        "latest": "Latest",
+        "title": "A–Z"
+      },
+      "filterLabel": "Filter by topic",
+      "allTags": "All",
+      "emptyTitle": "No videos yet",
+      "emptyBody": "Add a teaching, a shiur, or a holiday explainer to start the collection.",
+      "emptyCta": "Add the first video",
+      "noResultsTitle": "No videos match",
+      "noResultsBody": "Try another word, or clear the filters.",
+      "clearFilters": "Clear filters",
+      "player": {
+        "kicker": "Now playing",
+        "close": "Close",
+        "remove": "Remove video",
+        "confirmRemove": "Tap again to remove"
+      },
+      "watch": {
+        "metaTitle": "Watch video",
+        "metaDescription": "Watch a Torah teaching from the Bnei Menashe community.",
+        "loading": "Loading video…",
+        "notFoundTitle": "Video not found",
+        "notFoundBody": "This video is not in this browser's library. It may have been added in a different browser.",
+        "browse": "Browse videos"
+      },
+      "addDialog": {
+        "kicker": "New video",
+        "title": "Add a video",
+        "subtitle": "Paste the YouTube video ID and describe what people will learn.",
+        "close": "Close",
+        "youtubeId": "YouTube video ID",
+        "youtubeIdPlaceholder": "e.g. dQw4w9WgXcQ",
+        "youtubeIdHint": "The 11-character ID after v= or youtu.be/.",
+        "preview": "Thumbnail found",
+        "titleLabel": "Title",
+        "titlePlaceholder": "What is this teaching about?",
+        "titleHint": "Keep it clear and specific.",
+        "speaker": "Speaker or channel",
+        "speakerPlaceholder": "e.g. Rabbi David L.",
+        "description": "Description",
+        "descriptionPlaceholder": "What will people learn? Add sources or timestamps…",
+        "tags": "Topics",
+        "tagsPlaceholder": "Torah, Parasha",
+        "tagsHint": "Up to 4 topics, separated by commas.",
+        "submit": "Add video",
+        "cancel": "Cancel",
+        "youtubeIdError": "Enter the 11-character YouTube video ID.",
+        "duplicateError": "This video is already in the collection.",
+        "titleError": "Add a title between 3 and 120 characters.",
+        "speakerError": "Keep the speaker under 80 characters.",
+        "descriptionError": "Keep the description under 800 characters."
+      }
+    }
   }
 }

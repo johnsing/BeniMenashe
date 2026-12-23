@@ -14,7 +14,7 @@ export default function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // The app only has Library and Weekly Parasha; send the home routes there.
+  // Library is the home page; send the bare locale routes there.
   if (pathname === "/" || pathname === "/en" || pathname === "/en/") {
     return NextResponse.redirect(new URL("/library", request.url));
   }

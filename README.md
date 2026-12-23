@@ -1,11 +1,13 @@
 # N-MENASHE
 
-A bilingual Tanakh library and weekly Parasha reader — a mobile-first web app built for the Bnei Menashe community.
+A bilingual Tanakh library, weekly Parasha reader, Jewish calendar and Torah video library — a mobile-first web app built for the Bnei Menashe community.
 
 ## Features
 
 - **Library** — all 39 books of the Tanakh (Torah, Nevi'im, Ketuvim). Pick a book, browse its chapters, and read every chapter with **verse-by-verse Hebrew (RTL) + English** from the Sefaria API.
 - **Weekly Parasha** — this week's Torah portion, plus all 54 parashiyot with bilingual reading, text size, and language controls.
+- **Calendar** — a monthly Hebrew calendar with holidays, Rosh Chodesh, parashot, candle lighting and Havdalah times from Hebcal. Choose a city (persisted in a cookie), browse months, tap a day for its events, and see what's coming up.
+- **Videos** — a Torah teaching library stored in the browser: add a YouTube video ID with title, speaker, description and topics, then search, filter, sort, watch with privacy-enhanced embeds, or remove entries.
 - English and Hebrew routing (RTL) with light and dark themes.
 
 ## Tech Stack
@@ -13,8 +15,8 @@ A bilingual Tanakh library and weekly Parasha reader — a mobile-first web app 
 - Next.js 16 (App Router, Turbopack) · React 19 · TypeScript
 - Tailwind CSS v4 + CSS custom properties
 - next-intl (English, Hebrew routing)
-- Supabase (`@supabase/supabase-js` + `@supabase/ssr`) for future app data
-- Sefaria API (biblical text and weekly Parasha)
+- Supabase (`@supabase/supabase-js` + `@supabase/ssr`) configured for future app data
+- Sefaria API (biblical text and weekly Parasha) · Hebcal API (Jewish calendar and Shabbat times)
 - framer-motion · GSAP · Lenis · react-icons
 
 ## Getting Started
@@ -56,7 +58,7 @@ Set these variables in `.env.local` (from **Project Settings → API**):
 | `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase anon/public key |
 
-No tables, auth flows, or data features are enabled yet. The app starts clean so new Supabase-backed features can be added later.
+No tables, auth flows, or Supabase-backed features are enabled yet. Library, Weekly Parasha, Calendar and Videos do not require Supabase; videos are saved in the browser's `localStorage`.
 
 ## Scripts
 
@@ -74,14 +76,21 @@ app/
 ├── [locale]/
 │   ├── layout.tsx            # Locale shell (header, footer, mobile nav)
 │   ├── page.tsx              # Redirects to /library
-│   └── library/              # Tanakh index → book → chapter reader
-│       ├── [book]/           # Chapter list
-│       ├── [book]/[chapter]/ # Bilingual chapter reader (Sefaria API)
-│       └── parashat/         # This week's parasha (+ [slug] archive)
+│   ├── library/              # Tanakh index → book → chapter reader
+│   │   ├── [book]/           # Chapter list
+│   │   ├── [book]/[chapter]/ # Bilingual chapter reader (Sefaria API)
+│   │   └── parashat/         # This week's parasha (+ [slug] archive)
+│   ├── calendar/             # Monthly Hebrew calendar (Hebcal)
+│   ├── videos/               # Video library (+ [youtubeId] legacy redirects)
+│   └── watch/                # Video watch page
+├── api/geo/                  # City search proxy for the calendar location picker
 └── icon.svg
 components/
 ├── Library/                  # Book browser, chapter select, reader shell
+├── Calendar/                 # Month grid, location picker
+├── Videos/                   # Video board, cards, add dialog, watch view
 ├── providers/                # SmoothScroll (Lenis + GSAP)
+├── Avatar.tsx
 ├── LocaleSwitcher.tsx        # HE / EN switcher
 ├── MobileNav.tsx
 ├── SiteFooter.tsx
@@ -89,6 +98,11 @@ components/
 content/                      # Static books and parashiyot metadata
 lib/
 ├── sefaria.ts                # Sefaria API client + HTML sanitizer
+├── hebcal.ts                 # Hebcal API client for the Jewish calendar
+├── calendarLocation.ts       # Calendar city cookie + popular locations
+├── calendarTone.ts           # Shared event colors + category labels
+├── videos.ts                 # Browser-local video library store
+├── format.ts                 # Locale, relative time, initials, avatar hues
 └── supabase/                 # Browser/server clients + env config
 styles/                       # Single global stylesheet
 i18n/                         # next-intl routing, navigation, request config
@@ -99,6 +113,8 @@ proxy.ts                      # Locale middleware
 ## Data Sources
 
 - [Sefaria](https://www.sefaria.org/) — biblical text (Hebrew + English translations) and the weekly Parasha
+- [Hebcal](https://www.hebcal.com/) — calendar events, Shabbat times and city search
+- [YouTube](https://www.youtube.com/) — video IDs, thumbnails (`i.ytimg.com`) and privacy-enhanced embeds (`youtube-nocookie.com`)
 - [Supabase](https://supabase.com/) — configured for future app data
 
 ## License
