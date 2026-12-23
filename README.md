@@ -117,6 +117,10 @@ proxy.ts                      # Locale middleware
 - [YouTube](https://www.youtube.com/) — video IDs, thumbnails (`i.ytimg.com`) and privacy-enhanced embeds (`youtube-nocookie.com`)
 - [Supabase](https://supabase.com/) — configured for future app data
 
+## Deployment
+
+Vercel deploys are configured in `vercel.json`. The install and build commands drop the unsupported `npm_config_cache_dir` environment variable that Vercel injects into npm builds, which otherwise makes npm 11 log `Unknown env config "cache-dir"`. Local scripts are unchanged.
+
 ## License
 
 MIT (add a `LICENSE` file if you want others to reuse this code)
