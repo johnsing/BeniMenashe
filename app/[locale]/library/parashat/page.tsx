@@ -7,6 +7,8 @@ import { PARASHIYOT, parashaIndex } from "@/content/parashat";
 import { getWeeklyParasha } from "@/lib/sefaria";
 import ParashaReader from "@/components/Library/ParashaReader";
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   const weekly = await getWeeklyParasha();
   return {

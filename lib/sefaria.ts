@@ -1,6 +1,8 @@
 // lib/sefaria.ts — Sefaria API fetching and safe rendering
 // Docs: https://www.sefaria.org/api/texts/Genesis.1?context=0&commentary=0
 
+import { PARASHIYOT } from "@/content/parashat";
+
 export interface SefariaVerse {
   he: string;
   en: string;
@@ -170,12 +172,27 @@ interface SefariaCalendarItem {
   ref?: string;
 }
 
-/** The parasha for the upcoming Shabbat, from Sefaria's calendar. */
-export async function getWeeklyParasha(): Promise<WeeklyParasha | null> {
+/** Today as YYYY-MM-DD in Jerusalem, where the weekly portion is read. */
+function todayInJerusalem(): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jerusalem",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+async function getWeeklyParashaFromSefaria(
+  day: string,
+): Promise<WeeklyParasha | null> {
+  const [year, month, date] = day.split("-");
+  const params = new URLSearchParams({ year, month, day: date });
+
   try {
-    const res = await fetch("https://www.sefaria.org/api/calendars", {
-      next: { revalidate: 3600 },
-    });
+    const res = await fetch(
+      `https://www.sefaria.org/api/calendars?${params.toString()}`,
+      { next: { revalidate: 3600 } },
+    );
     if (!res.ok) return null;
 
     const data = (await res.json()) as {
@@ -199,4 +216,133 @@ export async function getWeeklyParasha(): Promise<WeeklyParasha | null> {
   } catch {
     return null;
   }
+}
+
+interface HebcalParashaItem {
+  date: string;
+  title?: string;
+  hebrew?: string;
+  category?: string;
+  leyning?: { torah?: string };
+}
+
+/** Turn a Hebcal Torah reading (e.g. "Genesis 47:28-50:26") into a ref. */
+function hebcalReadingToRef(
+  reading: string,
+): { ref: string; range: string } | null {
+  // Special-Shabbat readings can list an additional aliyah after a comma;
+  // the first range is the weekly portion itself.
+  const primary = reading.split(/[;,|]/)[0]?.trim();
+  if (!primary) return null;
+
+  const match = /^(.+?)\s+(\d+):(\d+)-(\d+):(\d+)$/.exec(primary);
+  if (!match) return null;
+
+  const [, book, chapter, verse, endChapter, endVerse] = match;
+  return {
+    ref: `${book}.${chapter}.${verse}-${endChapter}.${endVerse}`,
+    range: `${book} ${chapter}:${verse}-${endChapter}:${endVerse}`,
+  };
+}
+
+function weeklyParashaFromHebcalItem(
+  item: HebcalParashaItem,
+): WeeklyParasha | null {
+  if (!item.title) return null;
+  const name = item.title.replace(/^Parashat\s+/i, "").trim();
+  if (!name) return null;
+
+  // Prefer the local portion list so single portions keep our display range
+  // and slug-friendly names; combined portions fall back to Hebcal's range.
+  const local = PARASHIYOT.find(
+    (portion) => portion.name.toLowerCase() === name.toLowerCase(),
+  );
+  if (local) {
+    return {
+      ref: local.ref,
+      name: local.name,
+      hebrew: local.hebrew,
+      range: local.range,
+    };
+  }
+
+  const reading = item.leyning?.torah
+    ? hebcalReadingToRef(item.leyning.torah)
+    : null;
+  if (!reading) return null;
+
+  const hebrew = (item.hebrew ?? "").replace(/^פרשת\s+/, "").trim();
+  return {
+    ref: reading.ref,
+    name,
+    hebrew: hebrew || name,
+    range: reading.range,
+  };
+}
+
+async function fetchHebcalParashot(year: number): Promise<HebcalParashaItem[]> {
+  const params = new URLSearchParams({
+    v: "1",
+    cfg: "json",
+    maj: "on",
+    min: "on",
+    mod: "on",
+    nx: "on",
+    year: String(year),
+    month: "x",
+    ss: "on",
+    mf: "on",
+    c: "on",
+    geo: "geoname",
+    geonameid: "281184",
+    M: "on",
+    s: "on",
+    leyning: "on",
+  });
+
+  try {
+    const res = await fetch(
+      `https://www.hebcal.com/hebcal?${params.toString()}`,
+      { next: { revalidate: 21600 } },
+    );
+    if (!res.ok) return [];
+
+    const data = (await res.json()) as { items?: HebcalParashaItem[] };
+    return (data.items ?? []).filter(
+      (item): item is HebcalParashaItem & { date: string } =>
+        item.category === "parashat" && typeof item.date === "string",
+    );
+  } catch {
+    return [];
+  }
+}
+
+/** Fallback when Sefaria's calendar is unavailable: ask Hebcal. */
+async function getWeeklyParashaFromHebcal(
+  day: string,
+): Promise<WeeklyParasha | null> {
+  const year = Number.parseInt(day.slice(0, 4), 10) || new Date().getUTCFullYear();
+
+  for (const targetYear of [year, year + 1]) {
+    const items = await fetchHebcalParashot(targetYear);
+    const upcoming = items
+      .filter((item) => item.date >= day)
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    for (const item of upcoming) {
+      const weekly = weeklyParashaFromHebcalItem(item);
+      if (weekly) return weekly;
+    }
+  }
+
+  return null;
+}
+
+/** The parasha for the upcoming Shabbat, from Sefaria with a Hebcal fallback. */
+export async function getWeeklyParasha(): Promise<WeeklyParasha | null> {
+  const today = todayInJerusalem();
+  const fromSefaria = await getWeeklyParashaFromSefaria(today);
+  if (fromSefaria) return fromSefaria;
+
+  return getWeeklyParashaFromHebcal(today);
 }
