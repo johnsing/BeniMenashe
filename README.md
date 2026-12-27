@@ -52,7 +52,24 @@ Set these variables in `.env.local` (from **Project Settings → API**):
 | `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase anon/public key |
 
-No tables, auth flows, or Supabase-backed features are enabled yet. Library, Weekly Parasha, Calendar, Videos and Q&A do not require Supabase; videos and Q&A are saved in the browser's `localStorage`.
+No auth or admin flows are enabled yet. Library, Weekly Parasha and Calendar do not use Supabase. Videos and Q&A currently save data in the browser's `localStorage`.
+
+### Videos & Q&A schema
+
+The database schema for shared Videos and Q&A content lives in:
+
+```text
+supabase/migrations/20261227000000_videos_and_qa.sql
+```
+
+Run it in the Supabase SQL Editor (or apply it with `supabase db push`). It creates:
+
+- `videos` — YouTube ID, title, speaker, description, tags and timestamps
+- `qa_questions` — title, body, author, tags, answer/vote/view counts and timestamps
+- `qa_answers` — answers linked to a question, with automatic answer counts
+- `qa_votes` — one upvote per visitor key per question, with automatic vote counts
+
+Visitors can read public content and add videos, questions and answers. Voting, view counts and answer counts go through security-definer functions (`toggle_qa_vote`, `qa_my_votes`, `record_qa_view`), and updating or deleting rows is reserved for the service role. Applying the SQL does not switch the UI over to Supabase yet — the Videos and Q&A boards still use `localStorage` until their data layer is connected.
 
 ## Scripts
 
@@ -102,6 +119,7 @@ lib/
 ├── format.ts                 # Locale, relative time, initials, avatar hues
 └── supabase/                 # Browser/server clients + env config
 styles/                       # Single global stylesheet
+supabase/migrations/          # Videos and Q&A schema
 i18n/                         # next-intl routing, navigation, request config
 messages/                     # en.json, he.json
 proxy.ts                      # Locale middleware
