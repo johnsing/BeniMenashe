@@ -8,6 +8,7 @@ import MobileNav from "@/components/MobileNav";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { frankRuhlLibre } from "@/lib/fonts";
 import "@/styles/globals.css";
 
 export function generateStaticParams() {
@@ -60,7 +61,7 @@ export default async function LocaleLayout({
   const dir = locale === "he" ? "rtl" : "ltr";
 
   return (
-    <html lang={locale} dir={dir}>
+    <html lang={locale} dir={dir} className={frankRuhlLibre.variable}>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <SmoothScroll>
