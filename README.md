@@ -1,6 +1,6 @@
 # N-MENASHE
 
-A bilingual Tanakh library, weekly Parasha reader, Jewish calendar and Torah video library — a mobile-first web app built for the Bnei Menashe community.
+A bilingual Tanakh library, weekly Parasha reader, Jewish calendar, Torah video library and community Q&A — a mobile-first web app built for the Bnei Menashe community.
 
 ## Features
 
@@ -9,6 +9,7 @@ A bilingual Tanakh library, weekly Parasha reader, Jewish calendar and Torah vid
 - **Weekly Parasha** — this week's Torah portion, plus all 54 parashiyot with bilingual reading, text size, and language controls.
 - **Calendar** — a monthly Hebrew calendar with holidays, Rosh Chodesh, parashot, candle lighting and Havdalah times from Hebcal. Choose a city (persisted in a cookie), browse months, tap a day for its events, and see what's coming up.
 - **Videos** — a Torah teaching library stored in the browser: add a YouTube video ID with title, speaker, description and topics, then search, filter, sort, watch with privacy-enhanced embeds, or remove entries.
+- **Q&A** — a community questions-and-answers feed stored in the browser: ask a question with tags, search and filter, sort by latest/top/unanswered, upvote questions, and open a question to read and post answers.
 - **Site-wide refresh** — a header refresh button reloads the current page on every route and device while keeping the app shell in place.
 - English and Hebrew routing (RTL) with light and dark themes.
 
@@ -51,7 +52,7 @@ Set these variables in `.env.local` (from **Project Settings → API**):
 | `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase anon/public key |
 
-No tables, auth flows, or Supabase-backed features are enabled yet. Library, Weekly Parasha, Calendar and Videos do not require Supabase; videos are saved in the browser's `localStorage`.
+No tables, auth flows, or Supabase-backed features are enabled yet. Library, Weekly Parasha, Calendar, Videos and Q&A do not require Supabase; videos and Q&A are saved in the browser's `localStorage`.
 
 ## Scripts
 
@@ -75,13 +76,15 @@ app/
 │   │   └── parashat/         # This week's parasha (+ [slug] archive)
 │   ├── calendar/             # Monthly Hebrew calendar (Hebcal)
 │   ├── videos/               # Video library (+ [youtubeId] legacy redirects)
-│   └── watch/                # Video watch page
+│   ├── watch/                # Video watch page
+│   └── qa/                   # Q&A feed (+ [id] question and answers)
 ├── api/geo/                  # City search proxy for the calendar location picker
 └── icon.svg
 components/
 ├── Library/                  # Book browser, chapter select, reader shell
 ├── Calendar/                 # Month grid, location picker
 ├── Videos/                   # Video board, cards, add dialog, watch view
+├── Qa/                       # Q&A board, cards, ask dialog, detail view
 ├── providers/                # SmoothScroll (Lenis + GSAP)
 ├── Avatar.tsx
 ├── LocaleSwitcher.tsx        # HE / EN switcher
@@ -95,6 +98,7 @@ lib/
 ├── calendarLocation.ts       # Calendar city cookie + popular locations
 ├── calendarTone.ts           # Shared event colors + category labels
 ├── videos.ts                 # Browser-local video library store
+├── qa.ts                     # Browser-local Q&A store
 ├── format.ts                 # Locale, relative time, initials, avatar hues
 └── supabase/                 # Browser/server clients + env config
 styles/                       # Single global stylesheet

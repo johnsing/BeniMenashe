@@ -6,6 +6,7 @@ import {
   FiCalendar,
   FiClock,
   FiFilm,
+  FiMessageSquare,
 } from "react-icons/fi";
 import { Link } from "@/i18n/navigation";
 import { BOOKS } from "@/content/books";
@@ -203,6 +204,23 @@ export default async function HomePage({
                 </span>
               </Link>
             ))}
+
+            <Link href="/qa" className="home-card home-card-qa">
+              <span className="home-card-icon" aria-hidden="true">
+                <FiMessageSquare />
+              </span>
+              <div className="home-card-qa-copy">
+                <h3 className="home-card-title">{t("cards.qa.title")}</h3>
+                <p className="home-card-text">{t("cards.qa.text")}</p>
+              </div>
+              <div className="home-card-qa-side">
+                <span className="home-card-meta">{t("cards.qa.meta")}</span>
+                <span className="home-card-foot">
+                  {t("cards.qa.cta")}
+                  <FiArrowRight aria-hidden="true" className="dir-icon" />
+                </span>
+              </div>
+            </Link>
           </div>
         </section>
 

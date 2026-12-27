@@ -22,6 +22,7 @@ export default async function SiteHeader() {
           <Link href="/library/parashat">{t("parashat")}</Link>
           <Link href="/calendar">{t("calendar")}</Link>
           <Link href="/videos">{t("videos")}</Link>
+          <Link href="/qa">{t("qa")}</Link>
         </nav>
 
         <div className="topbar-spacer" aria-hidden="true" />

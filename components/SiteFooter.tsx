@@ -18,6 +18,7 @@ export default async function SiteFooter() {
           <Link href="/library/parashat">{nav("parashat")}</Link>
           <Link href="/calendar">{nav("calendar")}</Link>
           <Link href="/videos">{nav("videos")}</Link>
+          <Link href="/qa">{nav("qa")}</Link>
         </nav>
         <p className="site-footer-note muted">{footer("rights")}</p>
       </div>

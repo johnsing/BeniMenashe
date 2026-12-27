@@ -1,6 +1,13 @@
 "use client";
 
-import { FiBookOpen, FiCalendar, FiClock, FiHome, FiVideo } from "react-icons/fi";
+import {
+  FiBookOpen,
+  FiCalendar,
+  FiClock,
+  FiHome,
+  FiMessageSquare,
+  FiVideo,
+} from "react-icons/fi";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
@@ -17,7 +24,7 @@ export default function MobileNav() {
     },
     {
       href: "/library",
-      label: t("library"),
+      label: t("libraryShort"),
       Icon: FiBookOpen,
       active:
         pathname.startsWith("/library") &&
@@ -41,6 +48,12 @@ export default function MobileNav() {
       Icon: FiVideo,
       active:
         pathname.startsWith("/videos") || pathname.startsWith("/watch"),
+    },
+    {
+      href: "/qa",
+      label: t("qa"),
+      Icon: FiMessageSquare,
+      active: pathname.startsWith("/qa"),
     },
   ];
 
