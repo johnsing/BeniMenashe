@@ -12,12 +12,14 @@ export default function QaCard({
   question,
   answerCount,
   voted,
+  voting = false,
   locale,
   onVote,
 }: {
   question: QaQuestion;
   answerCount: number;
   voted: boolean;
+  voting?: boolean;
   locale: string;
   onVote: (questionId: string) => void;
 }) {
@@ -30,6 +32,8 @@ export default function QaCard({
         type="button"
         className={`qa-vote${voted ? " is-voted" : ""}`}
         onClick={() => onVote(question.id)}
+        disabled={voting}
+        aria-busy={voting || undefined}
         aria-pressed={voted}
         aria-label={
           voted

@@ -8,8 +8,8 @@ A bilingual Tanakh library, weekly Parasha reader, Jewish calendar, Torah video 
 - **Library** — all 39 books of the Tanakh (Torah, Nevi'im, Ketuvim). Pick a book, browse its chapters, and read every chapter with **verse-by-verse Hebrew (RTL) + English** from the Sefaria API.
 - **Weekly Parasha** — this week's Torah portion, plus all 54 parashiyot with bilingual reading, text size, and language controls.
 - **Calendar** — a monthly Hebrew calendar with holidays, Rosh Chodesh, parashot, candle lighting and Havdalah times from Hebcal. Choose a city (persisted in a cookie), browse months, tap a day for its events, and see what's coming up.
-- **Videos** — a Torah teaching library stored in the browser: add a YouTube video ID with title, speaker, description and topics, then search, filter, sort, watch with privacy-enhanced embeds, or remove entries.
-- **Q&A** — a community questions-and-answers feed stored in the browser: ask a question with tags, search and filter, sort by latest/top/unanswered, upvote questions, and open a question to read and post answers.
+- **Videos** — a shared Torah teaching library backed by Supabase: add a YouTube video ID with title, speaker, description and topics, then search, filter, sort and watch with privacy-enhanced embeds.
+- **Q&A** — a shared community questions-and-answers feed backed by Supabase: ask a question with tags, search and filter, sort by latest/top/unanswered, upvote questions, and open a question to read and post answers.
 - **Site-wide refresh** — a header refresh button reloads the current page on every route and device while keeping the app shell in place.
 - English and Hebrew routing (RTL) with light and dark themes.
 
@@ -18,7 +18,7 @@ A bilingual Tanakh library, weekly Parasha reader, Jewish calendar, Torah video 
 - Next.js 16 (App Router, Turbopack) · React 19 · TypeScript
 - Tailwind CSS v4 + CSS custom properties
 - next-intl (English, Hebrew routing)
-- Supabase (`@supabase/supabase-js` + `@supabase/ssr`) configured for future app data
+- Supabase (`@supabase/supabase-js` + `@supabase/ssr`) for shared Videos and Q&A data
 - Vercel Speed Insights (Core Web Vitals on every route and device)
 - Sefaria API (biblical text and weekly Parasha) · Hebcal API (Jewish calendar and Shabbat times)
 - framer-motion · GSAP · Lenis · react-icons
@@ -31,6 +31,11 @@ npm install
 
 Create a `.env.local` file in the project root (ignored by git) and add your Supabase project values:
 
+```bash
+NEXT_PUBLIC_SUPABASE_URL=your-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
+
 Then start the dev server and open http://localhost:3000:
 
 ```bash
@@ -39,7 +44,7 @@ npm run dev
 
 ## Supabase
 
-Supabase client helpers are ready in `lib/supabase/`:
+Supabase client helpers live in `lib/supabase/`:
 
 - `client.ts` — browser client
 - `server.ts` — server client for Server Components, Server Actions, and Route Handlers
@@ -52,7 +57,7 @@ Set these variables in `.env.local` (from **Project Settings → API**):
 | `NEXT_PUBLIC_SUPABASE_URL` | Your Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Your Supabase anon/public key |
 
-No auth or admin flows are enabled yet. Library, Weekly Parasha and Calendar do not use Supabase. Videos and Q&A currently save data in the browser's `localStorage`.
+Videos and Q&A read and write through the browser client using `lib/videos-store.ts` and `lib/qa-store.ts`. No auth or admin flows are enabled yet. Library, Weekly Parasha and Calendar do not use Supabase.
 
 ### Videos & Q&A schema
 
@@ -69,7 +74,9 @@ Run it in the Supabase SQL Editor (or apply it with `supabase db push`). It crea
 - `qa_answers` — answers linked to a question, with automatic answer counts
 - `qa_votes` — one upvote per visitor key per question, with automatic vote counts
 
-Visitors can read public content and add videos, questions and answers. Voting, view counts and answer counts go through security-definer functions (`toggle_qa_vote`, `qa_my_votes`, `record_qa_view`), and updating or deleting rows is reserved for the service role. Applying the SQL does not switch the UI over to Supabase yet — the Videos and Q&A boards still use `localStorage` until their data layer is connected.
+Visitors can read public content and add videos, questions and answers. Voting, view counts and answer counts go through security-definer functions (`toggle_qa_vote`, `qa_my_votes`, `record_qa_view`), and updating or deleting rows is reserved for the service role. Both boards are connected to Supabase; the browser keeps only a random visitor key in `localStorage` (`n-menashe:qa:voter-key`) so each browser can upvote a question once. Editing or deleting content requires the service role or the Supabase dashboard because no public update/delete policies exist.
+
+For production deploys, add the same two environment variables to your hosting provider (for example, Vercel Project Settings → Environment Variables).
 
 ## Scripts
 
@@ -114,8 +121,10 @@ lib/
 ├── hebcal.ts                 # Hebcal API client for the Jewish calendar
 ├── calendarLocation.ts       # Calendar city cookie + popular locations
 ├── calendarTone.ts           # Shared event colors + category labels
-├── videos.ts                 # Browser-local video library store
-├── qa.ts                     # Browser-local Q&A store
+├── videos.ts                 # Video types and pure helpers
+├── videos-store.ts           # Supabase-backed videos store
+├── qa.ts                     # Q&A types and pure helpers
+├── qa-store.ts               # Supabase-backed Q&A store
 ├── format.ts                 # Locale, relative time, initials, avatar hues
 └── supabase/                 # Browser/server clients + env config
 styles/                       # Single global stylesheet
@@ -130,7 +139,7 @@ proxy.ts                      # Locale middleware
 - [Sefaria](https://www.sefaria.org/) — biblical text (Hebrew + English translations) and the weekly Parasha
 - [Hebcal](https://www.hebcal.com/) — calendar events, Shabbat times and city search
 - [YouTube](https://www.youtube.com/) — video IDs, thumbnails (`i.ytimg.com`) and privacy-enhanced embeds (`youtube-nocookie.com`)
-- [Supabase](https://supabase.com/) — configured for future app data
+- [Supabase](https://supabase.com/) — shared Videos and Q&A data
 
 ## Deployment
 

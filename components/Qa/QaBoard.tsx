@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   FiHelpCircle,
@@ -11,14 +11,7 @@ import {
 } from "react-icons/fi";
 import { useRouter } from "@/i18n/navigation";
 import { avatarHue } from "@/lib/format";
-import {
-  answerCount,
-  getQaSnapshot,
-  getServerQaSnapshot,
-  subscribeToQa,
-  toggleQaVote,
-  type QaStore,
-} from "@/lib/qa";
+import { refreshQa, toggleQaVote, useQa } from "@/lib/qa-store";
 import AskQuestionDialog from "./AskQuestionDialog";
 import QaCard from "./QaCard";
 
@@ -29,21 +22,22 @@ export default function QaBoard() {
   const locale = useLocale();
   const router = useRouter();
 
-  const snapshot = useSyncExternalStore(
-    subscribeToQa,
-    getQaSnapshot,
-    getServerQaSnapshot,
-  );
-  const store = useMemo(() => JSON.parse(snapshot) as QaStore, [snapshot]);
+  const {
+    status,
+    questions: allQuestions,
+    votedQuestionIds,
+    votingIds,
+  } = useQa();
 
   const [tab, setTab] = useState<QaTab>("latest");
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<string | null>(null);
   const [askOpen, setAskOpen] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const tagCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const question of store.questions) {
+    for (const question of allQuestions) {
       for (const questionTag of question.tags) {
         counts.set(questionTag, (counts.get(questionTag) ?? 0) + 1);
       }
@@ -51,39 +45,26 @@ export default function QaBoard() {
     return [...counts.entries()]
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .slice(0, 10);
-  }, [store.questions]);
+  }, [allQuestions]);
 
   const activeTag =
     tag && tagCounts.some(([candidate]) => candidate === tag) ? tag : null;
 
   const totalAnswers = useMemo(
-    () =>
-      store.questions.reduce(
-        (sum, question) => sum + answerCount(store, question.id),
-        0,
-      ),
-    [store],
+    () => allQuestions.reduce((sum, question) => sum + question.answerCount, 0),
+    [allQuestions],
   );
 
   const answeredCount = useMemo(
-    () =>
-      store.questions.filter(
-        (question) => answerCount(store, question.id) > 0,
-      ).length,
-    [store],
+    () => allQuestions.filter((question) => question.answerCount > 0).length,
+    [allQuestions],
   );
 
   const questions = useMemo(() => {
     const needle = query.trim().toLowerCase();
 
-    return store.questions
-      .map((question) => ({
-        ...question,
-        answerCount: answerCount(store, question.id),
-      }))
-      .filter(
-        (question) => !activeTag || question.tags.includes(activeTag),
-      )
+    return allQuestions
+      .filter((question) => !activeTag || question.tags.includes(activeTag))
       .filter(
         (question) =>
           !needle ||
@@ -102,14 +83,22 @@ export default function QaBoard() {
           ? b.votes - a.votes || b.createdAt - a.createdAt
           : b.createdAt - a.createdAt,
       );
-  }, [store, activeTag, query, tab]);
+  }, [allQuestions, activeTag, query, tab]);
 
-  const voted = new Set(store.votes);
+  const voted = new Set(votedQuestionIds);
   const hasFilters = Boolean(query.trim() || activeTag);
 
   function clearFilters() {
     setQuery("");
     setTag(null);
+  }
+
+  async function handleVote(questionId: string) {
+    setActionError(null);
+    const result = await toggleQaVote(questionId);
+    if (!result.ok && result.reason === "error") {
+      setActionError(t("voteError"));
+    }
   }
 
   return (
@@ -125,6 +114,7 @@ export default function QaBoard() {
               type="button"
               className="btn btn-primary"
               onClick={() => setAskOpen(true)}
+              disabled={status !== "ready"}
             >
               <FiPlus aria-hidden="true" />
               {t("ask")}
@@ -134,7 +124,7 @@ export default function QaBoard() {
           <dl className="qa-stats">
             <div>
               <dt>{t("stats.questions")}</dt>
-              <dd>{store.questions.length}</dd>
+              <dd>{allQuestions.length}</dd>
             </div>
             <div>
               <dt>{t("stats.answers")}</dt>
@@ -152,7 +142,7 @@ export default function QaBoard() {
         </span>
       </section>
 
-      {store.questions.length > 0 && (
+      {status === "ready" && allQuestions.length > 0 && (
         <>
           <div className="qa-toolbar">
             <div className="qa-tabs" aria-label={t("tabsLabel")}>
@@ -228,7 +218,29 @@ export default function QaBoard() {
         </>
       )}
 
-      {store.questions.length === 0 ? (
+      {status === "loading" ? (
+        <div className="qa-empty" role="status" aria-live="polite">
+          <span className="qa-empty-icon" aria-hidden="true">
+            <FiMessageSquare />
+          </span>
+          <p>{t("loading")}</p>
+        </div>
+      ) : status === "error" ? (
+        <div className="qa-empty">
+          <span className="qa-empty-icon" aria-hidden="true">
+            <FiMessageSquare />
+          </span>
+          <h2>{t("loadErrorTitle")}</h2>
+          <p>{t("loadErrorBody")}</p>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => void refreshQa()}
+          >
+            {t("retry")}
+          </button>
+        </div>
+      ) : allQuestions.length === 0 ? (
         <div className="qa-empty">
           <span className="qa-empty-icon" aria-hidden="true">
             <FiMessageSquare />
@@ -258,18 +270,28 @@ export default function QaBoard() {
           )}
         </div>
       ) : (
-        <div className="qa-list">
-          {questions.map((question) => (
-            <QaCard
-              key={question.id}
-              question={question}
-              answerCount={question.answerCount}
-              voted={voted.has(question.id)}
-              locale={locale}
-              onVote={toggleQaVote}
-            />
-          ))}
-        </div>
+        <>
+          {actionError && (
+            <p className="form-error" role="alert">
+              {actionError}
+            </p>
+          )}
+          <div className="qa-list">
+            {questions.map((question) => (
+              <QaCard
+                key={question.id}
+                question={question}
+                answerCount={question.answerCount}
+                voted={voted.has(question.id)}
+                voting={votingIds.includes(question.id)}
+                locale={locale}
+                onVote={(questionId) => {
+                  void handleVote(questionId);
+                }}
+              />
+            ))}
+          </div>
+        </>
       )}
 
       {askOpen && (

@@ -6,12 +6,12 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { FiCheckCircle, FiX } from "react-icons/fi";
 import {
-  addVideo,
   isYouTubeId,
   sanitizeVideoTags,
   videoThumbnail,
   type Video,
 } from "@/lib/videos";
+import { addVideo } from "@/lib/videos-store";
 
 export default function AddVideoDialog({
   onClose,
@@ -29,6 +29,7 @@ export default function AddVideoDialog({
   const [description, setDescription] = useState("");
   const [tags, setTags] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -53,8 +54,9 @@ export default function AddVideoDialog({
     if (error) setError(null);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting) return;
 
     const trimmedTitle = title.trim();
     if (!previewId) {
@@ -74,7 +76,8 @@ export default function AddVideoDialog({
       return;
     }
 
-    const result = addVideo({
+    setSubmitting(true);
+    const result = await addVideo({
       youtubeId: cleanId,
       title: trimmedTitle,
       speaker,
@@ -83,10 +86,13 @@ export default function AddVideoDialog({
     });
 
     if (!result.ok) {
+      setSubmitting(false);
       setError(
         result.reason === "duplicate"
           ? t("addDialog.duplicateError")
-          : t("addDialog.youtubeIdError"),
+          : result.reason === "invalid"
+            ? t("addDialog.youtubeIdError")
+            : t("addDialog.saveError"),
       );
       return;
     }
@@ -102,13 +108,19 @@ export default function AddVideoDialog({
       aria-describedby="videos-add-subtitle"
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        if (!submitting) onClose();
       }}
       onMouseDown={(event) => {
-        if (event.target === dialogRef.current) onClose();
+        if (!submitting && event.target === dialogRef.current) onClose();
       }}
     >
-      <form className="videos-add-form" onSubmit={handleSubmit} noValidate>
+      <form
+        className="videos-add-form"
+        onSubmit={(event) => {
+          void handleSubmit(event);
+        }}
+        noValidate
+      >
         <div className="videos-dialog-head">
           <div>
             <p className="videos-kicker">{t("addDialog.kicker")}</p>
@@ -123,6 +135,7 @@ export default function AddVideoDialog({
             className="videos-dialog-close"
             onClick={onClose}
             aria-label={t("addDialog.close")}
+            disabled={submitting}
           >
             <FiX aria-hidden="true" />
           </button>
@@ -232,11 +245,20 @@ export default function AddVideoDialog({
         </div>
 
         <div className="videos-dialog-foot">
-          <button type="button" className="btn" onClick={onClose}>
+          <button
+            type="button"
+            className="btn"
+            onClick={onClose}
+            disabled={submitting}
+          >
             {t("addDialog.cancel")}
           </button>
-          <button type="submit" className="btn btn-primary">
-            {t("addDialog.submit")}
+          <button
+            type="submit"
+            className="btn btn-primary"
+            disabled={submitting}
+          >
+            {submitting ? t("addDialog.submitting") : t("addDialog.submit")}
           </button>
         </div>
       </form>

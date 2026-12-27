@@ -1,13 +1,7 @@
 "use client";
 
 import type { CSSProperties, FormEvent } from "react";
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   FiArrowUp,
@@ -21,63 +15,66 @@ import Avatar from "@/components/Avatar";
 import { avatarHue, relativeTime } from "@/lib/format";
 import {
   addQaAnswer,
-  answerCount as countAnswers,
-  getQaSnapshot,
-  getServerQaSnapshot,
+  loadQaAnswers,
   recordQaView,
-  subscribeToQa,
+  refreshQa,
   toggleQaVote,
-  type QaStore,
-} from "@/lib/qa";
-
-const subscribeToClient = () => () => {};
-const getClientSnapshot = () => true;
-const getServerSnapshot = () => false;
+  useQa,
+} from "@/lib/qa-store";
 
 export default function QaDetail({ questionId }: { questionId: string }) {
   const t = useTranslations("Social.qa");
   const locale = useLocale();
 
-  const snapshot = useSyncExternalStore(
-    subscribeToQa,
-    getQaSnapshot,
-    getServerQaSnapshot,
-  );
-  const store = useMemo(() => JSON.parse(snapshot) as QaStore, [snapshot]);
-
-  const mounted = useSyncExternalStore(
-    subscribeToClient,
-    getClientSnapshot,
-    getServerSnapshot,
-  );
+  const {
+    status,
+    questions,
+    votedQuestionIds,
+    votingIds,
+    answersByQuestion,
+    answersStatus,
+  } = useQa();
 
   const [answerName, setAnswerName] = useState("");
   const [answerBody, setAnswerBody] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [voteError, setVoteError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const viewedQuestionId = useRef<string | null>(null);
 
-  const question = store.questions.find((item) => item.id === questionId);
-  const answers = question ? (store.answers[question.id] ?? []) : [];
-  const answerTotal = question ? countAnswers(store, question.id) : 0;
-  const voted = store.votes.includes(questionId);
+  const question = questions.find((item) => item.id === questionId);
+  const questionKey = question?.id;
+  const answers = question ? (answersByQuestion[question.id] ?? []) : [];
+  const answersState = question ? answersStatus[question.id] : undefined;
+  const answerTotal = question?.answerCount ?? 0;
+  const voted = votedQuestionIds.includes(questionId);
+  const voting = votingIds.includes(questionId);
 
   useEffect(() => {
-    if (!mounted || !question) return;
-    if (viewedQuestionId.current === question.id) return;
+    if (!questionKey) return;
+    void loadQaAnswers(questionKey);
+  }, [questionKey]);
 
-    viewedQuestionId.current = question.id;
-    recordQaView(question.id);
-  }, [mounted, question]);
+  useEffect(() => {
+    if (!questionKey) return;
+    if (viewedQuestionId.current === questionKey) return;
 
-  function handleVote() {
+    viewedQuestionId.current = questionKey;
+    void recordQaView(questionKey);
+  }, [questionKey]);
+
+  async function handleVote() {
     if (!question) return;
-    toggleQaVote(question.id);
+    setVoteError(null);
+    const result = await toggleQaVote(question.id);
+    if (!result.ok && result.reason === "error") {
+      setVoteError(t("voteError"));
+    }
   }
 
-  function handleAnswerSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleAnswerSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    if (!question) return;
+    if (!question || submitting) return;
 
     const cleanBody = answerBody.trim();
 
@@ -96,17 +93,24 @@ export default function QaDetail({ questionId }: { questionId: string }) {
       return;
     }
 
-    addQaAnswer(question.id, {
+    setSubmitting(true);
+    const result = await addQaAnswer(question.id, {
       body: cleanBody,
       author: answerName.trim() || t("anonymous"),
     });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setError(t("detail.answerSaveError"));
+      return;
+    }
 
     setAnswerBody("");
     setAnswerName("");
     setError(null);
   }
 
-  if (!mounted) {
+  if (status === "loading") {
     return (
       <div className="qa-detail-skeleton" role="status" aria-live="polite">
         <span className="sr-only">{t("detail.loading")}</span>
@@ -124,6 +128,25 @@ export default function QaDetail({ questionId }: { questionId: string }) {
           className="qa-skeleton-line qa-skeleton-short"
           aria-hidden="true"
         />
+      </div>
+    );
+  }
+
+  if (status === "error") {
+    return (
+      <div className="qa-empty qa-empty-detail">
+        <span className="qa-empty-icon" aria-hidden="true">
+          <FiHelpCircle />
+        </span>
+        <h1>{t("detail.loadErrorTitle")}</h1>
+        <p>{t("detail.loadErrorBody")}</p>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => void refreshQa()}
+        >
+          {t("retry")}
+        </button>
       </div>
     );
   }
@@ -198,7 +221,11 @@ export default function QaDetail({ questionId }: { questionId: string }) {
         <button
           type="button"
           className={`qa-vote qa-vote-wide${voted ? " is-voted" : ""}`}
-          onClick={handleVote}
+          onClick={() => {
+            void handleVote();
+          }}
+          disabled={voting}
+          aria-busy={voting || undefined}
           aria-pressed={voted}
         >
           <FiArrowUp aria-hidden="true" />
@@ -211,6 +238,12 @@ export default function QaDetail({ questionId }: { questionId: string }) {
         </span>
       </div>
 
+      {voteError && (
+        <p className="form-error" role="alert">
+          {voteError}
+        </p>
+      )}
+
       <section className="qa-answers" aria-labelledby="qa-answers-title">
         <div className="qa-section-head">
           <h2 id="qa-answers-title">
@@ -221,7 +254,26 @@ export default function QaDetail({ questionId }: { questionId: string }) {
           <p className="muted">{t("detail.answersSubtitle")}</p>
         </div>
 
-        {answers.length === 0 ? (
+        {answersState === "error" ? (
+          <p className="qa-answers-empty muted" role="alert">
+            {t("detail.answersLoadError")}{" "}
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => void loadQaAnswers(question.id, true)}
+            >
+              {t("retry")}
+            </button>
+          </p>
+        ) : answersState !== "ready" ? (
+          <p
+            className="qa-answers-empty muted"
+            role="status"
+            aria-live="polite"
+          >
+            {t("detail.answersLoading")}
+          </p>
+        ) : answers.length === 0 ? (
           <p className="qa-answers-empty muted">{t("detail.noAnswers")}</p>
         ) : (
           <ol className="qa-answer-list">
@@ -252,7 +304,9 @@ export default function QaDetail({ questionId }: { questionId: string }) {
 
           <form
             className="qa-answer-form"
-            onSubmit={handleAnswerSubmit}
+            onSubmit={(event) => {
+              void handleAnswerSubmit(event);
+            }}
             noValidate
           >
             <label className="field">
@@ -296,9 +350,15 @@ export default function QaDetail({ questionId }: { questionId: string }) {
 
             <div className="qa-answer-form-foot">
               <span className="muted">{t("detail.answerGuideline")}</span>
-              <button type="submit" className="btn btn-primary">
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={submitting}
+              >
                 <FiSend aria-hidden="true" />
-                {t("detail.answerSubmit")}
+                {submitting
+                  ? t("detail.answerSubmitting")
+                  : t("detail.answerSubmit")}
               </button>
             </div>
           </form>

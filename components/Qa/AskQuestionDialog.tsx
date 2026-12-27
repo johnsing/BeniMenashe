@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { FiPlus, FiX } from "react-icons/fi";
-import { addQaQuestion, sanitizeTags, type QaQuestion } from "@/lib/qa";
+import { sanitizeTags, type QaQuestion } from "@/lib/qa";
+import { addQaQuestion } from "@/lib/qa-store";
 
 export default function AskQuestionDialog({
   onClose,
@@ -23,6 +24,7 @@ export default function AskQuestionDialog({
   const [body, setBody] = useState("");
   const [tags, setTags] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -44,8 +46,9 @@ export default function AskQuestionDialog({
     if (error) setError(null);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting) return;
 
     const cleanTitle = title.trim();
     const cleanBody = body.trim();
@@ -60,26 +63,36 @@ export default function AskQuestionDialog({
       return;
     }
 
+    if (cleanBody.length > 4000) {
+      setError(t("modal.detailsTooLong"));
+      return;
+    }
+
     if (name.trim().length > 60) {
       setError(t("modal.nameError"));
       return;
     }
 
-    const parsedTags = sanitizeTags(tags);
-
-    const question = addQaQuestion({
+    setSubmitting(true);
+    const result = await addQaQuestion({
       title: cleanTitle,
       body: cleanBody,
-      tags: parsedTags,
+      tags: sanitizeTags(tags),
       author: name.trim() || anonymousLabel,
     });
+
+    if (!result.ok) {
+      setSubmitting(false);
+      setError(t("modal.saveError"));
+      return;
+    }
 
     setName("");
     setTitle("");
     setBody("");
     setTags("");
     setError(null);
-    onCreated(question);
+    onCreated(result.question);
   }
 
   return (
@@ -90,13 +103,19 @@ export default function AskQuestionDialog({
       aria-describedby="qa-ask-subtitle"
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        if (!submitting) onClose();
       }}
       onMouseDown={(event) => {
-        if (event.target === dialogRef.current) onClose();
+        if (!submitting && event.target === dialogRef.current) onClose();
       }}
     >
-      <form className="qa-dialog-form" onSubmit={handleSubmit} noValidate>
+      <form
+        className="qa-dialog-form"
+        onSubmit={(event) => {
+          void handleSubmit(event);
+        }}
+        noValidate
+      >
         <div className="qa-dialog-head">
           <div>
             <p className="qa-kicker">{t("modal.kicker")}</p>
@@ -110,6 +129,7 @@ export default function AskQuestionDialog({
             className="qa-dialog-close"
             onClick={onClose}
             aria-label={t("modal.close")}
+            disabled={submitting}
           >
             <FiX aria-hidden="true" />
           </button>
@@ -191,12 +211,17 @@ export default function AskQuestionDialog({
         </div>
 
         <div className="qa-dialog-foot">
-          <button type="button" className="btn btn-ghost" onClick={onClose}>
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={onClose}
+            disabled={submitting}
+          >
             {t("modal.cancel")}
           </button>
-          <button type="submit" className="btn btn-primary">
+          <button type="submit" className="btn btn-primary" disabled={submitting}>
             <FiPlus aria-hidden="true" />
-            {t("modal.submit")}
+            {submitting ? t("modal.submitting") : t("modal.submit")}
           </button>
         </div>
       </form>

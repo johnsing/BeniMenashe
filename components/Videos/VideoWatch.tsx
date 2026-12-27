@@ -1,51 +1,23 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { FiFilm, FiPlay, FiShield, FiTrash2 } from "react-icons/fi";
-import { Link, useRouter } from "@/i18n/navigation";
+import { FiFilm, FiPlay, FiShield } from "react-icons/fi";
+import { Link } from "@/i18n/navigation";
 import Avatar from "@/components/Avatar";
 import { avatarHue, relativeTime } from "@/lib/format";
-import {
-  getServerVideosSnapshot,
-  getVideosSnapshot,
-  removeVideo,
-  subscribeToVideos,
-  videoEmbedUrl,
-  videoThumbnail,
-  type VideoStore,
-} from "@/lib/videos";
-
-const subscribeToClient = () => () => {};
-const getClientSnapshot = () => true;
-const getServerSnapshot = () => false;
+import { videoEmbedUrl, videoThumbnail } from "@/lib/videos";
+import { refreshVideos, useVideos } from "@/lib/videos-store";
 
 export default function VideoWatch({ youtubeId }: { youtubeId: string }) {
   const t = useTranslations("Social.videos");
   const locale = useLocale();
-  const router = useRouter();
+  const { status, videos } = useVideos();
+  const [playingId, setPlayingId] = useState<string | null>(null);
 
-  const snapshot = useSyncExternalStore(
-    subscribeToVideos,
-    getVideosSnapshot,
-    getServerVideosSnapshot,
-  );
-  const store = useMemo(() => JSON.parse(snapshot) as VideoStore, [snapshot]);
-
-  const mounted = useSyncExternalStore(
-    subscribeToClient,
-    getClientSnapshot,
-    getServerSnapshot,
-  );
-
-  const [playing, setPlaying] = useState(false);
-  const [confirming, setConfirming] = useState(false);
-
-  const video = store.videos.find((item) => item.youtubeId === youtubeId);
-
-  if (!mounted) {
+  if (status === "loading") {
     return (
       <div className="videos-empty" role="status" aria-live="polite">
         <span className="videos-empty-icon" aria-hidden="true">
@@ -55,6 +27,27 @@ export default function VideoWatch({ youtubeId }: { youtubeId: string }) {
       </div>
     );
   }
+
+  if (status === "error") {
+    return (
+      <div className="videos-empty">
+        <span className="videos-empty-icon" aria-hidden="true">
+          <FiFilm />
+        </span>
+        <h1>{t("loadErrorTitle")}</h1>
+        <p>{t("loadErrorBody")}</p>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => void refreshVideos()}
+        >
+          {t("retry")}
+        </button>
+      </div>
+    );
+  }
+
+  const video = videos.find((item) => item.youtubeId === youtubeId);
 
   if (!video) {
     return (
@@ -71,17 +64,7 @@ export default function VideoWatch({ youtubeId }: { youtubeId: string }) {
     );
   }
 
-  const videoId = video.id;
-
-  function handleRemove() {
-    if (!confirming) {
-      setConfirming(true);
-      return;
-    }
-
-    removeVideo(videoId);
-    router.push("/videos");
-  }
+  const playing = playingId === video.youtubeId;
 
   return (
     <article className="videos-watch">
@@ -100,7 +83,7 @@ export default function VideoWatch({ youtubeId }: { youtubeId: string }) {
             <button
               type="button"
               className="videos-watch-poster"
-              onClick={() => setPlaying(true)}
+              onClick={() => setPlayingId(video.youtubeId)}
               aria-label={`${t("playVideo")}: ${video.title}`}
             >
               <Image
@@ -163,17 +146,6 @@ export default function VideoWatch({ youtubeId }: { youtubeId: string }) {
             <FiShield aria-hidden="true" />
             <span>{t("privacy")}</span>
           </p>
-
-          <div className="videos-player-actions">
-            <button
-              type="button"
-              className="btn btn-danger btn-sm"
-              onClick={handleRemove}
-            >
-              <FiTrash2 aria-hidden="true" />
-              {confirming ? t("player.confirmRemove") : t("player.remove")}
-            </button>
-          </div>
         </div>
       </div>
     </article>
