@@ -14,14 +14,6 @@ export default function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Library is the home page; send the bare locale routes there.
-  if (pathname === "/" || pathname === "/en" || pathname === "/en/") {
-    return NextResponse.redirect(new URL("/library", request.url));
-  }
-  if (pathname === "/he" || pathname === "/he/") {
-    return NextResponse.redirect(new URL("/he/library", request.url));
-  }
-
   return handleI18nRouting(request);
 }
 

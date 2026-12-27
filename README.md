@@ -4,6 +4,7 @@ A bilingual Tanakh library, weekly Parasha reader, Jewish calendar and Torah vid
 
 ## Features
 
+- **Home** — localized landing page with a live weekly Parasha card, Tanakh stats and quick links to every part of the app.
 - **Library** — all 39 books of the Tanakh (Torah, Nevi'im, Ketuvim). Pick a book, browse its chapters, and read every chapter with **verse-by-verse Hebrew (RTL) + English** from the Sefaria API.
 - **Weekly Parasha** — this week's Torah portion, plus all 54 parashiyot with bilingual reading, text size, and language controls.
 - **Calendar** — a monthly Hebrew calendar with holidays, Rosh Chodesh, parashot, candle lighting and Havdalah times from Hebcal. Choose a city (persisted in a cookie), browse months, tap a day for its events, and see what's coming up.
@@ -67,7 +68,7 @@ No tables, auth flows, or Supabase-backed features are enabled yet. Library, Wee
 app/
 ├── [locale]/
 │   ├── layout.tsx            # Locale shell (header, footer, mobile nav)
-│   ├── page.tsx              # Redirects to /library
+│   ├── page.tsx              # Localized homepage (weekly Parasha + quick links)
 │   ├── library/              # Tanakh index → book → chapter reader
 │   │   ├── [book]/           # Chapter list
 │   │   ├── [book]/[chapter]/ # Bilingual chapter reader (Sefaria API)

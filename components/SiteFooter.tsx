@@ -13,6 +13,7 @@ export default async function SiteFooter() {
           <p className="muted">{footer("tagline")}</p>
         </div>
         <nav aria-label={nav("main")}>
+          <Link href="/">{nav("home")}</Link>
           <Link href="/library">{nav("library")}</Link>
           <Link href="/library/parashat">{nav("parashat")}</Link>
           <Link href="/calendar">{nav("calendar")}</Link>

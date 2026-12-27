@@ -9,7 +9,7 @@ export default async function SiteHeader() {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <Link href="/library" className="brand" aria-label="N-MENASHE">
+        <Link href="/" className="brand" aria-label="N-MENASHE">
           <span className="brand-mark" aria-hidden="true">
             N
           </span>
@@ -17,6 +17,7 @@ export default async function SiteHeader() {
         </Link>
 
         <nav className="topbar-nav" aria-label={t("main")}>
+          <Link href="/">{t("home")}</Link>
           <Link href="/library">{t("library")}</Link>
           <Link href="/library/parashat">{t("parashat")}</Link>
           <Link href="/calendar">{t("calendar")}</Link>

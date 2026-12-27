@@ -1,6 +1,6 @@
 "use client";
 
-import { FiBookOpen, FiCalendar, FiClock, FiVideo } from "react-icons/fi";
+import { FiBookOpen, FiCalendar, FiClock, FiHome, FiVideo } from "react-icons/fi";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
@@ -9,6 +9,12 @@ export default function MobileNav() {
   const pathname = usePathname();
 
   const items = [
+    {
+      href: "/",
+      label: t("home"),
+      Icon: FiHome,
+      active: pathname === "/",
+    },
     {
       href: "/library",
       label: t("library"),
@@ -19,7 +25,7 @@ export default function MobileNav() {
     },
     {
       href: "/library/parashat",
-      label: t("parashat"),
+      label: t("parashatShort"),
       Icon: FiCalendar,
       active: pathname.startsWith("/library/parashat"),
     },
