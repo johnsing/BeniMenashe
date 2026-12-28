@@ -199,10 +199,10 @@
     },
     "calendar": {
       "metaTitle": "Jewish Calendar",
-      "metaDescription": "Holidays, parashot and Shabbat times from the Hebcal calendar.",
+      "metaDescription": "Holidays, parashot, Shabbat and zmanim times from the Hebcal calendar.",
       "kicker": "Luach · Hebcal",
       "title": "Jewish Calendar",
-      "subtitle": "Holidays, parashot and Shabbat times for {location}.",
+      "subtitle": "Holidays, parashot, Shabbat and zmanim times for {location}.",
       "location": "São Paulo, Brazil",
       "locationPicker": {
         "open": "Change location",
@@ -249,6 +249,147 @@
         "shabbat": "Shabbat",
         "modern": "Modern holiday",
         "event": "Event"
+      },
+      "zmanim": {
+        "kicker": "Zmanim · Hebcal",
+        "subtitle": "Halachic times for {location}",
+        "loading": "Loading zmanim…",
+        "errorTitle": "Couldn’t load zmanim",
+        "errorBody": "Hebcal didn’t return halachic times for this day. Try another day or try again.",
+        "retry": "Try again",
+        "next": "Next",
+        "about": "About {name}",
+        "essentials": {
+          "sunrise": "Sunrise",
+          "sofZmanShma": "Latest Shema",
+          "sunset": "Sunset",
+          "tzeit7083deg": "Nightfall"
+        },
+        "groups": {
+          "night": "Night & Dawn",
+          "morning": "Morning",
+          "afternoon": "Midday & Afternoon",
+          "nightfall": "Sunset & Nightfall",
+          "baalHatanya": "Baal Hatanya"
+        },
+        "times": {
+          "chatzotNight": {
+            "label": "Midnight — Chatzot",
+            "desc": "Sunset plus 6 halachic hours."
+          },
+          "alotHaShachar": {
+            "label": "Dawn — Alot HaShachar",
+            "desc": "Dawn. Sun is 16.1° below the horizon in the morning."
+          },
+          "misheyakir": {
+            "label": "Earliest Talit & Tefillin — Misheyakir",
+            "desc": "Earliest talit and tefillin. Sun is 11.5° below the horizon in the morning."
+          },
+          "misheyakirMachmir": {
+            "label": "Earliest Talit & Tefillin — Misheyakir Machmir",
+            "desc": "Earliest talit and tefillin (stringent). Sun is 10.2° below the horizon in the morning."
+          },
+          "dawn": {
+            "label": "Civil Dawn",
+            "desc": "Civil dawn. Sun is 6° below the horizon in the morning."
+          },
+          "sunrise": {
+            "label": "Sunrise",
+            "desc": "Upper edge of the sun appears over the eastern horizon (0.833° above the horizon)."
+          },
+          "sofZmanShma": {
+            "label": "Latest Shema — Gra",
+            "desc": "Sunrise plus 3 halachic hours, according to the Gra."
+          },
+          "sofZmanShmaMGA": {
+            "label": "Latest Shema — MGA",
+            "desc": "Sunrise plus 3 halachic hours, according to Magen Avraham."
+          },
+          "sofZmanTfilla": {
+            "label": "Latest Shacharit — Gra",
+            "desc": "Sunrise plus 4 halachic hours, according to the Gra."
+          },
+          "sofZmanTfillaMGA": {
+            "label": "Latest Shacharit — MGA",
+            "desc": "Sunrise plus 4 halachic hours, according to Magen Avraham."
+          },
+          "chatzot": {
+            "label": "Midday — Chatzot",
+            "desc": "Midday. Sunrise plus 6 halachic hours."
+          },
+          "minchaGedola": {
+            "label": "Earliest Mincha — Mincha Gedola",
+            "desc": "Sunrise plus 6.5 halachic hours."
+          },
+          "minchaKetana": {
+            "label": "Preferable Mincha — Mincha Ketana",
+            "desc": "Preferable earliest time to recite Minchah. Sunrise plus 9.5 halachic hours."
+          },
+          "plagHaMincha": {
+            "label": "Plag HaMincha",
+            "desc": "Sunrise plus 10.75 halachic hours."
+          },
+          "sunset": {
+            "label": "Sunset",
+            "desc": "Upper edge of the sun disappears below the horizon (0.833° below the horizon)."
+          },
+          "dusk": {
+            "label": "Civil Dusk",
+            "desc": "Civil dusk. Sun is 6° below the horizon in the evening."
+          },
+          "beinHaShmashos": {
+            "label": "Twilight — Bein Hashemashot",
+            "desc": "13.5 minutes before tzeit (nightfall), when the sun is 7.083° below the horizon."
+          },
+          "tzeit7083deg": {
+            "label": "Nightfall — Tzeit 7.083°",
+            "desc": "Three medium stars are visible. Sun is 7.083° below the horizon."
+          },
+          "tzeit85deg": {
+            "label": "Nightfall — Tzeit 8.5°",
+            "desc": "Three small stars are visible. Sun is 8.5° below the horizon."
+          },
+          "tzeit42min": {
+            "label": "Nightfall — 42 minutes",
+            "desc": "Three medium stars are visible. Fixed 42 minutes after sunset."
+          },
+          "tzeit50min": {
+            "label": "Nightfall — 50 minutes",
+            "desc": "Three small stars are visible. Fixed 50 minutes after sunset."
+          },
+          "tzeit72min": {
+            "label": "Nightfall — Rabbeinu Tam (72 min)",
+            "desc": "Three small stars are visible. Fixed 72 minutes after sunset."
+          },
+          "alosBaalHatanya": {
+            "label": "Dawn — Alot HaShachar (Baal Hatanya)",
+            "desc": "Dawn. Sun is 16.9° below the horizon, based on 72 minutes before netz amiti (sunrise) in Jerusalem around the equinox."
+          },
+          "sofZmanShmaBaalHatanya": {
+            "label": "Latest Shema — Baal Hatanya",
+            "desc": "Three shaot zmaniyot (solar hours) after netz amiti (sunrise), calculated from sunrise to sunset."
+          },
+          "sofZmanTfilaBaalHatanya": {
+            "label": "Latest Shacharit — Baal Hatanya",
+            "desc": "Four shaot zmaniyot (solar hours) after netz amiti (sunrise), calculated from sunrise to sunset."
+          },
+          "minchaGedolaBaalHatanya": {
+            "label": "Mincha Gedolah — Baal Hatanya",
+            "desc": "6.5 shaot zmaniyot (sea-level solar hours) after netz amiti (sunrise), calculated from sunrise to sunset."
+          },
+          "minchaKetanaBaalHatanya": {
+            "label": "Mincha Ketanah — Baal Hatanya",
+            "desc": "9.5 shaot zmaniyot (sea-level solar hours) after netz amiti (sunrise), calculated from sunrise to sunset."
+          },
+          "plagHaminchaBaalHatanya": {
+            "label": "Plag HaMincha — Baal Hatanya",
+            "desc": "10.75 shaot zmaniyot (solar hours) after netz amiti (sunrise), calculated from sunrise to sunset."
+          },
+          "tzaisBaalHatanya": {
+            "label": "Nightfall — Tzeit (Baal Hatanya)",
+            "desc": "Sun is 6° below the western geometric horizon after sunset."
+          }
+        }
       }
     },
     "videos": {
