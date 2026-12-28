@@ -11,12 +11,9 @@ import {
 } from "@/content/parashat";
 import ParashaReader from "@/components/Library/ParashaReader";
 
+// Text is fetched on demand (and cached per Sefaria ref) rather than prerendering
+// all 54 portions at build time, which can trigger Sefaria rate limiting.
 export const revalidate = 86400;
-
-// All 54 portions are described at build time.
-export function generateStaticParams() {
-  return PARASHIYOT.map((portion) => ({ slug: portion.slug }));
-}
 
 export async function generateMetadata({
   params,

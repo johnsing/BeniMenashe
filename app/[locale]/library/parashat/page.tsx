@@ -7,7 +7,9 @@ import { PARASHIYOT, parashaIndex } from "@/content/parashat";
 import { getWeeklyParasha } from "@/lib/sefaria";
 import ParashaReader from "@/components/Library/ParashaReader";
 
-export const revalidate = 3600;
+// Render on request so a temporary Sefaria failure is never cached as a
+// prerendered error page. The underlying fetches still cache successful data.
+export const revalidate = 0;
 
 export async function generateMetadata(): Promise<Metadata> {
   const weekly = await getWeeklyParasha();

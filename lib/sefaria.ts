@@ -25,6 +25,52 @@ export interface SefariaText {
 }
 
 const REVALIDATE = 86400;
+const FETCH_ATTEMPTS = 2;
+const FETCH_TIMEOUT_MS = 5_000;
+const RETRY_AFTER_CAP_MS = 1_000;
+const RETRYABLE_STATUSES = new Set([408, 425, 429, 500, 502, 503, 504]);
+
+function wait(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function retryDelay(res: Response | null, attempt: number): number {
+  const retryAfter = res?.headers.get("retry-after");
+  if (retryAfter) {
+    const seconds = Number(retryAfter);
+    if (Number.isFinite(seconds) && seconds >= 0) {
+      return Math.min(seconds * 1000, RETRY_AFTER_CAP_MS);
+    }
+    const date = Date.parse(retryAfter);
+    if (!Number.isNaN(date)) {
+      return Math.min(Math.max(0, date - Date.now()), RETRY_AFTER_CAP_MS);
+    }
+  }
+  return 300 * 2 ** attempt;
+}
+
+/** Fetch JSON with one retry for rate limits and transient upstream errors. */
+async function fetchJson<T>(url: string, revalidate: number): Promise<T | null> {
+  for (let attempt = 0; attempt < FETCH_ATTEMPTS; attempt += 1) {
+    let res: Response | null = null;
+    try {
+      res = await fetch(url, {
+        next: { revalidate },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      });
+      if (res.ok) return (await res.json()) as T;
+      if (!RETRYABLE_STATUSES.has(res.status)) return null;
+    } catch {
+      res = null;
+    }
+
+    if (attempt < FETCH_ATTEMPTS - 1) {
+      await wait(retryDelay(res, attempt));
+    }
+  }
+
+  return null;
+}
 
 // Sefaria responses contain small inline tags. Keep a tiny allowlist and
 // discard footnotes so the bilingual reader stays clean.
@@ -98,52 +144,45 @@ export async function getSefariaText(
     ref,
   )}?context=0&commentary=0`;
 
-  try {
-    const res = await fetch(url, { next: { revalidate: REVALIDATE } });
-    if (!res.ok) return null;
+  const data = await fetchJson<SefariaResponse>(url, REVALIDATE);
+  if (!data || data.error) return null;
 
-    const data = (await res.json()) as SefariaResponse;
-    if (data.error) return null;
+  const heChapters = toChapterArrays(data.he);
+  const enChapters = toChapterArrays(data.text);
+  const chapterCount = Math.max(heChapters.length, enChapters.length);
+  if (chapterCount === 0) return null;
 
-    const heChapters = toChapterArrays(data.he);
-    const enChapters = toChapterArrays(data.text);
-    const chapterCount = Math.max(heChapters.length, enChapters.length);
-    if (chapterCount === 0) return null;
+  const chapters: SefariaChapter[] = [];
 
-    const chapters: SefariaChapter[] = [];
+  for (let i = 0; i < chapterCount; i += 1) {
+    const he = heChapters[i] ?? [];
+    const en = enChapters[i] ?? [];
+    const verseCount = Math.max(he.length, en.length);
+    if (verseCount === 0) continue;
 
-    for (let i = 0; i < chapterCount; i += 1) {
-      const he = heChapters[i] ?? [];
-      const en = enChapters[i] ?? [];
-      const verseCount = Math.max(he.length, en.length);
-      if (verseCount === 0) continue;
-
-      chapters.push({
-        chapter: startChapter + i,
-        startVerse: i === 0 ? startVerse : 1,
-        verses: Array.from({ length: verseCount }, (_, j) => ({
-          he: sanitizeSefariaHtml(he[j] ?? ""),
-          en: sanitizeSefariaHtml(en[j] ?? ""),
-        })),
-      });
-    }
-
-    if (chapters.length === 0) return null;
-
-    return {
-      ref: data.ref ?? ref,
-      heRef: data.heRef ?? ref,
-      chapters,
-      versionTitle:
-        data.shortVersionTitle || data.versionTitle || "Sefaria translation",
-      heVersionTitle:
-        data.heShortVersionTitle || data.heVersionTitle || "Sefaria Hebrew",
-      license: data.license ?? "",
-      heLicense: data.heLicense ?? "",
-    };
-  } catch {
-    return null;
+    chapters.push({
+      chapter: startChapter + i,
+      startVerse: i === 0 ? startVerse : 1,
+      verses: Array.from({ length: verseCount }, (_, j) => ({
+        he: sanitizeSefariaHtml(he[j] ?? ""),
+        en: sanitizeSefariaHtml(en[j] ?? ""),
+      })),
+    });
   }
+
+  if (chapters.length === 0) return null;
+
+  return {
+    ref: data.ref ?? ref,
+    heRef: data.heRef ?? ref,
+    chapters,
+    versionTitle:
+      data.shortVersionTitle || data.versionTitle || "Sefaria translation",
+    heVersionTitle:
+      data.heShortVersionTitle || data.heVersionTitle || "Sefaria Hebrew",
+    license: data.license ?? "",
+    heLicense: data.heLicense ?? "",
+  };
 }
 
 /** Pull the starting chapter and verse out of a Sefaria range ref. */
@@ -188,34 +227,26 @@ async function getWeeklyParashaFromSefaria(
   const [year, month, date] = day.split("-");
   const params = new URLSearchParams({ year, month, day: date });
 
-  try {
-    const res = await fetch(
-      `https://www.sefaria.org/api/calendars?${params.toString()}`,
-      { next: { revalidate: 3600 } },
-    );
-    if (!res.ok) return null;
+  const data = await fetchJson<{ calendar_items?: SefariaCalendarItem[] }>(
+    `https://www.sefaria.org/api/calendars?${params.toString()}`,
+    3600,
+  );
+  if (!data) return null;
 
-    const data = (await res.json()) as {
-      calendar_items?: SefariaCalendarItem[];
-    };
+  const item = data.calendar_items?.find((entry) => {
+    const title =
+      typeof entry.title === "string" ? entry.title : entry.title?.en ?? "";
+    return title.toLowerCase().includes("parashat");
+  });
 
-    const item = data.calendar_items?.find((entry) => {
-      const title =
-        typeof entry.title === "string" ? entry.title : entry.title?.en ?? "";
-      return title.toLowerCase().includes("parashat");
-    });
+  if (!item?.url || !item.displayValue?.en) return null;
 
-    if (!item?.url || !item.displayValue?.en) return null;
-
-    return {
-      ref: item.url,
-      name: item.displayValue.en,
-      hebrew: item.displayValue.he ?? "",
-      range: item.ref ?? item.url,
-    };
-  } catch {
-    return null;
-  }
+  return {
+    ref: item.url,
+    name: item.displayValue.en,
+    hebrew: item.displayValue.he ?? "",
+    range: item.ref ?? item.url,
+  };
 }
 
 interface HebcalParashaItem {
@@ -300,21 +331,16 @@ async function fetchHebcalParashot(year: number): Promise<HebcalParashaItem[]> {
     leyning: "on",
   });
 
-  try {
-    const res = await fetch(
-      `https://www.hebcal.com/hebcal?${params.toString()}`,
-      { next: { revalidate: 21600 } },
-    );
-    if (!res.ok) return [];
+  const data = await fetchJson<{ items?: HebcalParashaItem[] }>(
+    `https://www.hebcal.com/hebcal?${params.toString()}`,
+    21600,
+  );
+  if (!data) return [];
 
-    const data = (await res.json()) as { items?: HebcalParashaItem[] };
-    return (data.items ?? []).filter(
-      (item): item is HebcalParashaItem & { date: string } =>
-        item.category === "parashat" && typeof item.date === "string",
-    );
-  } catch {
-    return [];
-  }
+  return (data.items ?? []).filter(
+    (item): item is HebcalParashaItem & { date: string } =>
+      item.category === "parashat" && typeof item.date === "string",
+  );
 }
 
 /** Fallback when Sefaria's calendar is unavailable: ask Hebcal. */
