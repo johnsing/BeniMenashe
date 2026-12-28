@@ -390,6 +390,54 @@
             "desc": "Sun is 6° below the western geometric horizon after sunset."
           }
         }
+      },
+      "sky": {
+        "kicker": "Sun & Moon",
+        "title": "Sun & Moon Tracker",
+        "subtitle": "Sky positions for {location} on {date}",
+        "live": "Live",
+        "selectedDay": "Selected day",
+        "now": "Now · {time}",
+        "midday": "Midday · {time}",
+        "chartLabel": "Sun and moon altitude across {date}",
+        "horizon": "Horizon",
+        "duration": "{hours} hr {minutes} min",
+        "aboveHorizon": "Above horizon",
+        "belowHorizon": "Below horizon",
+        "alwaysUp": "Always up",
+        "alwaysDown": "Always down",
+        "unavailableTitle": "Sky data unavailable",
+        "unavailableBody": "Location coordinates weren’t available for this calendar location.",
+        "sun": {
+          "title": "Sun",
+          "subtitle": "Position and daylight"
+        },
+        "moon": {
+          "title": "Moon"
+        },
+        "phaseMeta": "{phase} · {percent} illuminated",
+        "fields": {
+          "sunrise": "Sunrise",
+          "sunset": "Sunset",
+          "dayLength": "Day length",
+          "solarNoon": "Solar noon",
+          "altitude": "Altitude",
+          "azimuth": "Azimuth",
+          "moonrise": "Moonrise",
+          "moonset": "Moonset",
+          "nextFullMoon": "Next full moon",
+          "nextNewMoon": "Next new moon"
+        },
+        "phases": {
+          "newMoon": "New moon",
+          "waxingCrescent": "Waxing crescent",
+          "firstQuarter": "First quarter",
+          "waxingGibbous": "Waxing gibbous",
+          "fullMoon": "Full moon",
+          "waningGibbous": "Waning gibbous",
+          "lastQuarter": "Last quarter",
+          "waningCrescent": "Waning crescent"
+        }
       }
     },
     "videos": {

@@ -94,6 +94,8 @@ export default async function CalendarPage({
     location.id === DEFAULT_CALENDAR_LOCATION.id
       ? t("location")
       : location.name;
+  const latitude = yearData?.location.latitude ?? null;
+  const longitude = yearData?.location.longitude ?? null;
 
   const monthLabel = new Intl.DateTimeFormat(intlLocale(locale), {
     month: "long",
@@ -158,6 +160,9 @@ export default async function CalendarPage({
               initialZmanim={initialZmanim}
               locationId={location.id}
               locationName={locationLabel}
+              latitude={latitude}
+              longitude={longitude}
+              timeZone={yearData.location.tzid}
             />
 
             {upcoming.length > 0 && (

@@ -14,6 +14,7 @@ import {
 import { intlLocale } from "@/lib/format";
 import type { CalendarEvent } from "@/lib/hebcal";
 import type { ZmanimData } from "@/lib/zmanim";
+import CalendarSky from "./CalendarSky";
 import CalendarZmanim from "./CalendarZmanim";
 
 const WEEKDAY_DATES = [
@@ -62,6 +63,9 @@ export default function CalendarMonth({
   initialZmanim,
   locationId,
   locationName,
+  latitude,
+  longitude,
+  timeZone,
 }: {
   monthKey: string;
   monthLabel: string;
@@ -73,6 +77,9 @@ export default function CalendarMonth({
   initialZmanim: ZmanimData | null;
   locationId: number;
   locationName: string;
+  latitude: number | null;
+  longitude: number | null;
+  timeZone: string;
 }) {
   const t = useTranslations("Social.calendar");
   const locale = useLocale();
@@ -300,6 +307,16 @@ export default function CalendarMonth({
         initial={initialZmanim}
         locationId={locationId}
         locationName={locationName}
+      />
+
+      <CalendarSky
+        key={`sky-${locationId}`}
+        date={selectedDay}
+        today={today}
+        locationName={locationName}
+        timeZone={timeZone}
+        latitude={latitude}
+        longitude={longitude}
       />
     </>
   );

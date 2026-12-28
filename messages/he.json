@@ -390,6 +390,54 @@
             "desc": "השמש נמצאת 6° מתחת לאופק הגיאומטרי המערבי לאחר השקיעה."
           }
         }
+      },
+      "sky": {
+        "kicker": "שמש וירח",
+        "title": "מעקב שמש וירח",
+        "subtitle": "מצבי השמש והירח עבור {location} · {date}",
+        "live": "חי",
+        "selectedDay": "היום שנבחר",
+        "now": "עכשיו · {time}",
+        "midday": "צהריים · {time}",
+        "chartLabel": "גובה השמש והירח לאורך {date}",
+        "horizon": "אופק",
+        "duration": "{hours} ש׳ {minutes} דק׳",
+        "aboveHorizon": "מעל האופק",
+        "belowHorizon": "מתחת לאופק",
+        "alwaysUp": "מעל האופק כל היום",
+        "alwaysDown": "מתחת לאופק כל היום",
+        "unavailableTitle": "נתוני השמיים אינם זמינים",
+        "unavailableBody": "קואורדינטות המיקום לא היו זמינות עבור מיקום הלוח הזה.",
+        "sun": {
+          "title": "שמש",
+          "subtitle": "מיקום ואורך היום"
+        },
+        "moon": {
+          "title": "ירח"
+        },
+        "phaseMeta": "{phase} · {percent} מואר",
+        "fields": {
+          "sunrise": "זריחה",
+          "sunset": "שקיעה",
+          "dayLength": "אורך היום",
+          "solarNoon": "חצות השמש",
+          "altitude": "גובה",
+          "azimuth": "אזימוט",
+          "moonrise": "זריחת הירח",
+          "moonset": "שקיעת הירח",
+          "nextFullMoon": "ירח מלא הבא",
+          "nextNewMoon": "המולד הבא"
+        },
+        "phases": {
+          "newMoon": "ירח חדש",
+          "waxingCrescent": "סהר מתמלא",
+          "firstQuarter": "רבע ראשון",
+          "waxingGibbous": "ירח מתמלא",
+          "fullMoon": "ירח מלא",
+          "waningGibbous": "ירח חסר",
+          "lastQuarter": "רבע אחרון",
+          "waningCrescent": "סהר חסר"
+        }
       }
     },
     "videos": {

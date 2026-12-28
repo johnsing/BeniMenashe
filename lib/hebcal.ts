@@ -21,7 +21,12 @@ export interface CalendarEvent {
 
 export interface CalendarYear {
   title: string;
-  location: { title: string; tzid: string };
+  location: {
+    title: string;
+    tzid: string;
+    latitude: number | null;
+    longitude: number | null;
+  };
   events: CalendarEvent[];
 }
 
@@ -36,8 +41,22 @@ interface HebcalItem {
 
 interface HebcalResponse {
   title?: string;
-  location?: { title?: string; tzid?: string };
+  location?: {
+    title?: string;
+    tzid?: string;
+    latitude?: unknown;
+    longitude?: unknown;
+  };
   items?: HebcalItem[];
+}
+
+function coordinate(value: unknown, limit: number): number | null {
+  return typeof value === "number" &&
+    Number.isFinite(value) &&
+    value >= -limit &&
+    value <= limit
+    ? value
+    : null;
 }
 
 function buildUrl(year: number, location: CalendarLocation) {
@@ -113,6 +132,8 @@ export async function getCalendarYear(
       location: {
         title: data.location?.title ?? location.name,
         tzid: data.location?.tzid ?? location.tzid,
+        latitude: coordinate(data.location?.latitude, 90),
+        longitude: coordinate(data.location?.longitude, 180),
       },
       events: normalizeItems(data.items),
     };
