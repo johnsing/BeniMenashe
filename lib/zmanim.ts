@@ -3,7 +3,7 @@
 
 import type { CalendarLocation } from "@/lib/calendarLocation";
 
-/** All zmanim shown in the calendar, grouped separately below. */
+/** All zmanim shown on the Zmanim page, grouped separately below. */
 export const ZMANIM_KEYS = [
   "chatzotNight",
   "alotHaShachar",
@@ -54,7 +54,7 @@ export interface ZmanimGroup {
   wide?: boolean;
 }
 
-/** Groups used by the calendar UI; each key appears exactly once. */
+/** Groups used by the Zmanim UI; each key appears exactly once. */
 export const ZMANIM_GROUPS: readonly ZmanimGroup[] = [
   {
     id: "night",
@@ -119,7 +119,12 @@ export const ZMANIM_ESSENTIALS: readonly ZmanimKey[] = [
 export interface ZmanimData {
   /** YYYY-MM-DD */
   date: string;
-  location: { title: string; tzid: string };
+  location: {
+    title: string;
+    tzid: string;
+    latitude: number | null;
+    longitude: number | null;
+  };
   times: ZmanimTimes;
 }
 
@@ -143,8 +148,22 @@ const RETRYABLE_STATUSES = new Set([408, 425, 429, 500, 502, 503, 504]);
 
 interface HebcalZmanimResponse {
   date?: unknown;
-  location?: { title?: unknown; tzid?: unknown };
+  location?: {
+    title?: unknown;
+    tzid?: unknown;
+    latitude?: unknown;
+    longitude?: unknown;
+  };
   times?: unknown;
+}
+
+function coordinate(value: unknown, limit: number): number | null {
+  return typeof value === "number" &&
+    Number.isFinite(value) &&
+    value >= -limit &&
+    value <= limit
+    ? value
+    : null;
 }
 
 function wait(ms: number): Promise<void> {
@@ -230,6 +249,8 @@ export async function getZmanim(
         typeof data.location?.tzid === "string" && data.location.tzid
           ? data.location.tzid
           : location.tzid,
+      latitude: coordinate(data.location?.latitude, 90),
+      longitude: coordinate(data.location?.longitude, 180),
     },
     times,
   };

@@ -11,6 +11,7 @@
     "parashat": "Weekly Parasha",
     "parashatShort": "Parasha",
     "calendar": "Calendar",
+    "zmanim": "Zmanim",
     "videos": "Videos",
     "qa": "Q&A",
     "refresh": "Refresh"
@@ -199,10 +200,10 @@
     },
     "calendar": {
       "metaTitle": "Jewish Calendar",
-      "metaDescription": "Holidays, parashot, Shabbat and zmanim times from the Hebcal calendar.",
+      "metaDescription": "Holidays, parashot and Shabbat times from the Hebcal calendar.",
       "kicker": "Luach · Hebcal",
       "title": "Jewish Calendar",
-      "subtitle": "Holidays, parashot, Shabbat and zmanim times for {location}.",
+      "subtitle": "Holidays, parashot and Shabbat times for {location}.",
       "location": "São Paulo, Brazil",
       "locationPicker": {
         "open": "Change location",
@@ -438,6 +439,21 @@
           "lastQuarter": "Last quarter",
           "waningCrescent": "Waning crescent"
         }
+      }
+    },
+    "zmanim": {
+      "metaTitle": "Zmanim & Sun/Moon Tracker",
+      "metaDescription": "Halachic times, sunrise and sunset, and live sun and moon positions for your city from Hebcal.",
+      "kicker": "Halachic Times · Hebcal",
+      "title": "Zmanim & Sky",
+      "subtitle": "Halachic times, sun and moon positions for {location}.",
+      "location": "São Paulo, Brazil",
+      "dayNav": {
+        "label": "Choose a day",
+        "previousDay": "Previous day",
+        "nextDay": "Next day",
+        "pickDate": "Pick a date",
+        "today": "Today"
       }
     },
     "videos": {
