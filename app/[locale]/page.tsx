@@ -12,7 +12,6 @@ import { Link } from "@/i18n/navigation";
 import { BOOKS } from "@/content/books";
 import { PARASHIYOT } from "@/content/parashat";
 import { getWeeklyParasha } from "@/lib/sefaria";
-import BOOK from "@/app/[locale]/book/page";
 
 export const revalidate = 3600;
 
@@ -236,7 +235,6 @@ export default async function HomePage({
           </blockquote>
           <figcaption>{t("quote.ref")}</figcaption>
 
-          <BOOK/>
         </figure>
       </main>
     </div>

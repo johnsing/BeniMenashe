@@ -19,7 +19,7 @@ export default async function SiteHeader() {
         <nav className="topbar-nav" aria-label={t("main")}>
           <Link href="/">{t("home")}</Link>
           <Link href="/library">{t("library")}</Link>
-          <Link href="/library/parashat">{t("parashat")}</Link>
+          <Link href="/book">{t("book")}</Link>
           <Link href="/calendar">{t("calendar")}</Link>
           <Link href="/zmanim">{t("zmanim")}</Link>
           <Link href="/videos">{t("videos")}</Link>

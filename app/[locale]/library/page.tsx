@@ -1,6 +1,6 @@
 // app/[locale]/library/page.tsx — Tanakh library landing page
 import type { Metadata } from "next";
-import { FiBookOpen, FiCalendar, FiUpload } from "react-icons/fi";
+import { FiBookOpen, FiCalendar } from "react-icons/fi";
 import { Link } from "@/i18n/navigation";
 import { BOOKS } from "@/content/books";
 import LibraryBrowser from "@/components/Library/LibraryBrowser";
@@ -30,10 +30,6 @@ export default function LibraryPage() {
             <Link href="/library/parashat" className="btn btn-ghost">
               <FiCalendar aria-hidden="true" />
               Parashat HaShavua
-            </Link>
-            <Link href="/book" className="btn btn-ghost">
-              <FiUpload aria-hidden="true" />
-              Upload to Library
             </Link>
           </div>
         </div>
