@@ -32,12 +32,6 @@ export default function MobileNav() {
         !pathname.startsWith("/library/parashat"),
     },
     {
-      href: "/library/parashat",
-      label: t("parashatShort"),
-      Icon: FiCalendar,
-      active: pathname.startsWith("/library/parashat"),
-    },
-    {
       href: "/calendar",
       label: t("calendar"),
       Icon: FiClock,

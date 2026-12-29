@@ -7,9 +7,7 @@ A bilingual Tanakh library, weekly Parasha reader, Jewish calendar, Torah video 
 - **Home** — localized landing page with a live weekly Parasha card, Tanakh stats and quick links to every part of the app.
 - **Library** — all 39 books of the Tanakh (Torah, Nevi'im, Ketuvim). Pick a book, browse its chapters, and read every chapter with **verse-by-verse Hebrew (RTL) + English** from the Sefaria API.
 - **Weekly Parasha** — this week's Torah portion, plus all 54 parashiyot with bilingual reading, text size, and language controls.
-- **Upload to Library (`/book`)** — add PDFs and other files, create custom folders, open saved PDFs in a built-in reader, and keep everything in the browser with `localStorage` (no server upload).
-- **Calendar (Luach Hebcal)** — a monthly Hebrew calendar with holidays, Rosh Chodesh, parashot, candle lighting and Havdalah times from Hebcal. Choose a city (persisted in a cookie), browse months, tap a day for its events, and see what's coming up.
-- **Zmanim & Sky (Zmanim Hebcal)** — halachic times from Hebcal plus a local sun and moon tracker (positions, sunrise/sunset, moon phase and upcoming phases) for the selected city. Browse any date and share the same saved location as the calendar.
+- **Calendar** — a monthly Hebrew calendar with holidays, Rosh Chodesh, parashot, candle lighting and Havdalah times from Hebcal. Choose a city (persisted in a cookie), browse months, tap a day for its events, and see what's coming up.
 - **Videos** — a shared Torah teaching library backed by Supabase: add a YouTube video ID with title, speaker, description and topics, then search, filter, sort and watch with privacy-enhanced embeds.
 - **Q&A** — a shared community questions-and-answers feed backed by Supabase: ask a question with tags, search and filter, sort by latest/top/unanswered, upvote questions, and open a question to read and post answers.
 - **Site-wide refresh** — a header refresh button reloads the current page on every route and device while keeping the app shell in place.
@@ -101,9 +99,7 @@ app/
 │   │   ├── [book]/           # Chapter list
 │   │   ├── [book]/[chapter]/ # Bilingual chapter reader (Sefaria API)
 │   │   └── parashat/         # This week's parasha (+ [slug] archive)
-│   ├── book/                 # Local upload page + PDF reader (localStorage)
-│   ├── calendar/             # Monthly Hebrew calendar (Luach Hebcal)
-│   ├── zmanim/               # Zmanim times and sun/moon tracker (Zmanim Hebcal)
+│   ├── calendar/             # Monthly Hebrew calendar (Hebcal)
 │   ├── videos/               # Video library (+ [youtubeId] legacy redirects)
 │   ├── watch/                # Video watch page
 │   └── qa/                   # Q&A feed (+ [id] question and answers)
@@ -112,8 +108,7 @@ app/
 └── icon.svg
 components/
 ├── Library/                  # Book browser, chapter select, reader shell
-├── Book/                     # Saved-file PDF reader
-├── Calendar/                 # Month grid, location picker, zmanim and sky cards
+├── Calendar/                 # Month grid, location picker
 ├── Videos/                   # Video board, cards, add dialog, watch view
 ├── Qa/                       # Q&A board, cards, ask dialog, detail view
 ├── providers/                # SmoothScroll (Lenis + GSAP)
