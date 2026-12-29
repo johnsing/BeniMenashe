@@ -1,0 +1,1034 @@
+/* Upload dialog styles — plain CSS, scoped through a CSS Module. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.65);
+  padding: 0.5rem;
+}
+
+.dialog {
+  display: flex;
+  max-height: calc(100vh - 1rem);
+  max-height: calc(100dvh - 1rem);
+  width: 100%;
+  max-width: 44rem;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+.dialogHeader {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.875rem 1rem;
+}
+
+.headerMain {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 12rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.headerIcon {
+  display: grid;
+  place-items: center;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.headerIcon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.headerText {
+  min-width: 0;
+}
+
+.dialogTitle {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.dialogSubtitle {
+  margin: 0.125rem 0 0;
+  text-align: start;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: var(--muted);
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  padding: 0.375rem 0.75rem;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  color: #141414;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.closeButton:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.closeButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.closeButton svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+}
+
+.form {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.formBody {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+  scrollbar-color: var(--border) transparent;
+  scrollbar-width: thin;
+}
+
+.formFooter {
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1rem;
+}
+
+.card {
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow:
+    0 1px 3px 0 rgb(0 0 0 / 0.1),
+    0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.cardPad {
+  padding: 1rem;
+}
+
+/* ---------- Section headings ---------- */
+
+.stepBadge {
+  display: grid;
+  place-items: center;
+  height: 2rem;
+  width: 2rem;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  background: var(--accent-soft);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.025em;
+  color: var(--accent-strong);
+}
+
+.sectionHead {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.sectionHeadText {
+  min-width: 0;
+}
+
+.sectionTitle {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.sectionDesc {
+  margin: 0.125rem 0 0;
+  text-align: start;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted);
+}
+
+/* ---------- Drop zone ---------- */
+
+.dropZone {
+  cursor: pointer;
+  border-radius: 1rem;
+  border: 2px dashed var(--border);
+  background: var(--bg);
+  padding: 1.5rem;
+  text-align: center;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.dropZone:hover {
+  border-color: var(--accent-strong);
+  background: var(--surface-hover);
+}
+
+.dropZoneDragging,
+.dropZoneDragging:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.fileInput {
+  display: none;
+}
+
+.uploadIconWrap {
+  margin-inline: auto;
+  margin-bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  height: 3rem;
+  width: 3rem;
+  border-radius: 1rem;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  transition: transform 0.15s ease;
+}
+
+.dropZone:hover .uploadIconWrap {
+  transform: scale(1.05);
+}
+
+.uploadIconWrap svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.dropTitle {
+  margin: 0;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+.dropHint {
+  margin: 0.25rem 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted);
+}
+
+.dropReaderBadge {
+  margin: 0.5rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  background: var(--surface-hover);
+  padding: 0.25rem 0.625rem;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.dropReaderBadge svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Alerts ---------- */
+
+.fileError {
+  margin: 1rem 0 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid #fecdd3;
+  background: #fff1f2;
+  padding: 0.625rem 0.875rem;
+  text-align: start;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: #be123c;
+}
+
+.fileError svg {
+  margin-top: 0.125rem;
+  height: 1rem;
+  width: 1rem;
+  flex-shrink: 0;
+}
+
+.folderError {
+  margin: 0.5rem 0 0;
+  text-align: start;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: #e11d48;
+}
+
+.alertBanner {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  padding: 0.75rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.alertBanner svg {
+  margin-top: 0.125rem;
+  height: 1rem;
+  width: 1rem;
+  flex-shrink: 0;
+}
+
+.alertSuccess {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.alertError {
+  border-color: #fecdd3;
+  background: #fff1f2;
+  color: #be123c;
+}
+
+/* ---------- Queued files ---------- */
+
+.queuedWrap {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.queuedHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.queuedTitle {
+  margin: 0;
+  text-align: start;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.clearButton {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.clearButton:hover {
+  color: #f43f5e;
+}
+
+.queuedList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.queuedItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0.75rem;
+}
+
+.queuedMain {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fileExtBadgeSmall {
+  display: grid;
+  place-items: center;
+  height: 2.25rem;
+  width: 2.25rem;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  background: var(--accent-soft);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.025em;
+  color: var(--accent-strong);
+}
+
+.queuedText {
+  min-width: 0;
+}
+
+.queuedName {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+.queuedSize {
+  margin: 0;
+  text-align: start;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted);
+}
+
+.iconButton {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.375rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  color: var(--muted);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.iconButton:hover {
+  background: rgb(244 63 94 / 0.1);
+  color: #f43f5e;
+}
+
+.iconButton svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ---------- Folder section ---------- */
+
+.folderHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.folderHeadMain {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.newFolderRow {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0.625rem 0.875rem;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--fg);
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.input::placeholder {
+  color: var(--muted);
+}
+
+.input:focus {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.newFolderInput {
+  flex: 1;
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--accent);
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: #141414;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 1px 3px 0 rgb(0 0 0 / 0.1),
+    0 1px 2px -1px rgb(0 0 0 / 0.1);
+  transition: background-color 0.15s ease;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.primaryButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--fg);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.secondaryButton:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.newFolderToggle {
+  flex-shrink: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.newFolderToggle svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+}
+
+.folderCreateButton {
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.folderCreateButton svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.folderChips {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.folderChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0.375rem 0.75rem;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.folderChip:hover {
+  border-color: var(--accent-strong);
+  color: var(--fg);
+}
+
+.folderChip svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+}
+
+.folderChipActive,
+.folderChipActive:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+
+.folderChipActive svg {
+  color: var(--accent-strong);
+}
+
+.folderGroup {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: var(--muted);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.folderGroup:hover {
+  border-color: var(--accent-strong);
+}
+
+.folderGroupActive {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+
+.folderSelectButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 0;
+  background: transparent;
+  padding: 0.375rem 0.75rem;
+  font: inherit;
+  font-weight: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.folderSelectButton:hover {
+  color: var(--fg);
+}
+
+.folderSelectButton svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+}
+
+.folderGroupActive .folderSelectButton svg {
+  color: var(--accent-strong);
+}
+
+.folderDeleteButton {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-inline-start: 1px solid var(--border);
+  background: transparent;
+  padding: 0.375rem 0.5rem;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.folderDeleteButton:hover {
+  background: rgb(244 63 94 / 0.1);
+  color: #f43f5e;
+}
+
+.folderDeleteButton svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Book details ---------- */
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.tagBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0.5rem;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.tagBox:focus-within {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.tagPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  background: var(--accent-soft);
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.tagRemove {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.tagRemove:hover {
+  color: #f43f5e;
+}
+
+.tagInput {
+  min-width: 8rem;
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 0.25rem 0.5rem;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--fg);
+  outline: none;
+}
+
+.tagInput::placeholder {
+  color: var(--muted);
+}
+
+.tagInput:focus-visible {
+  outline: none;
+}
+
+/* ---------- Save footer ---------- */
+
+.progressWrap {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.progressHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.progressTrack {
+  height: 0.5rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--surface-hover);
+}
+
+.progressBar {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+.saveFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.destinationBlock {
+  min-width: 0;
+}
+
+.destinationLabel {
+  margin: 0;
+  text-align: start;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.destinationRow {
+  margin: 0.25rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.5rem;
+  row-gap: 0.25rem;
+  text-align: start;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.destinationName {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-weight: 600;
+}
+
+.destinationName svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--accent-strong);
+}
+
+.destinationMeta {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted);
+}
+
+.submitButton {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.submitButton svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.spinner {
+  height: 1rem;
+  width: 1rem;
+  border-radius: 9999px;
+  border: 2px solid rgb(20 20 20 / 0.3);
+  border-top-color: #141414;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 640px) {
+  .overlay {
+    padding: 1.25rem;
+  }
+
+  .dialog {
+    max-height: min(90vh, 58rem);
+    max-height: min(90dvh, 58rem);
+  }
+
+  .dialogHeader {
+    padding-inline: 1.25rem;
+  }
+
+  .formBody {
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+
+  .formFooter {
+    padding: 1.25rem;
+  }
+
+  .cardPad {
+    padding: 1.5rem;
+  }
+
+  .dropZone {
+    padding: 2rem;
+  }
+
+  .dropTitle {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .newFolderRow {
+    flex-direction: row;
+  }
+
+  .metaGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .saveFooter {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .submitButton {
+    width: auto;
+  }
+}
+
+/* ---------- Dark mode ---------- */
+
+@media (prefers-color-scheme: dark) {
+  .fileError,
+  .alertError {
+    border-color: rgb(244 63 94 / 0.3);
+    background: rgb(244 63 94 / 0.1);
+    color: #fda4af;
+  }
+
+  .folderError {
+    color: #fb7185;
+  }
+
+  .alertSuccess {
+    border-color: rgb(16 185 129 / 0.3);
+    background: rgb(16 185 129 / 0.1);
+    color: #6ee7b7;
+  }
+}
