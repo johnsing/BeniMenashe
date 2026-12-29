@@ -3,7 +3,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   FiAlertCircle,
-  FiArrowLeft,
   FiBookOpen,
   FiCheckCircle,
   FiDownload,
@@ -17,7 +16,6 @@ import {
   FiUploadCloud,
   FiX,
 } from 'react-icons/fi';
-import { Link } from '@/i18n/navigation';
 import PdfReader from '@/components/Book/PdfReader';
 import {
   MAX_LOCAL_FILE_BYTES,
@@ -35,6 +33,7 @@ import {
   resolveMimeType,
   writeBookLibrary,
 } from '@/lib/bookLibrary';
+import styles from './page.module.css';
 
 interface QueuedFile {
   id: string;
@@ -45,21 +44,6 @@ interface QueuedFile {
   ext: string;
   mime: string;
 }
-
-const inputClass =
-  'w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--fg)] outline-none transition placeholder:text-[var(--muted)] focus:border-[var(--accent-strong)] focus:ring-4 focus:ring-[var(--accent-soft)]';
-
-const labelClass =
-  'mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--muted)]';
-
-const cardClass =
-  'rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm';
-
-const primaryButtonClass =
-  'inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] font-bold text-[#141414] shadow-sm transition hover:bg-[var(--accent-strong)] disabled:cursor-not-allowed disabled:opacity-50';
-
-const secondaryButtonClass =
-  'inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg)] font-bold text-[var(--fg)] transition hover:border-[var(--accent-strong)] hover:bg-[var(--accent-soft)]';
 
 const MAX_FOLDER_NAME_LENGTH = 40;
 
@@ -72,10 +56,7 @@ function storageErrorMessage(error: unknown): string {
 
 function StepBadge({ step }: { step: string }) {
   return (
-    <span
-      aria-hidden="true"
-      className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[11px] font-black tracking-wide text-[var(--accent-strong)]"
-    >
+    <span aria-hidden="true" className={styles.stepBadge}>
       {step}
     </span>
   );
@@ -350,62 +331,32 @@ export default function UploadPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)]">
-      <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-6 text-start sm:px-6 lg:pb-20 lg:pt-8">
+    <div className={styles.page}>
+      <div className={styles.shell}>
         {/* Hero */}
-        <header
-          className="relative isolate overflow-hidden rounded-[28px] border border-[var(--border)] p-5 sm:p-8 lg:p-10"
-          style={{
-            background:
-              'radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 55%), radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 50%), linear-gradient(155deg, var(--surface), var(--bg))',
-          }}
-        >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -end-16 -top-20 h-56 w-56 rounded-full"
-            style={{
-              border:
-                '1px solid color-mix(in srgb, var(--accent) 24%, transparent)',
-            }}
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -start-10 h-48 w-48 rounded-full border border-[var(--border)] opacity-60"
-          />
+        <header className={styles.hero}>
+          <span aria-hidden="true" className={styles.orbTop} />
+          <span aria-hidden="true" className={styles.orbBottom} />
 
-          <div className="relative flex flex-col gap-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <Link
-                href="/library"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] transition hover:text-[var(--fg)]"
-              >
-                <FiArrowLeft aria-hidden="true" className="dir-icon h-3.5 w-3.5" />
-                Back to Library
-              </Link>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)] px-3 py-1 text-[11px] font-bold text-[var(--fg)]">
-                <FiLock
-                  aria-hidden="true"
-                  className="h-3 w-3 text-[var(--accent-strong)]"
-                />
+          <div className={styles.heroContent}>
+            <div className={styles.heroTop}>
+              <span className={styles.privacyPill}>
+                <FiLock aria-hidden="true" />
                 Private to this browser
               </span>
             </div>
 
-            <div className="max-w-2xl">
-              <p className="mb-2 text-start! text-[11px] font-extrabold uppercase tracking-[0.16em] text-[var(--accent-strong)]">
-                Local Library
-              </p>
-              <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
-                Upload to Library
-              </h1>
-              <p className="mt-2 max-w-xl text-start! text-sm leading-relaxed text-[var(--muted)]">
+            <div className={styles.heroCopy}>
+              <p className={styles.eyebrow}>Local Library</p>
+              <h1 className={styles.title}>Upload to Library</h1>
+              <p className={styles.subtitle}>
                 Add PDFs, books, or notes and read them right here. Everything is
                 stored privately in this browser with localStorage — no server
                 upload.
               </p>
             </div>
 
-            <dl className="grid grid-cols-3 gap-2 sm:max-w-lg sm:gap-3">
+            <dl className={styles.stats}>
               {[
                 { label: 'Saved files', value: savedFiles.length },
                 { label: 'Folders', value: folders.length },
@@ -414,32 +365,25 @@ export default function UploadPage() {
                   value: formatBytes(MAX_LOCAL_FILE_BYTES),
                 },
               ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--bg)] px-2.5 py-2.5 sm:px-3"
-                >
-                  <dt className="text-[10px] font-bold uppercase leading-tight tracking-wider text-[var(--muted)]">
-                    {stat.label}
-                  </dt>
-                  <dd className="mt-1 truncate text-lg font-black">
-                    {stat.value}
-                  </dd>
+                <div key={stat.label} className={styles.statCard}>
+                  <dt className={styles.statLabel}>{stat.label}</dt>
+                  <dd className={styles.statValue}>{stat.value}</dd>
                 </div>
               ))}
             </dl>
           </div>
         </header>
 
-        <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px]">
+        <div className={styles.layout}>
           {/* Upload Form */}
-          <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+          <form onSubmit={handleSubmit} className={styles.form}>
             {/* Files */}
-            <section className={`${cardClass} p-4 sm:p-6`}>
-              <div className="mb-4 flex items-start gap-3">
+            <section className={`${styles.card} ${styles.cardPad}`}>
+              <div className={styles.sectionHead}>
                 <StepBadge step="01" />
-                <div className="min-w-0">
-                  <h2 className="text-base font-bold">Choose files</h2>
-                  <p className="mt-0.5 text-start! text-xs text-[var(--muted)]">
+                <div className={styles.sectionHeadText}>
+                  <h2 className={styles.sectionTitle}>Choose files</h2>
+                  <p className={styles.sectionDesc}>
                     Drop files here or browse from your device.
                   </p>
                 </div>
@@ -466,10 +410,8 @@ export default function UploadPage() {
                   addFiles(e.dataTransfer.files);
                 }}
                 onClick={() => fileInputRef.current?.click()}
-                className={`group cursor-pointer rounded-2xl border-2 border-dashed p-6 text-center transition sm:p-8 ${
-                  isDragging
-                    ? 'border-[var(--accent-strong)] bg-[var(--accent-soft)]'
-                    : 'border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent-strong)] hover:bg-[var(--surface-hover)]'
+                className={`${styles.dropZone}${
+                  isDragging ? ` ${styles.dropZoneDragging}` : ''
                 }`}
               >
                 <input
@@ -477,47 +419,41 @@ export default function UploadPage() {
                   type="file"
                   multiple
                   accept=".pdf,.epub,.txt,.md,.png,.jpg,.jpeg,.svg,.zip"
-                  className="hidden"
+                  className={styles.fileInput}
                   onChange={(e) => {
                     addFiles(e.target.files);
                     e.target.value = '';
                   }}
                 />
-                <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent-strong)] transition group-hover:scale-105">
-                  <FiUploadCloud className="h-6 w-6" aria-hidden="true" />
+                <div className={styles.uploadIconWrap}>
+                  <FiUploadCloud aria-hidden="true" />
                 </div>
-                <p className="text-center! text-sm font-semibold sm:text-base">
+                <p className={styles.dropTitle}>
                   {isDragging
                     ? 'Drop files to add them'
                     : 'Click to browse or drag & drop files'}
                 </p>
-                <p className="mt-1 text-center! text-xs text-[var(--muted)]">
+                <p className={styles.dropHint}>
                   PDF, EPUB, TXT, MD, SVG, PNG, JPG, ZIP · up to{' '}
                   {formatBytes(MAX_LOCAL_FILE_BYTES)} each
                 </p>
-                <p className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-[var(--surface-hover)] px-2.5 py-1 text-center! text-[11px] font-medium text-[var(--muted)]">
-                  <FiBookOpen className="h-3 w-3" aria-hidden="true" />
+                <p className={styles.dropReaderBadge}>
+                  <FiBookOpen aria-hidden="true" />
                   PDFs open in the built-in reader
                 </p>
               </div>
 
               {fileError && (
-                <p
-                  role="alert"
-                  className="mt-4 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-start! text-xs font-medium text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
-                >
-                  <FiAlertCircle
-                    className="mt-0.5 h-4 w-4 shrink-0"
-                    aria-hidden="true"
-                  />
+                <p role="alert" className={styles.fileError}>
+                  <FiAlertCircle aria-hidden="true" />
                   <span>{fileError}</span>
                 </p>
               )}
 
               {files.length > 0 && (
-                <div className="mt-4 space-y-2">
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="text-start! text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]">
+                <div className={styles.queuedWrap}>
+                  <div className={styles.queuedHead}>
+                    <p className={styles.queuedTitle}>
                       Queued Files ({files.length})
                     </p>
                     <button
@@ -526,28 +462,21 @@ export default function UploadPage() {
                         setFiles([]);
                         setFileError(null);
                       }}
-                      className="text-xs font-semibold text-[var(--muted)] transition hover:text-rose-500"
+                      className={styles.clearButton}
                     >
                       Clear all
                     </button>
                   </div>
-                  <ul className="space-y-2">
+                  <ul className={styles.queuedList}>
                     {files.map((item) => (
-                      <li
-                        key={item.id}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
-                          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-[var(--accent-soft)] text-[10px] font-black tracking-wide text-[var(--accent-strong)]">
+                      <li key={item.id} className={styles.queuedItem}>
+                        <div className={styles.queuedMain}>
+                          <span className={styles.fileExtBadgeSmall}>
                             {item.ext}
                           </span>
-                          <div className="min-w-0">
-                            <p className="truncate text-start! text-sm font-semibold">
-                              {item.name}
-                            </p>
-                            <p className="text-start! text-xs text-[var(--muted)]">
-                              {item.size}
-                            </p>
+                          <div className={styles.queuedText}>
+                            <p className={styles.queuedName}>{item.name}</p>
+                            <p className={styles.queuedSize}>{item.size}</p>
                           </div>
                         </div>
                         <button
@@ -558,10 +487,10 @@ export default function UploadPage() {
                             );
                             setFileError(null);
                           }}
-                          className="shrink-0 rounded-lg p-1.5 text-[var(--muted)] transition hover:bg-rose-500/10 hover:text-rose-500"
+                          className={styles.iconButton}
                           aria-label={`Remove ${item.name}`}
                         >
-                          <FiX className="h-4 w-4" aria-hidden="true" />
+                          <FiX aria-hidden="true" />
                         </button>
                       </li>
                     ))}
@@ -571,13 +500,13 @@ export default function UploadPage() {
             </section>
 
             {/* Folder */}
-            <section className={`${cardClass} p-4 sm:p-6`}>
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex items-start gap-3">
+            <section className={`${styles.card} ${styles.cardPad}`}>
+              <div className={styles.folderHead}>
+                <div className={styles.folderHeadMain}>
                   <StepBadge step="02" />
-                  <div className="min-w-0">
-                    <h2 className="text-base font-bold">Folder</h2>
-                    <p className="mt-0.5 text-start! text-xs text-[var(--muted)]">
+                  <div className={styles.sectionHeadText}>
+                    <h2 className={styles.sectionTitle}>Folder</h2>
+                    <p className={styles.sectionDesc}>
                       Uploads go to Library unless you create and choose a
                       folder.
                     </p>
@@ -590,19 +519,19 @@ export default function UploadPage() {
                     setFolderError(null);
                   }}
                   aria-expanded={showNewFolder}
-                  className={`${secondaryButtonClass} shrink-0 px-3 py-2 text-xs`}
+                  className={`${styles.secondaryButton} ${styles.newFolderToggle}`}
                 >
                   {showNewFolder ? (
-                    <FiX className="h-3.5 w-3.5" aria-hidden="true" />
+                    <FiX aria-hidden="true" />
                   ) : (
-                    <FiFolderPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                    <FiFolderPlus aria-hidden="true" />
                   )}
                   {showNewFolder ? 'Cancel' : 'Create New Folder'}
                 </button>
               </div>
 
               {showNewFolder && (
-                <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                <div className={styles.newFolderRow}>
                   <input
                     type="text"
                     placeholder="New folder name..."
@@ -624,31 +553,28 @@ export default function UploadPage() {
                         setFolderError(null);
                       }
                     }}
-                    className={`${inputClass} flex-1`}
+                    className={`${styles.input} ${styles.newFolderInput}`}
                   />
                   <button
                     type="button"
                     onClick={handleAddFolder}
                     disabled={!newFolderName.trim()}
-                    className={`${primaryButtonClass} px-4 py-2.5 text-sm`}
+                    className={`${styles.primaryButton} ${styles.folderCreateButton}`}
                   >
-                    <FiFolderPlus className="h-4 w-4" aria-hidden="true" />
+                    <FiFolderPlus aria-hidden="true" />
                     Create
                   </button>
                 </div>
               )}
 
               {folderError && (
-                <p
-                  role="alert"
-                  className="mt-2 text-start! text-xs font-medium text-rose-600 dark:text-rose-400"
-                >
+                <p role="alert" className={styles.folderError}>
                   {folderError}
                 </p>
               )}
 
               <div
-                className="mt-4 flex flex-wrap items-center gap-2"
+                className={styles.folderChips}
                 role="group"
                 aria-label="Upload folder"
               >
@@ -656,18 +582,11 @@ export default function UploadPage() {
                   type="button"
                   aria-pressed={!activeFolder}
                   onClick={() => setSelectedFolderId(null)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
-                    !activeFolder
-                      ? 'border-[var(--accent-strong)] bg-[var(--accent-soft)] text-[var(--fg)]'
-                      : 'border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] hover:border-[var(--accent-strong)] hover:text-[var(--fg)]'
+                  className={`${styles.folderChip}${
+                    !activeFolder ? ` ${styles.folderChipActive}` : ''
                   }`}
                 >
-                  <FiFolder
-                    className={`h-3.5 w-3.5 ${
-                      !activeFolder ? 'text-[var(--accent-strong)]' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
+                  <FiFolder aria-hidden="true" />
                   Library
                 </button>
 
@@ -676,24 +595,17 @@ export default function UploadPage() {
                   return (
                     <span
                       key={folder.id}
-                      className={`inline-flex items-center overflow-hidden rounded-full border text-xs font-semibold transition ${
-                        selected
-                          ? 'border-[var(--accent-strong)] bg-[var(--accent-soft)] text-[var(--fg)]'
-                          : 'border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] hover:border-[var(--accent-strong)]'
+                      className={`${styles.folderGroup}${
+                        selected ? ` ${styles.folderGroupActive}` : ''
                       }`}
                     >
                       <button
                         type="button"
                         aria-pressed={selected}
                         onClick={() => setSelectedFolderId(folder.id)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 hover:text-[var(--fg)]"
+                        className={styles.folderSelectButton}
                       >
-                        <FiFolder
-                          className={`h-3.5 w-3.5 ${
-                            selected ? 'text-[var(--accent-strong)]' : ''
-                          }`}
-                          aria-hidden="true"
-                        />
+                        <FiFolder aria-hidden="true" />
                         {folder.name}
                       </button>
                       <button
@@ -701,9 +613,9 @@ export default function UploadPage() {
                         onClick={() => handleDeleteFolder(folder)}
                         aria-label={`Delete folder ${folder.name}`}
                         title={`Delete folder ${folder.name}`}
-                        className="border-s border-[var(--border)] px-2 py-1.5 hover:bg-rose-500/10 hover:text-rose-500"
+                        className={styles.folderDeleteButton}
                       >
-                        <FiX className="h-3 w-3" aria-hidden="true" />
+                        <FiX aria-hidden="true" />
                       </button>
                     </span>
                   );
@@ -712,20 +624,20 @@ export default function UploadPage() {
             </section>
 
             {/* Metadata */}
-            <section className={`${cardClass} p-4 sm:p-6`}>
-              <div className="mb-4 flex items-start gap-3">
+            <section className={`${styles.card} ${styles.cardPad}`}>
+              <div className={styles.sectionHead}>
                 <StepBadge step="03" />
-                <div className="min-w-0">
-                  <h2 className="text-base font-bold">Book details</h2>
-                  <p className="mt-0.5 text-start! text-xs text-[var(--muted)]">
+                <div className={styles.sectionHeadText}>
+                  <h2 className={styles.sectionTitle}>Book details</h2>
+                  <p className={styles.sectionDesc}>
                     Optional — shown alongside the saved file.
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                  <label htmlFor="book-title" className={labelClass}>
+              <div className={styles.metaGrid}>
+                <div className={styles.fieldFull}>
+                  <label htmlFor="book-title" className={styles.label}>
                     Title / Book Name
                   </label>
                   <input
@@ -734,12 +646,12 @@ export default function UploadPage() {
                     placeholder="e.g. Sefer Bereishit"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className={inputClass}
+                    className={styles.input}
                   />
                 </div>
 
-                <div className="sm:col-span-2">
-                  <label htmlFor="book-description" className={labelClass}>
+                <div className={styles.fieldFull}>
+                  <label htmlFor="book-description" className={styles.label}>
                     Description
                   </label>
                   <textarea
@@ -748,25 +660,22 @@ export default function UploadPage() {
                     placeholder="Short note about this upload..."
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className={`${inputClass} resize-y`}
+                    className={`${styles.input} ${styles.textarea}`}
                   />
                 </div>
 
-                <div className="sm:col-span-2">
-                  <label htmlFor="book-tags" className={labelClass}>
+                <div className={styles.fieldFull}>
+                  <label htmlFor="book-tags" className={styles.label}>
                     Tags
                   </label>
-                  <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-2 transition focus-within:border-[var(--accent-strong)] focus-within:ring-4 focus-within:ring-[var(--accent-soft)]">
+                  <div className={styles.tagBox}>
                     {tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--fg)]"
-                      >
+                      <span key={tag} className={styles.tagPill}>
                         #{tag}
                         <button
                           type="button"
                           onClick={() => removeTag(tag)}
-                          className="rounded-full text-[var(--muted)] transition hover:text-rose-500"
+                          className={styles.tagRemove}
                           aria-label={`Remove tag ${tag}`}
                         >
                           ×
@@ -780,7 +689,7 @@ export default function UploadPage() {
                       value={tagInput}
                       onChange={(e) => setTagInput(e.target.value)}
                       onKeyDown={handleTagKeyDown}
-                      className="min-w-[8rem] flex-1 bg-transparent px-2 py-1 text-sm text-[var(--fg)] outline-none placeholder:text-[var(--muted)]"
+                      className={styles.tagInput}
                     />
                   </div>
                 </div>
@@ -788,16 +697,16 @@ export default function UploadPage() {
             </section>
 
             {/* Save */}
-            <section className={`${cardClass} p-4 sm:p-5`}>
+            <section className={`${styles.card} ${styles.saveSection}`}>
               {uploading && (
-                <div className="mb-4 space-y-1.5">
-                  <div className="flex justify-between text-xs font-medium">
+                <div className={styles.progressWrap}>
+                  <div className={styles.progressHead}>
                     <span>Saving files in this browser...</span>
                     <span>{Math.min(progress, 100)}%</span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--surface-hover)]">
+                  <div className={styles.progressTrack}>
                     <div
-                      className="h-full rounded-full bg-[var(--accent)] transition-all duration-200"
+                      className={styles.progressBar}
                       style={{ width: `${Math.min(progress, 100)}%` }}
                     />
                   </div>
@@ -807,42 +716,31 @@ export default function UploadPage() {
               {status && (
                 <div
                   role={status.type === 'error' ? 'alert' : 'status'}
-                  className={`mb-4 flex items-start gap-2 rounded-xl border px-3.5 py-3 text-sm font-medium ${
+                  className={`${styles.alertBanner} ${
                     status.type === 'success'
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300'
-                      : 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300'
+                      ? styles.alertSuccess
+                      : styles.alertError
                   }`}
                 >
                   {status.type === 'success' ? (
-                    <FiCheckCircle
-                      className="mt-0.5 h-4 w-4 shrink-0"
-                      aria-hidden="true"
-                    />
+                    <FiCheckCircle aria-hidden="true" />
                   ) : (
-                    <FiAlertCircle
-                      className="mt-0.5 h-4 w-4 shrink-0"
-                      aria-hidden="true"
-                    />
+                    <FiAlertCircle aria-hidden="true" />
                   )}
                   <span>{status.message}</span>
                 </div>
               )}
 
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="min-w-0">
-                  <p className="text-start! text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
-                    Destination
-                  </p>
-                  <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-start! text-sm">
-                    <span className="inline-flex items-center gap-1.5 font-semibold">
-                      <FiFolder
-                        aria-hidden="true"
-                        className="h-4 w-4 text-[var(--accent-strong)]"
-                      />
+              <div className={styles.saveFooter}>
+                <div className={styles.destinationBlock}>
+                  <p className={styles.destinationLabel}>Destination</p>
+                  <p className={styles.destinationRow}>
+                    <span className={styles.destinationName}>
+                      <FiFolder aria-hidden="true" />
                       {activeFolderName}
                     </span>
                     {files.length > 0 && (
-                      <span className="text-xs text-[var(--muted)]">
+                      <span className={styles.destinationMeta}>
                         · {files.length}{' '}
                         {files.length === 1 ? 'file' : 'files'} ·{' '}
                         {formatBytes(queuedBytes)}
@@ -854,19 +752,16 @@ export default function UploadPage() {
                 <button
                   type="submit"
                   disabled={files.length === 0 || uploading}
-                  className={`${primaryButtonClass} w-full px-5 py-3 text-sm sm:w-auto`}
+                  className={`${styles.primaryButton} ${styles.submitButton}`}
                 >
                   {uploading ? (
                     <>
-                      <span
-                        aria-hidden="true"
-                        className="h-4 w-4 animate-spin rounded-full border-2 border-[#141414]/30 border-t-[#141414]"
-                      />
+                      <span aria-hidden="true" className={styles.spinner} />
                       Saving...
                     </>
                   ) : (
                     <>
-                      <FiSave className="h-4 w-4" aria-hidden="true" />
+                      <FiSave aria-hidden="true" />
                       {files.length > 0
                         ? `Save ${files.length} File${files.length === 1 ? '' : 's'}`
                         : 'Save Files to Library'}
@@ -878,104 +773,86 @@ export default function UploadPage() {
           </form>
 
           {/* Saved Library */}
-          <aside className="lg:sticky lg:top-20">
+          <aside className={styles.sidebar}>
             <section
               aria-labelledby="book-saved-title"
-              className={`${cardClass} overflow-hidden`}
+              className={`${styles.card} ${styles.savedSection}`}
             >
-              <div className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-4 sm:px-5">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-strong)]">
-                  <FiHardDrive aria-hidden="true" className="h-5 w-5" />
+              <div className={styles.savedHead}>
+                <span className={styles.savedIconWrap}>
+                  <FiHardDrive aria-hidden="true" />
                 </span>
-                <div className="min-w-0 flex-1">
-                  <h2 id="book-saved-title" className="text-sm font-bold">
+                <div className={styles.savedHeadText}>
+                  <h2 id="book-saved-title" className={styles.savedTitle}>
                     Saved in this browser
                   </h2>
-                  <p className="mt-0.5 text-start! text-xs text-[var(--muted)]">
+                  <p className={styles.savedMeta}>
                     localStorage · {savedFiles.length}{' '}
                     {savedFiles.length === 1 ? 'file' : 'files'}
                   </p>
                 </div>
-                <span className="rounded-full bg-[var(--surface-hover)] px-2.5 py-1 text-xs font-bold">
-                  {savedFiles.length}
-                </span>
+                <span className={styles.savedCount}>{savedFiles.length}</span>
               </div>
 
               {libraryError && (
-                <p
-                  role="alert"
-                  className="mx-4 mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-start! text-xs font-medium text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
-                >
+                <p role="alert" className={styles.libraryError}>
                   {libraryError}
                 </p>
               )}
 
               {library === null ? (
-                <div className="p-5 text-sm text-[var(--muted)]">
-                  Loading saved library...
-                </div>
+                <div className={styles.loading}>Loading saved library...</div>
               ) : savedFiles.length === 0 ? (
-                <div className="p-4 sm:p-5">
-                  <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--bg)] px-4 py-8 text-center">
-                    <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[var(--accent-soft)] text-[var(--accent-strong)]">
-                      <FiFileText aria-hidden="true" className="h-6 w-6" />
+                <div className={styles.emptyWrap}>
+                  <div className={styles.emptyCard}>
+                    <span className={styles.emptyIconWrap}>
+                      <FiFileText aria-hidden="true" />
                     </span>
-                    <p className="mt-3 text-center! text-sm font-semibold">
-                      No saved files yet
-                    </p>
-                    <p className="mx-auto mt-1 max-w-[15rem] text-center! text-xs leading-relaxed text-[var(--muted)]">
+                    <p className={styles.emptyTitle}>No saved files yet</p>
+                    <p className={styles.emptyText}>
                       Upload a PDF to read it here, or save other files for
                       later.
                     </p>
                   </div>
                 </div>
               ) : (
-                <ul className="max-h-[32rem] divide-y divide-[var(--border)] overflow-y-auto">
+                <ul className={styles.savedList}>
                   {savedFiles.map((file) => {
                     const label = file.title || file.name;
                     const pdf = isPdfFile(file);
                     return (
-                      <li key={file.id} className="p-4">
-                        <div className="flex items-start gap-3">
-                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--accent-soft)] text-[10px] font-black tracking-wide text-[var(--accent-strong)]">
+                      <li key={file.id} className={styles.savedItem}>
+                        <div className={styles.savedItemTop}>
+                          <span className={styles.fileExtBadge}>
                             {file.ext}
                           </span>
-                          <div className="min-w-0 flex-1">
-                            <p
-                              className="truncate text-start! text-sm font-bold"
-                              title={label}
-                            >
+                          <div className={styles.savedItemBody}>
+                            <p className={styles.savedItemTitle} title={label}>
                               {label}
                             </p>
                             <p
-                              className="mt-0.5 truncate text-start! text-xs text-[var(--muted)]"
+                              className={styles.savedItemName}
                               title={file.name}
                             >
                               {file.name} · {formatBytes(file.size)}
                             </p>
-                            <div className="mt-2">
-                              <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[10px] font-semibold text-[var(--muted)]">
-                                <FiFolder
-                                  className="h-3 w-3 shrink-0"
-                                  aria-hidden="true"
-                                />
-                                <span className="truncate">
+                            <div className={styles.savedFolderRow}>
+                              <span className={styles.folderPill}>
+                                <FiFolder aria-hidden="true" />
+                                <span className={styles.truncateChild}>
                                   {folderNameFor(file)}
                                 </span>
                               </span>
                             </div>
                             {file.description && (
-                              <p className="mt-2 line-clamp-2 text-start! text-xs leading-relaxed text-[var(--muted)]">
+                              <p className={styles.savedDescription}>
                                 {file.description}
                               </p>
                             )}
                             {file.tags.length > 0 && (
-                              <div className="mt-2 flex flex-wrap gap-1">
+                              <div className={styles.savedTags}>
                                 {file.tags.map((tag) => (
-                                  <span
-                                    key={tag}
-                                    className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[var(--fg)]"
-                                  >
+                                  <span key={tag} className={styles.savedTag}>
                                     #{tag}
                                   </span>
                                 ))}
@@ -987,35 +864,29 @@ export default function UploadPage() {
                             onClick={() => handleDeleteFile(file)}
                             aria-label={`Delete ${label}`}
                             title="Delete saved file"
-                            className="shrink-0 rounded-lg p-1.5 text-[var(--muted)] transition hover:bg-rose-500/10 hover:text-rose-500"
+                            className={styles.iconButton}
                           >
-                            <FiTrash2 className="h-4 w-4" aria-hidden="true" />
+                            <FiTrash2 aria-hidden="true" />
                           </button>
                         </div>
 
-                        <div className="mt-3 flex gap-2">
+                        <div className={styles.savedActions}>
                           {pdf && (
                             <button
                               type="button"
                               onClick={() => setReaderFile(file)}
-                              className={`${primaryButtonClass} flex-1 px-3 py-2 text-xs`}
+                              className={`${styles.primaryButton} ${styles.savedActionButton}`}
                             >
-                              <FiBookOpen
-                                className="h-3.5 w-3.5"
-                                aria-hidden="true"
-                              />
+                              <FiBookOpen aria-hidden="true" />
                               Read PDF
                             </button>
                           )}
                           <a
                             href={file.dataUrl}
                             download={file.name}
-                            className={`${secondaryButtonClass} flex-1 px-3 py-2 text-xs`}
+                            className={`${styles.secondaryButton} ${styles.savedActionButton}`}
                           >
-                            <FiDownload
-                              className="h-3.5 w-3.5"
-                              aria-hidden="true"
-                            />
+                            <FiDownload aria-hidden="true" />
                             Download
                           </a>
                         </div>

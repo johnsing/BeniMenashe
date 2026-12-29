@@ -1,0 +1,236 @@
+/* PDF reader modal styles — plain CSS, scoped through a CSS Module. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.65);
+  padding: 0.5rem;
+}
+
+.dialog {
+  display: flex;
+  height: 94vh;
+  width: 100%;
+  max-width: 64rem;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+.dialogHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+}
+
+.headerMain {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pdfBadge {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  background: var(--accent-soft);
+  padding: 0.375rem 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.titleWrap {
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 0.25rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.meta {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: start;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--muted);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toolButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0.375rem 0.75rem;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  color: var(--fg);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.toolButton:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.openFull {
+  display: none;
+}
+
+.openShort {
+  display: inline;
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  padding: 0.375rem 0.75rem;
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  color: #141414;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.closeButton:hover {
+  background: var(--accent-strong);
+}
+
+.viewer {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  background: #e2e8f0;
+}
+
+.frame {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border: 0;
+}
+
+.fallback {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.fallbackIcon {
+  height: 2.5rem;
+  width: 2.5rem;
+  color: var(--muted);
+}
+
+.fallbackTitle {
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.fallbackText {
+  margin: 0.25rem 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted);
+}
+
+.fallbackButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  padding: 0.5rem 0.875rem;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  color: #141414;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.fallbackButton:hover {
+  background: var(--accent-strong);
+}
+
+@media (min-width: 640px) {
+  .overlay {
+    padding: 1.5rem;
+  }
+
+  .dialogHeader {
+    align-items: center;
+    padding-inline: 1.25rem;
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+
+  .openFull {
+    display: inline;
+  }
+
+  .openShort {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .viewer {
+    background: #0f172a;
+  }
+}
