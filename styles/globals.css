@@ -174,7 +174,6 @@ video {
   width: min(1120px, 100% - 2rem);
   margin-inline: auto;
   padding-block: 1.5rem 3rem;
-  max-width: 880px;
 }
 
 @media (max-width: 860px) {
