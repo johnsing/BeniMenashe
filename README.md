@@ -7,6 +7,7 @@ A bilingual Tanakh library, weekly Parasha reader, Jewish calendar, Torah video 
 - **Home** — localized landing page with a live weekly Parasha card, Tanakh stats and quick links to every part of the app.
 - **Library** — all 39 books of the Tanakh (Torah, Nevi'im, Ketuvim). Pick a book, browse its chapters, and read every chapter with **verse-by-verse Hebrew (RTL) + English** from the Sefaria API.
 - **Weekly Parasha** — this week's Torah portion, plus all 54 parashiyot with bilingual reading, text size, and language controls.
+- **Upload to Library (`/book`)** — add PDFs and other files, create custom folders, open saved PDFs in a built-in reader, and keep everything in the browser with `localStorage` (no server upload).
 - **Calendar (Luach Hebcal)** — a monthly Hebrew calendar with holidays, Rosh Chodesh, parashot, candle lighting and Havdalah times from Hebcal. Choose a city (persisted in a cookie), browse months, tap a day for its events, and see what's coming up.
 - **Zmanim & Sky (Zmanim Hebcal)** — halachic times from Hebcal plus a local sun and moon tracker (positions, sunrise/sunset, moon phase and upcoming phases) for the selected city. Browse any date and share the same saved location as the calendar.
 - **Videos** — a shared Torah teaching library backed by Supabase: add a YouTube video ID with title, speaker, description and topics, then search, filter, sort and watch with privacy-enhanced embeds.
@@ -100,6 +101,7 @@ app/
 │   │   ├── [book]/           # Chapter list
 │   │   ├── [book]/[chapter]/ # Bilingual chapter reader (Sefaria API)
 │   │   └── parashat/         # This week's parasha (+ [slug] archive)
+│   ├── book/                 # Local upload page + PDF reader (localStorage)
 │   ├── calendar/             # Monthly Hebrew calendar (Luach Hebcal)
 │   ├── zmanim/               # Zmanim times and sun/moon tracker (Zmanim Hebcal)
 │   ├── videos/               # Video library (+ [youtubeId] legacy redirects)
@@ -110,6 +112,7 @@ app/
 └── icon.svg
 components/
 ├── Library/                  # Book browser, chapter select, reader shell
+├── Book/                     # Saved-file PDF reader
 ├── Calendar/                 # Month grid, location picker, zmanim and sky cards
 ├── Videos/                   # Video board, cards, add dialog, watch view
 ├── Qa/                       # Q&A board, cards, ask dialog, detail view
@@ -127,6 +130,7 @@ lib/
 ├── sky.ts                    # Local sun and moon calculations (astronomy-engine)
 ├── calendarLocation.ts       # Shared city cookie + popular locations
 ├── calendarTone.ts           # Shared event colors + category labels
+├── bookLibrary.ts            # Local upload types + localStorage helpers
 ├── videos.ts                 # Video types and pure helpers
 ├── videos-store.ts           # Supabase-backed videos store
 ├── qa.ts                     # Q&A types and pure helpers
