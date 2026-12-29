@@ -83,7 +83,7 @@ export default function PdfReader({
       >
         <header className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] px-4 py-3 sm:items-center sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="inline-flex shrink-0 rounded-lg bg-indigo-500/15 px-2.5 py-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-300">
+            <span className="inline-flex shrink-0 rounded-lg bg-[var(--accent-soft)] px-2.5 py-1.5 text-xs font-bold text-[var(--accent-strong)]">
               PDF
             </span>
             <div className="min-w-0">
@@ -106,7 +106,7 @@ export default function PdfReader({
                   href={objectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--fg)] transition hover:border-indigo-400"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--fg)] transition hover:border-[var(--accent-strong)] hover:bg-[var(--accent-soft)]"
                 >
                   <FiExternalLink aria-hidden="true" />
                   <span className="hidden sm:inline">Open in new tab</span>
@@ -115,7 +115,7 @@ export default function PdfReader({
                 <a
                   href={objectUrl}
                   download={file.name}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--fg)] transition hover:border-indigo-400"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--fg)] transition hover:border-[var(--accent-strong)] hover:bg-[var(--accent-soft)]"
                 >
                   <FiDownload aria-hidden="true" />
                   Download
@@ -126,7 +126,7 @@ export default function PdfReader({
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-700"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-bold text-[#141414] transition hover:bg-[var(--accent-strong)]"
               aria-label="Close PDF reader"
             >
               <FiX aria-hidden="true" />
@@ -150,17 +150,17 @@ export default function PdfReader({
                 aria-hidden="true"
               />
               <div>
-                <p className="font-semibold">
+                <p className="text-center! font-semibold">
                   This PDF could not be opened in the reader.
                 </p>
-                <p className="mt-1 text-sm text-[var(--muted)]">
+                <p className="mt-1 text-center! text-sm text-[var(--muted)]">
                   The saved file may be incomplete. Try downloading it instead.
                 </p>
               </div>
               <a
                 href={file.dataUrl}
                 download={file.name}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-sm font-bold text-[#141414] transition hover:bg-[var(--accent-strong)]"
               >
                 <FiDownload aria-hidden="true" />
                 Download file
