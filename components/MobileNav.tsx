@@ -6,6 +6,7 @@ import {
   FiClock,
   FiHome,
   FiMessageSquare,
+  FiSun,
   FiVideo,
 } from "react-icons/fi";
 import { useTranslations } from "next-intl";
@@ -41,6 +42,12 @@ export default function MobileNav() {
       label: t("calendar"),
       Icon: FiClock,
       active: pathname.startsWith("/calendar"),
+    },
+    {
+      href: "/zmanim",
+      label: t("zmanim"),
+      Icon: FiSun,
+      active: pathname.startsWith("/zmanim"),
     },
     {
       href: "/videos",

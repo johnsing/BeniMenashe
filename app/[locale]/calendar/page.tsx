@@ -21,7 +21,6 @@ import {
   shiftMonth,
   todayInCalendarZone,
 } from "@/lib/hebcal";
-import { getZmanim } from "@/lib/zmanim";
 import { intlLocale } from "@/lib/format";
 
 export async function generateMetadata({
@@ -87,15 +86,10 @@ export default async function CalendarPage({
     ? today
     : (monthEvents.find((event) => event.date.startsWith(selectedMonth))
         ?.date ?? `${selectedMonth}-01`);
-  const initialZmanim = yearData
-    ? await getZmanim(initialSelectedDay, location)
-    : null;
   const locationLabel =
     location.id === DEFAULT_CALENDAR_LOCATION.id
       ? t("location")
       : location.name;
-  const latitude = yearData?.location.latitude ?? null;
-  const longitude = yearData?.location.longitude ?? null;
 
   const monthLabel = new Intl.DateTimeFormat(intlLocale(locale), {
     month: "long",
@@ -157,12 +151,6 @@ export default async function CalendarPage({
               prevMonth={shiftMonth(selectedMonth, -1)}
               nextMonth={shiftMonth(selectedMonth, 1)}
               initialSelectedDay={initialSelectedDay}
-              initialZmanim={initialZmanim}
-              locationId={location.id}
-              locationName={locationLabel}
-              latitude={latitude}
-              longitude={longitude}
-              timeZone={yearData.location.tzid}
             />
 
             {upcoming.length > 0 && (

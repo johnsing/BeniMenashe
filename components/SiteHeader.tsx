@@ -21,6 +21,7 @@ export default async function SiteHeader() {
           <Link href="/library">{t("library")}</Link>
           <Link href="/library/parashat">{t("parashat")}</Link>
           <Link href="/calendar">{t("calendar")}</Link>
+          <Link href="/zmanim">{t("zmanim")}</Link>
           <Link href="/videos">{t("videos")}</Link>
           <Link href="/qa">{t("qa")}</Link>
         </nav>

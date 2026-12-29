@@ -39,6 +39,11 @@ function altitudeToY(altitude: number): number {
   return CHART_TOP + fraction * (CHART_BOTTOM - CHART_TOP);
 }
 
+/** Keep inline percentages short so server HTML and browser CSSOM agree. */
+function percent(value: number): string {
+  return `${value.toFixed(4)}%`;
+}
+
 function timeToX(ms: number, day: SkyDayData): number {
   const fraction = clamp((ms - day.startMs) / (day.endMs - day.startMs), 0, 1);
   return CHART_INSET_X + fraction * (100 - CHART_INSET_X * 2);
@@ -467,7 +472,7 @@ export default function CalendarSky({
 
           <span
             className="cal-sky-horizon-label"
-            style={{ top: `${CHART_HORIZON_Y}%` }}
+            style={{ top: percent(CHART_HORIZON_Y) }}
             dir="auto"
           >
             {t("horizon")}
@@ -477,14 +482,20 @@ export default function CalendarSky({
             className={`cal-sky-marker is-sun${
               instant.sun.isUp ? "" : " is-below"
             }`}
-            style={{ left: `${geometry.refX}%`, top: `${geometry.sunY}%` }}
+            style={{
+              left: percent(geometry.refX),
+              top: percent(geometry.sunY),
+            }}
             aria-hidden="true"
           />
           <span
             className={`cal-sky-marker is-moon${
               instant.moon.isUp ? "" : " is-below"
             }`}
-            style={{ left: `${geometry.refX}%`, top: `${geometry.moonY}%` }}
+            style={{
+              left: percent(geometry.refX),
+              top: percent(geometry.moonY),
+            }}
             aria-hidden="true"
           />
         </div>

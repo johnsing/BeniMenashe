@@ -11,6 +11,7 @@
     "parashat": "פרשת השבוע",
     "parashatShort": "פרשה",
     "calendar": "לוח שנה",
+    "zmanim": "זמנים",
     "videos": "סרטונים",
     "qa": "שו״ת",
     "refresh": "רענון"
@@ -199,10 +200,10 @@
     },
     "calendar": {
       "metaTitle": "לוח שנה יהודי",
-      "metaDescription": "חגים, פרשות, זמני שבת וזמנים הלכתיים מלוח השנה של Hebcal.",
+      "metaDescription": "חגים, פרשות וזמני שבת מלוח השנה של Hebcal.",
       "kicker": "לוח · Hebcal",
       "title": "לוח שנה יהודי",
-      "subtitle": "חגים, פרשות, זמני שבת וזמני הלכה עבור {location}.",
+      "subtitle": "חגים, פרשות וזמני שבת עבור {location}.",
       "location": "סאו פאולו, ברזיל",
       "locationPicker": {
         "open": "שינוי מיקום",
@@ -438,6 +439,21 @@
           "lastQuarter": "רבע אחרון",
           "waningCrescent": "סהר חסר"
         }
+      }
+    },
+    "zmanim": {
+      "metaTitle": "זמנים · שמש וירח",
+      "metaDescription": "זמני הלכה, זריחה ושקיעה ומיקומי השמש והירח בזמן אמת עבור העיר שלכם, מ־Hebcal.",
+      "kicker": "זמני הלכה · Hebcal",
+      "title": "זמנים ושמיים",
+      "subtitle": "זמני הלכה ומיקומי השמש והירח עבור {location}.",
+      "location": "סאו פאולו, ברזיל",
+      "dayNav": {
+        "label": "בחירת יום",
+        "previousDay": "היום הקודם",
+        "nextDay": "היום הבא",
+        "pickDate": "בחירת תאריך",
+        "today": "היום"
       }
     },
     "videos": {

@@ -1,4 +1,4 @@
-// lib/sky.ts — local sun & moon calculations for the calendar sky tracker
+// lib/sky.ts — local sun & moon calculations for the sun & moon tracker
 // Uses Astronomy Engine (MIT) to avoid third-party API calls.
 
 import {
