@@ -9,7 +9,6 @@ import {
   FiChevronDown,
   FiDownload,
   FiExternalLink,
-  FiFileText,
   FiFolder,
   FiFolderPlus,
   FiGrid,
@@ -41,39 +40,8 @@ import {
 
 type SortKey = "newest" | "oldest" | "title" | "largest";
 type ViewMode = "grid" | "list";
-type CoverPalette = "amber" | "indigo" | "emerald" | "rose" | "teal" | "plum";
 
 const MAX_FOLDER_NAME_LENGTH = 40;
-const IMAGE_EXTENSIONS = new Set(["PNG", "JPG", "JPEG", "SVG", "GIF", "WEBP"]);
-const COVER_PALETTES: CoverPalette[] = [
-  "amber",
-  "indigo",
-  "emerald",
-  "rose",
-  "teal",
-  "plum",
-];
-const PALETTE_CLASS: Record<CoverPalette, string> = {
-  amber: "book-library-palette-amber",
-  indigo: "book-library-palette-indigo",
-  emerald: "book-library-palette-emerald",
-  rose: "book-library-palette-rose",
-  teal: "book-library-palette-teal",
-  plum: "book-library-palette-plum",
-};
-
-function hashString(value: string): number {
-  let hash = 0;
-  for (let index = 0; index < value.length; index += 1) {
-    hash = (hash * 31 + value.charCodeAt(index)) >>> 0;
-  }
-  return hash;
-}
-
-function paletteFor(file: BookFile): CoverPalette {
-  const seed = file.id || file.name;
-  return COVER_PALETTES[hashString(seed) % COVER_PALETTES.length];
-}
 
 function storageErrorMessage(error: unknown): string {
   if (isStorageQuotaError(error)) {
@@ -120,58 +88,11 @@ function BookCard({
   const label = file.title || file.name;
   const readable = isEpubFile(file);
   const pdf = isPdfFile(file);
-  const isImage = IMAGE_EXTENSIONS.has(file.ext.toUpperCase());
-  const palette = PALETTE_CLASS[paletteFor(file)];
-
-  const cover = (
-    <span className={`book-library-cover ${palette}`}>
-      {isImage && (
-        <span
-          className="book-library-cover-image"
-          style={{ backgroundImage: `url(${JSON.stringify(file.dataUrl)})` }}
-          aria-hidden="true"
-        />
-      )}
-      <span className="book-library-cover-shade" aria-hidden="true" />
-      <span className="book-library-cover-top">
-        <span className="book-library-cover-badge">{file.ext}</span>
-        {readable && (
-          <span className="book-library-cover-hint">
-            <FiBookOpen aria-hidden="true" />
-            Read
-          </span>
-        )}
-      </span>
-      {!isImage && (
-        <span className="book-library-cover-center">
-          {readable ? (
-            <FiBookOpen className="book-library-cover-glyph" aria-hidden="true" />
-          ) : (
-            <FiFileText className="book-library-cover-glyph" aria-hidden="true" />
-          )}
-          <span className="book-library-cover-title">{label}</span>
-        </span>
-      )}
-    </span>
-  );
 
   return (
     <article
       className={`book-library-card${view === "list" ? ` book-library-card-list` : ""}`}
     >
-      {readable ? (
-        <button
-          type="button"
-          onClick={() => onRead(file)}
-          className="book-library-cover-link book-library-cover-button"
-          aria-label={`Read ${label} in the EPUB reader`}
-        >
-          {cover}
-        </button>
-      ) : (
-        <div className="book-library-cover-link">{cover}</div>
-      )}
-
       <div className="book-library-card-body">
         <div className="book-library-card-meta-row">
           <span className="book-library-folder-chip" title={`Folder: ${folderName}`}>

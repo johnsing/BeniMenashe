@@ -14,10 +14,29 @@ import {
   type IEpubViewStyle,
   type IReactReaderStyle,
 } from "react-reader";
-import { dataUrlToArrayBuffer, formatBytes, type BookFile } from "@/lib/bookLibrary";
+import type { BookFile } from "../../lib/bookLibrary";
 
 const LOCATION_STORAGE_KEY = "n-menashe:book-reader:locations:v1";
 const TOC_WIDTH = "min(280px, 70vw)";
+
+function dataUrlToArrayBuffer(dataUrl: string): ArrayBuffer | null {
+  const comma = dataUrl.indexOf(",");
+  if (comma < 0) return null;
+
+  const header = dataUrl.slice(0, comma);
+  if (!header.includes(";base64")) return null;
+
+  try {
+    const binary = atob(dataUrl.slice(comma + 1));
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) {
+      bytes[index] = binary.charCodeAt(index);
+    }
+    return bytes.buffer;
+  } catch {
+    return null;
+  }
+}
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
@@ -408,43 +427,28 @@ export default function EpubReader({
               <h2 id="book-epub-reader-title" className="book-reader-title">
                 {title}
               </h2>
-              <p className="book-reader-meta">
-                {file.name} · {formatBytes(file.size)}
-              </p>
             </div>
           </div>
 
           <div className="book-reader-tools">
             {bookData && (
-              <>
-                <button
-                  type="button"
-                  onClick={toggleFullscreen}
-                  aria-pressed={isFullscreen}
-                  className="book-reader-tool-button"
-                  aria-label={isFullscreen ? "Exit full screen" : "Full screen"}
-                  title={isFullscreen ? "Exit full screen (F)" : "Full screen (F)"}
-                >
-                  {isFullscreen ? (
-                    <FiMinimize2 aria-hidden="true" />
-                  ) : (
-                    <FiMaximize2 aria-hidden="true" />
-                  )}
-                  <span className="book-reader-tool-label">
-                    {isFullscreen ? "Exit full screen" : "Full screen"}
-                  </span>
-                </button>
-                <a
-                  href={file.dataUrl}
-                  download={file.name}
-                  className="book-reader-tool-button"
-                  aria-label={`Download ${file.name}`}
-                  title="Download EPUB"
-                >
-                  <FiDownload aria-hidden="true" />
-                  <span className="book-reader-tool-label">Download</span>
-                </a>
-              </>
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                aria-pressed={isFullscreen}
+                className="book-reader-tool-button"
+                aria-label={isFullscreen ? "Exit full screen" : "Full screen"}
+                title={isFullscreen ? "Exit full screen (F)" : "Full screen (F)"}
+              >
+                {isFullscreen ? (
+                  <FiMinimize2 aria-hidden="true" />
+                ) : (
+                  <FiMaximize2 aria-hidden="true" />
+                )}
+                <span className="book-reader-tool-label">
+                  {isFullscreen ? "Exit full screen" : "Full screen"}
+                </span>
+              </button>
             )}
             <button
               ref={closeRef}
