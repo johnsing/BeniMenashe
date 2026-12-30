@@ -6053,48 +6053,6 @@ a {
   flex-shrink: 0;
 }
 
-.book-library-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
-  align-self: end;
-  gap: 0.55rem;
-  min-width: 0;
-  margin: 0;
-}
-
-.book-library-stat-tile {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--bg) 74%, transparent);
-}
-
-.book-library-stat-tile dt {
-  order: 2;
-  margin-top: 0.1rem;
-  color: var(--muted);
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
-.book-library-stat-tile dd {
-  order: 1;
-  margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 1.2rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
-
 /* ---------- Loading skeleton ---------- */
 
 .book-library-loading-wrap {
@@ -7350,13 +7308,6 @@ a {
   }
 }
 
-@media (min-width: 820px) {
-  .book-library-hero-main {
-    grid-template-columns: minmax(0, 1fr) minmax(210px, 268px);
-    gap: 1.75rem;
-  }
-}
-
 @media (min-width: 920px) {
   .book-library-workspace {
     grid-template-columns: 232px minmax(0, 1fr);
@@ -7485,10 +7436,6 @@ a {
 }
 
 @media (max-width: 380px) {
-  .book-library-stat-tile {
-    padding: 0.55rem 0.6rem;
-  }
-
   .book-library-card-body {
     padding: 0.78rem 0.8rem 0.85rem;
   }

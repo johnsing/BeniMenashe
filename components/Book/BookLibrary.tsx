@@ -285,11 +285,6 @@ export default function BookLibrary() {
   const folders = useMemo(() => library?.folders ?? [], [library]);
   const savedFiles = useMemo(() => library?.files ?? [], [library]);
 
-  const epubCount = useMemo(
-    () => savedFiles.filter(isEpubFile).length,
-    [savedFiles],
-  );
-
   const totalBytes = useMemo(
     () => savedFiles.reduce((sum, file) => sum + file.size, 0),
     [savedFiles],
@@ -522,8 +517,6 @@ export default function BookLibrary() {
     setFolderFilter("all");
   };
 
-  const storageValue = library ? formatBytes(totalBytes) : "—";
-
   return (
     <div className="book-library-library" lang="en" dir="ltr">
       <header className="book-library-hero">
@@ -576,25 +569,6 @@ export default function BookLibrary() {
               )}
             </div>
           </div>
-
-          <dl className="book-library-stats" aria-label="Library summary">
-            <div className="book-library-stat-tile">
-              <dt>Books</dt>
-              <dd>{library ? savedFiles.length : "—"}</dd>
-            </div>
-            <div className="book-library-stat-tile">
-              <dt>EPUBs</dt>
-              <dd>{library ? epubCount : "—"}</dd>
-            </div>
-            <div className="book-library-stat-tile">
-              <dt>Folders</dt>
-              <dd>{library ? folders.length : "—"}</dd>
-            </div>
-            <div className="book-library-stat-tile">
-              <dt>Storage</dt>
-              <dd>{storageValue}</dd>
-            </div>
-          </dl>
         </div>
       </header>
 
