@@ -10,6 +10,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { frankRuhlLibre } from "@/lib/fonts";
 import "@/styles/globals.css";
+import "@/styles/book.css";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

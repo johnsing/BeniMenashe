@@ -11,7 +11,6 @@ import {
   FiX,
 } from "react-icons/fi";
 import { dataUrlToBlob, formatBytes, type BookFile } from "@/lib/bookLibrary";
-import styles from "./PdfReader.module.css";
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
@@ -143,7 +142,7 @@ export default function PdfReader({
 
   return createPortal(
     <div
-      className={styles.overlay}
+      className="book-reader-overlay"
       data-lenis-prevent
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
@@ -156,31 +155,31 @@ export default function PdfReader({
         aria-labelledby="book-pdf-reader-title"
         lang="en"
         dir="ltr"
-        className={styles.dialog}
+        className="book-reader-dialog"
       >
-        <header className={styles.header}>
-          <div className={styles.headerMain}>
-            <span className={styles.pdfBadge} aria-hidden="true">
+        <header className="book-reader-header">
+          <div className="book-reader-header-main">
+            <span className="book-reader-pdf-badge" aria-hidden="true">
               PDF
             </span>
-            <div className={styles.titleWrap}>
-              <h2 id="book-pdf-reader-title" className={styles.title}>
+            <div className="book-reader-title-wrap">
+              <h2 id="book-pdf-reader-title" className="book-reader-title">
                 {title}
               </h2>
-              <p className={styles.meta}>
+              <p className="book-reader-meta">
                 {file.name} · {formatBytes(file.size)}
               </p>
             </div>
           </div>
 
-          <div className={styles.tools}>
+          <div className="book-reader-tools">
             {objectUrl && (
               <>
                 <button
                   type="button"
                   onClick={toggleFullscreen}
                   aria-pressed={isFullscreen}
-                  className={styles.toolButton}
+                  className="book-reader-tool-button"
                   aria-label={isFullscreen ? "Exit full screen" : "Full screen"}
                   title={isFullscreen ? "Exit full screen (F)" : "Full screen (F)"}
                 >
@@ -189,7 +188,7 @@ export default function PdfReader({
                   ) : (
                     <FiMaximize2 aria-hidden="true" />
                   )}
-                  <span className={styles.toolLabel}>
+                  <span className="book-reader-tool-label">
                     {isFullscreen ? "Exit full screen" : "Full screen"}
                   </span>
                 </button>
@@ -197,22 +196,22 @@ export default function PdfReader({
                   href={objectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={styles.toolButton}
+                  className="book-reader-tool-button"
                   aria-label="Open PDF in a new tab"
                   title="Open in new tab"
                 >
                   <FiExternalLink aria-hidden="true" />
-                  <span className={styles.toolLabel}>Open</span>
+                  <span className="book-reader-tool-label">Open</span>
                 </a>
                 <a
                   href={objectUrl}
                   download={file.name}
-                  className={styles.toolButton}
+                  className="book-reader-tool-button"
                   aria-label={`Download ${file.name}`}
                   title="Download PDF"
                 >
                   <FiDownload aria-hidden="true" />
-                  <span className={styles.toolLabel}>Download</span>
+                  <span className="book-reader-tool-label">Download</span>
                 </a>
               </>
             )}
@@ -220,22 +219,22 @@ export default function PdfReader({
               ref={closeRef}
               type="button"
               onClick={onClose}
-              className={styles.closeButton}
+              className="book-reader-close-button"
               aria-label="Close PDF reader"
               title="Close (Esc)"
             >
               <FiX aria-hidden="true" />
-              <span className={styles.closeLabel}>Close</span>
+              <span className="book-reader-close-label">Close</span>
             </button>
           </div>
         </header>
 
-        <div className={styles.viewer}>
+        <div className="book-reader-viewer">
           {objectUrl ? (
             <>
               {!loaded && (
-                <div className={styles.loading} role="status">
-                  <span className={styles.spinner} aria-hidden="true" />
+                <div className="book-reader-loading" role="status">
+                  <span className="book-reader-spinner" aria-hidden="true" />
                   <span>Opening PDF…</span>
                 </div>
               )}
@@ -243,29 +242,29 @@ export default function PdfReader({
                 key={objectUrl}
                 src={`${objectUrl}#view=FitH`}
                 title={`PDF reader: ${title}`}
-                className={`${styles.frame}${
-                  loaded ? ` ${styles.frameLoaded}` : ""
+                className={`book-reader-frame${
+                  loaded ? ` book-reader-frame-loaded` : ""
                 }`}
                 onLoad={() => setLoaded(true)}
               />
             </>
           ) : (
-            <div className={styles.fallback}>
-              <span className={styles.fallbackIconWrap}>
-                <FiFileText className={styles.fallbackIcon} aria-hidden="true" />
+            <div className="book-reader-fallback">
+              <span className="book-reader-fallback-icon-wrap">
+                <FiFileText className="book-reader-fallback-icon" aria-hidden="true" />
               </span>
               <div>
-                <p className={styles.fallbackTitle}>
+                <p className="book-reader-fallback-title">
                   This PDF could not be opened in the reader.
                 </p>
-                <p className={styles.fallbackText}>
+                <p className="book-reader-fallback-text">
                   The saved file may be incomplete. Try downloading it instead.
                 </p>
               </div>
               <a
                 href={file.dataUrl}
                 download={file.name}
-                className={styles.fallbackButton}
+                className="book-reader-fallback-button"
               >
                 <FiDownload aria-hidden="true" />
                 Download file

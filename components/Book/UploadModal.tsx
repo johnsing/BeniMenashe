@@ -27,7 +27,6 @@ import {
   resolveMimeType,
   writeBookLibrary,
 } from '@/lib/bookLibrary';
-import styles from './UploadModal.module.css';
 
 interface QueuedFile {
   id: string;
@@ -66,7 +65,7 @@ function storageErrorMessage(error: unknown): string {
 
 function StepBadge({ step }: { step: string }) {
   return (
-    <span aria-hidden="true" className={styles.stepBadge}>
+    <span aria-hidden="true" className="book-upload-step-badge">
       {step}
     </span>
   );
@@ -364,7 +363,7 @@ export default function UploadModal({
 
   return createPortal(
     <div
-      className={styles.overlay}
+      className="book-upload-overlay"
       data-lenis-prevent
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !uploading) onClose();
@@ -377,18 +376,18 @@ export default function UploadModal({
         aria-labelledby="book-upload-dialog-title"
         lang="en"
         dir="ltr"
-        className={styles.dialog}
+        className="book-upload-dialog"
       >
-        <header className={styles.dialogHeader}>
-          <div className={styles.headerMain}>
-            <span className={styles.headerIcon}>
+        <header className="book-upload-dialog-header">
+          <div className="book-upload-header-main">
+            <span className="book-upload-header-icon">
               <FiUploadCloud aria-hidden="true" />
             </span>
-            <div className={styles.headerText}>
-              <h2 id="book-upload-dialog-title" className={styles.dialogTitle}>
+            <div className="book-upload-header-text">
+              <h2 id="book-upload-dialog-title" className="book-upload-dialog-title">
                 Upload to Library
               </h2>
-              <p className={styles.dialogSubtitle}>
+              <p className="book-upload-dialog-subtitle">
                 Add files and save them privately in this browser.
               </p>
             </div>
@@ -399,7 +398,7 @@ export default function UploadModal({
             type="button"
             onClick={onClose}
             disabled={uploading}
-            className={styles.closeButton}
+            className="book-upload-close-button"
             aria-label="Close upload dialog"
           >
             <FiX aria-hidden="true" />
@@ -407,15 +406,15 @@ export default function UploadModal({
           </button>
         </header>
 
-        <form onSubmit={handleSubmit} className={styles.form}>
-          <div className={styles.formBody}>
+        <form onSubmit={handleSubmit} className="book-upload-form">
+          <div className="book-upload-form-body">
             {/* Files */}
-            <section className={`${styles.card} ${styles.cardPad}`}>
-              <div className={styles.sectionHead}>
+            <section className="book-upload-card book-upload-card-pad">
+              <div className="book-upload-section-head">
                 <StepBadge step="01" />
-                <div className={styles.sectionHeadText}>
-                  <h2 className={styles.sectionTitle}>Choose files</h2>
-                  <p className={styles.sectionDesc}>
+                <div className="book-upload-section-head-text">
+                  <h2 className="book-upload-section-title">Choose files</h2>
+                  <p className="book-upload-section-desc">
                     Drop files here or browse from your device.
                   </p>
                 </div>
@@ -442,8 +441,8 @@ export default function UploadModal({
                   addFiles(e.dataTransfer.files);
                 }}
                 onClick={() => fileInputRef.current?.click()}
-                className={`${styles.dropZone}${
-                  isDragging ? ` ${styles.dropZoneDragging}` : ''
+                className={`book-upload-drop-zone${
+                  isDragging ? ` book-upload-drop-zone-dragging` : ''
                 }`}
               >
                 <input
@@ -451,41 +450,41 @@ export default function UploadModal({
                   type="file"
                   multiple
                   accept=".pdf,.epub,.txt,.md,.png,.jpg,.jpeg,.svg,.zip"
-                  className={styles.fileInput}
+                  className="book-upload-file-input"
                   onChange={(e) => {
                     addFiles(e.target.files);
                     e.target.value = '';
                   }}
                 />
-                <div className={styles.uploadIconWrap}>
+                <div className="book-upload-upload-icon-wrap">
                   <FiUploadCloud aria-hidden="true" />
                 </div>
-                <p className={styles.dropTitle}>
+                <p className="book-upload-drop-title">
                   {isDragging
                     ? 'Drop files to add them'
                     : 'Click to browse or drag & drop files'}
                 </p>
-                <p className={styles.dropHint}>
+                <p className="book-upload-drop-hint">
                   PDF, EPUB, TXT, MD, SVG, PNG, JPG, ZIP · up to{' '}
                   {formatBytes(MAX_LOCAL_FILE_BYTES)} each
                 </p>
-                <p className={styles.dropReaderBadge}>
+                <p className="book-upload-drop-reader-badge">
                   <FiBookOpen aria-hidden="true" />
                   PDFs open in the built-in reader
                 </p>
               </div>
 
               {fileError && (
-                <p role="alert" className={styles.fileError}>
+                <p role="alert" className="book-upload-file-error">
                   <FiAlertCircle aria-hidden="true" />
                   <span>{fileError}</span>
                 </p>
               )}
 
               {files.length > 0 && (
-                <div className={styles.queuedWrap}>
-                  <div className={styles.queuedHead}>
-                    <p className={styles.queuedTitle}>
+                <div className="book-upload-queued-wrap">
+                  <div className="book-upload-queued-head">
+                    <p className="book-upload-queued-title">
                       Queued Files ({files.length})
                     </p>
                     <button
@@ -494,21 +493,21 @@ export default function UploadModal({
                         setFiles([]);
                         setFileError(null);
                       }}
-                      className={styles.clearButton}
+                      className="book-upload-clear-button"
                     >
                       Clear all
                     </button>
                   </div>
-                  <ul className={styles.queuedList}>
+                  <ul className="book-upload-queued-list">
                     {files.map((item) => (
-                      <li key={item.id} className={styles.queuedItem}>
-                        <div className={styles.queuedMain}>
-                          <span className={styles.fileExtBadgeSmall}>
+                      <li key={item.id} className="book-upload-queued-item">
+                        <div className="book-upload-queued-main">
+                          <span className="book-upload-file-ext-badge-small">
                             {item.ext}
                           </span>
-                          <div className={styles.queuedText}>
-                            <p className={styles.queuedName}>{item.name}</p>
-                            <p className={styles.queuedSize}>{item.size}</p>
+                          <div className="book-upload-queued-text">
+                            <p className="book-upload-queued-name">{item.name}</p>
+                            <p className="book-upload-queued-size">{item.size}</p>
                           </div>
                         </div>
                         <button
@@ -519,7 +518,7 @@ export default function UploadModal({
                             );
                             setFileError(null);
                           }}
-                          className={styles.iconButton}
+                          className="book-upload-icon-button"
                           aria-label={`Remove ${item.name}`}
                         >
                           <FiX aria-hidden="true" />
@@ -532,13 +531,13 @@ export default function UploadModal({
             </section>
 
             {/* Folder */}
-            <section className={`${styles.card} ${styles.cardPad}`}>
-              <div className={styles.folderHead}>
-                <div className={styles.folderHeadMain}>
+            <section className="book-upload-card book-upload-card-pad">
+              <div className="book-upload-folder-head">
+                <div className="book-upload-folder-head-main">
                   <StepBadge step="02" />
-                  <div className={styles.sectionHeadText}>
-                    <h2 className={styles.sectionTitle}>Folder</h2>
-                    <p className={styles.sectionDesc}>
+                  <div className="book-upload-section-head-text">
+                    <h2 className="book-upload-section-title">Folder</h2>
+                    <p className="book-upload-section-desc">
                       Uploads go to Library unless you create and choose a
                       folder.
                     </p>
@@ -551,7 +550,7 @@ export default function UploadModal({
                     setFolderError(null);
                   }}
                   aria-expanded={showNewFolder}
-                  className={`${styles.secondaryButton} ${styles.newFolderToggle}`}
+                  className="book-upload-secondary-button book-upload-new-folder-toggle"
                 >
                   {showNewFolder ? (
                     <FiX aria-hidden="true" />
@@ -563,7 +562,7 @@ export default function UploadModal({
               </div>
 
               {showNewFolder && (
-                <div className={styles.newFolderRow}>
+                <div className="book-upload-new-folder-row">
                   <input
                     type="text"
                     placeholder="New folder name..."
@@ -585,13 +584,13 @@ export default function UploadModal({
                         setFolderError(null);
                       }
                     }}
-                    className={`${styles.input} ${styles.newFolderInput}`}
+                    className="book-upload-input book-upload-new-folder-input"
                   />
                   <button
                     type="button"
                     onClick={handleAddFolder}
                     disabled={!newFolderName.trim()}
-                    className={`${styles.primaryButton} ${styles.folderCreateButton}`}
+                    className="book-upload-primary-button book-upload-folder-create-button"
                   >
                     <FiFolderPlus aria-hidden="true" />
                     Create
@@ -600,13 +599,13 @@ export default function UploadModal({
               )}
 
               {folderError && (
-                <p role="alert" className={styles.folderError}>
+                <p role="alert" className="book-upload-folder-error">
                   {folderError}
                 </p>
               )}
 
               <div
-                className={styles.folderChips}
+                className="book-upload-folder-chips"
                 role="group"
                 aria-label="Upload folder"
               >
@@ -614,8 +613,8 @@ export default function UploadModal({
                   type="button"
                   aria-pressed={!activeFolder}
                   onClick={() => setSelectedFolderId(null)}
-                  className={`${styles.folderChip}${
-                    !activeFolder ? ` ${styles.folderChipActive}` : ''
+                  className={`book-upload-folder-chip${
+                    !activeFolder ? ` book-upload-folder-chip-active` : ''
                   }`}
                 >
                   <FiFolder aria-hidden="true" />
@@ -627,15 +626,15 @@ export default function UploadModal({
                   return (
                     <span
                       key={folder.id}
-                      className={`${styles.folderGroup}${
-                        selected ? ` ${styles.folderGroupActive}` : ''
+                      className={`book-upload-folder-group${
+                        selected ? ` book-upload-folder-group-active` : ''
                       }`}
                     >
                       <button
                         type="button"
                         aria-pressed={selected}
                         onClick={() => setSelectedFolderId(folder.id)}
-                        className={styles.folderSelectButton}
+                        className="book-upload-folder-select-button"
                       >
                         <FiFolder aria-hidden="true" />
                         {folder.name}
@@ -645,7 +644,7 @@ export default function UploadModal({
                         onClick={() => handleDeleteFolder(folder)}
                         aria-label={`Delete folder ${folder.name}`}
                         title={`Delete folder ${folder.name}`}
-                        className={styles.folderDeleteButton}
+                        className="book-upload-folder-delete-button"
                       >
                         <FiX aria-hidden="true" />
                       </button>
@@ -656,20 +655,20 @@ export default function UploadModal({
             </section>
 
             {/* Metadata */}
-            <section className={`${styles.card} ${styles.cardPad}`}>
-              <div className={styles.sectionHead}>
+            <section className="book-upload-card book-upload-card-pad">
+              <div className="book-upload-section-head">
                 <StepBadge step="03" />
-                <div className={styles.sectionHeadText}>
-                  <h2 className={styles.sectionTitle}>Book details</h2>
-                  <p className={styles.sectionDesc}>
+                <div className="book-upload-section-head-text">
+                  <h2 className="book-upload-section-title">Book details</h2>
+                  <p className="book-upload-section-desc">
                     Optional — shown alongside the saved file.
                   </p>
                 </div>
               </div>
 
-              <div className={styles.metaGrid}>
-                <div className={styles.fieldFull}>
-                  <label htmlFor="book-title" className={styles.label}>
+              <div className="book-upload-meta-grid">
+                <div className="book-upload-field-full">
+                  <label htmlFor="book-title" className="book-upload-label">
                     Title / Book Name
                   </label>
                   <input
@@ -678,12 +677,12 @@ export default function UploadModal({
                     placeholder="e.g. Sefer Bereishit"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className={styles.input}
+                    className="book-upload-input"
                   />
                 </div>
 
-                <div className={styles.fieldFull}>
-                  <label htmlFor="book-description" className={styles.label}>
+                <div className="book-upload-field-full">
+                  <label htmlFor="book-description" className="book-upload-label">
                     Description
                   </label>
                   <textarea
@@ -692,22 +691,22 @@ export default function UploadModal({
                     placeholder="Short note about this upload..."
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className={`${styles.input} ${styles.textarea}`}
+                    className="book-upload-input book-upload-textarea"
                   />
                 </div>
 
-                <div className={styles.fieldFull}>
-                  <label htmlFor="book-tags" className={styles.label}>
+                <div className="book-upload-field-full">
+                  <label htmlFor="book-tags" className="book-upload-label">
                     Tags
                   </label>
-                  <div className={styles.tagBox}>
+                  <div className="book-upload-tag-box">
                     {tags.map((tag) => (
-                      <span key={tag} className={styles.tagPill}>
+                      <span key={tag} className="book-upload-tag-pill">
                         #{tag}
                         <button
                           type="button"
                           onClick={() => removeTag(tag)}
-                          className={styles.tagRemove}
+                          className="book-upload-tag-remove"
                           aria-label={`Remove tag ${tag}`}
                         >
                           ×
@@ -721,7 +720,7 @@ export default function UploadModal({
                       value={tagInput}
                       onChange={(e) => setTagInput(e.target.value)}
                       onKeyDown={handleTagKeyDown}
-                      className={styles.tagInput}
+                      className="book-upload-tag-input"
                     />
                   </div>
                 </div>
@@ -729,16 +728,16 @@ export default function UploadModal({
             </section>
           </div>
 
-          <div className={styles.formFooter}>
+          <div className="book-upload-form-footer">
             {uploading && (
-              <div className={styles.progressWrap}>
-                <div className={styles.progressHead}>
+              <div className="book-upload-progress-wrap">
+                <div className="book-upload-progress-head">
                   <span>Saving files in this browser...</span>
                   <span>{Math.min(progress, 100)}%</span>
                 </div>
-                <div className={styles.progressTrack}>
+                <div className="book-upload-progress-track">
                   <div
-                    className={styles.progressBar}
+                    className="book-upload-progress-bar"
                     style={{ width: `${Math.min(progress, 100)}%` }}
                   />
                 </div>
@@ -748,10 +747,10 @@ export default function UploadModal({
             {status && (
               <div
                 role={status.type === 'error' ? 'alert' : 'status'}
-                className={`${styles.alertBanner} ${
+                className={`book-upload-alert-banner ${
                   status.type === 'success'
-                    ? styles.alertSuccess
-                    : styles.alertError
+                    ? "book-upload-alert-success"
+                    : "book-upload-alert-error"
                 }`}
               >
                 {status.type === 'success' ? (
@@ -763,16 +762,16 @@ export default function UploadModal({
               </div>
             )}
 
-            <div className={styles.saveFooter}>
-              <div className={styles.destinationBlock}>
-                <p className={styles.destinationLabel}>Destination</p>
-                <p className={styles.destinationRow}>
-                  <span className={styles.destinationName}>
+            <div className="book-upload-save-footer">
+              <div className="book-upload-destination-block">
+                <p className="book-upload-destination-label">Destination</p>
+                <p className="book-upload-destination-row">
+                  <span className="book-upload-destination-name">
                     <FiFolder aria-hidden="true" />
                     {activeFolderName}
                   </span>
                   {files.length > 0 && (
-                    <span className={styles.destinationMeta}>
+                    <span className="book-upload-destination-meta">
                       · {files.length} {files.length === 1 ? 'file' : 'files'} ·{' '}
                       {formatBytes(queuedBytes)}
                     </span>
@@ -783,11 +782,11 @@ export default function UploadModal({
               <button
                 type="submit"
                 disabled={files.length === 0 || uploading}
-                className={`${styles.primaryButton} ${styles.submitButton}`}
+                className="book-upload-primary-button book-upload-submit-button"
               >
                 {uploading ? (
                   <>
-                    <span aria-hidden="true" className={styles.spinner} />
+                    <span aria-hidden="true" className="book-upload-spinner" />
                     Saving...
                   </>
                 ) : (

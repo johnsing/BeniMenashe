@@ -35,7 +35,6 @@ import {
   readBookLibrary,
   writeBookLibrary,
 } from "@/lib/bookLibrary";
-import styles from "./BookLibrary.module.css";
 
 type SortKey = "newest" | "oldest" | "title" | "largest";
 type ViewMode = "grid" | "list";
@@ -52,12 +51,12 @@ const COVER_PALETTES: CoverPalette[] = [
   "plum",
 ];
 const PALETTE_CLASS: Record<CoverPalette, string> = {
-  amber: styles.paletteAmber,
-  indigo: styles.paletteIndigo,
-  emerald: styles.paletteEmerald,
-  rose: styles.paletteRose,
-  teal: styles.paletteTeal,
-  plum: styles.palettePlum,
+  amber: "book-library-palette-amber",
+  indigo: "book-library-palette-indigo",
+  emerald: "book-library-palette-emerald",
+  rose: "book-library-palette-rose",
+  teal: "book-library-palette-teal",
+  plum: "book-library-palette-plum",
 };
 
 function hashString(value: string): number {
@@ -99,32 +98,32 @@ function BookCard({
   const palette = PALETTE_CLASS[paletteFor(file)];
 
   const cover = (
-    <span className={`${styles.cover} ${palette}`}>
+    <span className={`book-library-cover ${palette}`}>
       {isImage && (
         <span
-          className={styles.coverImage}
+          className="book-library-cover-image"
           style={{ backgroundImage: `url(${JSON.stringify(file.dataUrl)})` }}
           aria-hidden="true"
         />
       )}
-      <span className={styles.coverShade} aria-hidden="true" />
-      <span className={styles.coverTop}>
-        <span className={styles.coverBadge}>{file.ext}</span>
+      <span className="book-library-cover-shade" aria-hidden="true" />
+      <span className="book-library-cover-top">
+        <span className="book-library-cover-badge">{file.ext}</span>
         {pdf && (
-          <span className={styles.coverHint}>
+          <span className="book-library-cover-hint">
             <FiBookOpen aria-hidden="true" />
             Read
           </span>
         )}
       </span>
       {!isImage && (
-        <span className={styles.coverCenter}>
+        <span className="book-library-cover-center">
           {pdf ? (
-            <FiBookOpen className={styles.coverGlyph} aria-hidden="true" />
+            <FiBookOpen className="book-library-cover-glyph" aria-hidden="true" />
           ) : (
-            <FiFileText className={styles.coverGlyph} aria-hidden="true" />
+            <FiFileText className="book-library-cover-glyph" aria-hidden="true" />
           )}
-          <span className={styles.coverTitle}>{label}</span>
+          <span className="book-library-cover-title">{label}</span>
         </span>
       )}
     </span>
@@ -132,59 +131,59 @@ function BookCard({
 
   return (
     <article
-      className={`${styles.card}${view === "list" ? ` ${styles.cardList}` : ""}`}
+      className={`book-library-card${view === "list" ? ` book-library-card-list` : ""}`}
     >
       {pdf ? (
         <button
           type="button"
           onClick={() => onRead(file)}
-          className={`${styles.coverLink} ${styles.coverButton}`}
+          className="book-library-cover-link book-library-cover-button"
           aria-label={`Open ${label} in the PDF reader`}
         >
           {cover}
         </button>
       ) : (
-        <div className={styles.coverLink}>{cover}</div>
+        <div className="book-library-cover-link">{cover}</div>
       )}
 
-      <div className={styles.cardBody}>
-        <div className={styles.cardMetaRow}>
-          <span className={styles.folderChip} title={`Folder: ${folderName}`}>
+      <div className="book-library-card-body">
+        <div className="book-library-card-meta-row">
+          <span className="book-library-folder-chip" title={`Folder: ${folderName}`}>
             <FiFolder aria-hidden="true" />
             <span>{folderName}</span>
           </span>
-          <span className={styles.fileSize} title={formatBytes(file.size)}>
+          <span className="book-library-file-size" title={formatBytes(file.size)}>
             {formatBytes(file.size)}
           </span>
         </div>
 
-        <h3 className={styles.cardTitle} title={label}>
+        <h3 className="book-library-card-title" title={label}>
           {label}
         </h3>
 
         {file.description && (
-          <p className={styles.cardDesc}>{file.description}</p>
+          <p className="book-library-card-desc">{file.description}</p>
         )}
 
         {file.tags.length > 0 && (
-          <ul className={styles.tagList} aria-label="Tags">
+          <ul className="book-library-tag-list" aria-label="Tags">
             {file.tags.slice(0, 4).map((tag) => (
-              <li key={tag} className={styles.tag}>
+              <li key={tag} className="book-library-tag">
                 #{tag}
               </li>
             ))}
             {file.tags.length > 4 && (
-              <li className={styles.tagMore}>+{file.tags.length - 4}</li>
+              <li className="book-library-tag-more">+{file.tags.length - 4}</li>
             )}
           </ul>
         )}
 
-        <div className={styles.cardActions}>
+        <div className="book-library-card-actions">
           {pdf ? (
             <button
               type="button"
               onClick={() => onRead(file)}
-              className={styles.readButton}
+              className="book-library-read-button"
             >
               <FiBookOpen aria-hidden="true" />
               Read PDF
@@ -193,7 +192,7 @@ function BookCard({
             <a
               href={file.dataUrl}
               download={file.name}
-              className={styles.downloadButton}
+              className="book-library-download-button"
             >
               <FiDownload aria-hidden="true" />
               Download
@@ -203,7 +202,7 @@ function BookCard({
             <a
               href={file.dataUrl}
               download={file.name}
-              className={styles.iconAction}
+              className="book-library-icon-action"
               aria-label={`Download ${label}`}
               title="Download file"
             >
@@ -213,7 +212,7 @@ function BookCard({
           <button
             type="button"
             onClick={() => onDelete(file)}
-            className={`${styles.iconAction} ${styles.deleteAction}`}
+            className="book-library-icon-action book-library-delete-action"
             aria-label={`Delete ${label}`}
             title="Delete book"
           >
@@ -482,39 +481,39 @@ export default function BookLibrary() {
   const storageValue = library ? formatBytes(totalBytes) : "—";
 
   return (
-    <div className={styles.library} lang="en" dir="ltr">
-      <header className={styles.hero}>
-        <span className={styles.heroMark} lang="he" dir="rtl" aria-hidden="true">
+    <div className="book-library-library" lang="en" dir="ltr">
+      <header className="book-library-hero">
+        <span className="book-library-hero-mark" lang="he" dir="rtl" aria-hidden="true">
           ספרייה
         </span>
 
-        <div className={styles.heroTop}>
-          <span className={styles.privacyPill}>
+        <div className="book-library-hero-top">
+          <span className="book-library-privacy-pill">
             <FiLock aria-hidden="true" />
             Private to this browser
           </span>
           {library && savedFiles.length > 0 && (
-            <span className={styles.heroMeta}>
+            <span className="book-library-hero-meta">
               {savedFiles.length} {savedFiles.length === 1 ? "book" : "books"} ·{" "}
               {formatBytes(totalBytes)} on this device
             </span>
           )}
         </div>
 
-        <div className={styles.heroMain}>
-          <div className={styles.heroCopy}>
-            <p className={styles.kicker}>Personal Collection</p>
-            <h1 className={styles.title}>Book Library</h1>
-            <p className={styles.subtitle}>
+        <div className="book-library-hero-main">
+          <div className="book-library-hero-copy">
+            <p className="book-library-kicker">Personal Collection</p>
+            <h1 className="book-library-title">Book Library</h1>
+            <p className="book-library-subtitle">
               Keep your PDFs, sefarim and study notes together in one calm place.
               Open any PDF in the built-in reader — files stay in this browser
               and never leave your device.
             </p>
-            <div className={styles.heroActions}>
+            <div className="book-library-hero-actions">
               <button
                 type="button"
                 onClick={() => openUpload()}
-                className={styles.btnPrimary}
+                className="book-library-btn-primary"
                 aria-haspopup="dialog"
                 aria-expanded={uploadOpen}
               >
@@ -524,7 +523,7 @@ export default function BookLibrary() {
               {recentPdf && (
                 <button
                   type="button"
-                  className={styles.btnSecondary}
+                  className="book-library-btn-secondary"
                   onClick={() => setReaderFile(recentPdf)}
                 >
                   <FiBookOpen aria-hidden="true" />
@@ -534,20 +533,20 @@ export default function BookLibrary() {
             </div>
           </div>
 
-          <dl className={styles.stats} aria-label="Library summary">
-            <div className={styles.statTile}>
+          <dl className="book-library-stats" aria-label="Library summary">
+            <div className="book-library-stat-tile">
               <dt>Books</dt>
               <dd>{library ? savedFiles.length : "—"}</dd>
             </div>
-            <div className={styles.statTile}>
+            <div className="book-library-stat-tile">
               <dt>PDFs</dt>
               <dd>{library ? pdfCount : "—"}</dd>
             </div>
-            <div className={styles.statTile}>
+            <div className="book-library-stat-tile">
               <dt>Folders</dt>
               <dd>{library ? folders.length : "—"}</dd>
             </div>
-            <div className={styles.statTile}>
+            <div className="book-library-stat-tile">
               <dt>Storage</dt>
               <dd>{storageValue}</dd>
             </div>
@@ -556,30 +555,30 @@ export default function BookLibrary() {
       </header>
 
       {library === null ? (
-        <div className={styles.loadingWrap} role="status" aria-live="polite">
-          <span className={styles.srOnly}>Loading saved library…</span>
-          <div className={styles.skeletonGrid} aria-hidden="true">
+        <div className="book-library-loading-wrap" role="status" aria-live="polite">
+          <span className="book-library-sr-only">Loading saved library…</span>
+          <div className="book-library-skeleton-grid" aria-hidden="true">
             {[0, 1, 2, 3, 4, 5].map((item) => (
-              <div key={item} className={styles.skeletonCard}>
-                <div className={styles.skeletonCover} />
-                <div className={styles.skeletonLine} />
+              <div key={item} className="book-library-skeleton-card">
+                <div className="book-library-skeleton-cover" />
+                <div className="book-library-skeleton-line" />
                 <div
-                  className={`${styles.skeletonLine} ${styles.skeletonLineShort}`}
+                  className="book-library-skeleton-line book-library-skeleton-line-short"
                 />
-                <div className={styles.skeletonButton} />
+                <div className="book-library-skeleton-button" />
               </div>
             ))}
           </div>
         </div>
       ) : (
-        <div className={styles.workspace}>
-          <aside className={styles.sidebar}>
-            <div className={styles.folderPanel}>
-              <div className={styles.folderPanelHead}>
-                <h2 className={styles.folderPanelTitle}>Folders</h2>
+        <div className="book-library-workspace">
+          <aside className="book-library-sidebar">
+            <div className="book-library-folder-panel">
+              <div className="book-library-folder-panel-head">
+                <h2 className="book-library-folder-panel-title">Folders</h2>
                 <button
                   type="button"
-                  className={styles.newFolderToggle}
+                  className="book-library-new-folder-toggle"
                   onClick={() => {
                     if (creatingFolder) {
                       cancelNewFolder();
@@ -600,42 +599,42 @@ export default function BookLibrary() {
                 </button>
               </div>
 
-              <nav className={styles.folderList} aria-label="Filter by folder">
+              <nav className="book-library-folder-list" aria-label="Filter by folder">
                 <div
-                  className={`${styles.folderItem}${
-                    activeFolder === "all" ? ` ${styles.folderItemActive}` : ""
+                  className={`book-library-folder-item${
+                    activeFolder === "all" ? ` book-library-folder-item-active` : ""
                   }`}
                 >
                   <button
                     type="button"
-                    className={styles.folderSelect}
+                    className="book-library-folder-select"
                     aria-pressed={activeFolder === "all"}
                     onClick={() => setFolderFilter("all")}
                   >
                     <FiBookOpen aria-hidden="true" />
-                    <span className={styles.folderName}>All books</span>
-                    <span className={styles.folderCount}>
+                    <span className="book-library-folder-name">All books</span>
+                    <span className="book-library-folder-count">
                       {savedFiles.length}
                     </span>
                   </button>
                 </div>
 
                 <div
-                  className={`${styles.folderItem}${
+                  className={`book-library-folder-item${
                     activeFolder === "unfiled"
-                      ? ` ${styles.folderItemActive}`
+                      ? ` book-library-folder-item-active`
                       : ""
                   }`}
                 >
                   <button
                     type="button"
-                    className={styles.folderSelect}
+                    className="book-library-folder-select"
                     aria-pressed={activeFolder === "unfiled"}
                     onClick={() => setFolderFilter("unfiled")}
                   >
                     <FiInbox aria-hidden="true" />
-                    <span className={styles.folderName}>Unfiled</span>
-                    <span className={styles.folderCount}>{unfiledCount}</span>
+                    <span className="book-library-folder-name">Unfiled</span>
+                    <span className="book-library-folder-count">{unfiledCount}</span>
                   </button>
                 </div>
 
@@ -644,25 +643,25 @@ export default function BookLibrary() {
                   return (
                     <div
                       key={folder.id}
-                      className={`${styles.folderItem}${
-                        active ? ` ${styles.folderItemActive}` : ""
+                      className={`book-library-folder-item${
+                        active ? ` book-library-folder-item-active` : ""
                       }`}
                     >
                       <button
                         type="button"
-                        className={styles.folderSelect}
+                        className="book-library-folder-select"
                         aria-pressed={active}
                         onClick={() => setFolderFilter(folder.id)}
                       >
                         <FiFolder aria-hidden="true" />
-                        <span className={styles.folderName}>{folder.name}</span>
-                        <span className={styles.folderCount}>
+                        <span className="book-library-folder-name">{folder.name}</span>
+                        <span className="book-library-folder-count">
                           {folderCounts.get(folder.id) ?? 0}
                         </span>
                       </button>
                       <button
                         type="button"
-                        className={styles.folderDelete}
+                        className="book-library-folder-delete"
                         onClick={() => handleDeleteFolder(folder)}
                         aria-label={`Delete folder ${folder.name}`}
                         title={`Delete folder ${folder.name}`}
@@ -677,12 +676,12 @@ export default function BookLibrary() {
               {creatingFolder && (
                 <form
                   id="new-folder-form"
-                  className={styles.newFolderForm}
+                  className="book-library-new-folder-form"
                   onSubmit={handleCreateFolder}
                 >
                   <input
                     type="text"
-                    className={styles.folderInput}
+                    className="book-library-folder-input"
                     value={newFolderName}
                     maxLength={MAX_FOLDER_NAME_LENGTH}
                     placeholder="Folder name"
@@ -701,7 +700,7 @@ export default function BookLibrary() {
                   />
                   <button
                     type="submit"
-                    className={styles.folderAddButton}
+                    className="book-library-folder-add-button"
                     disabled={!newFolderName.trim()}
                   >
                     Add
@@ -710,27 +709,27 @@ export default function BookLibrary() {
               )}
 
               {folderError && (
-                <p role="alert" className={styles.folderError}>
+                <p role="alert" className="book-library-folder-error">
                   {folderError}
                 </p>
               )}
             </div>
 
-            <p className={styles.sidebarNote}>
+            <p className="book-library-sidebar-note">
               <FiHardDrive aria-hidden="true" />
               Saved in localStorage on this device. Nothing is uploaded to a
               server.
             </p>
           </aside>
 
-          <section className={styles.main} aria-label="Saved books">
+          <section className="book-library-main" aria-label="Saved books">
             {savedFiles.length > 0 && (
-              <div className={styles.toolbar}>
-                <div className={styles.searchBox}>
-                  <FiSearch className={styles.searchIcon} aria-hidden="true" />
+              <div className="book-library-toolbar">
+                <div className="book-library-search-box">
+                  <FiSearch className="book-library-search-icon" aria-hidden="true" />
                   <input
                     type="search"
-                    className={styles.searchInput}
+                    className="book-library-search-input"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Search titles, tags and folders…"
@@ -739,7 +738,7 @@ export default function BookLibrary() {
                   {query && (
                     <button
                       type="button"
-                      className={styles.searchClear}
+                      className="book-library-search-clear"
                       onClick={() => setQuery("")}
                       aria-label="Clear search"
                     >
@@ -748,11 +747,11 @@ export default function BookLibrary() {
                   )}
                 </div>
 
-                <div className={styles.toolbarControls}>
-                  <label className={styles.sortWrap}>
-                    <span className={styles.srOnly}>Sort books</span>
+                <div className="book-library-toolbar-controls">
+                  <label className="book-library-sort-wrap">
+                    <span className="book-library-sr-only">Sort books</span>
                     <select
-                      className={styles.sortSelect}
+                      className="book-library-sort-select"
                       value={sort}
                       onChange={(event) =>
                         setSort(event.target.value as SortKey)
@@ -764,19 +763,19 @@ export default function BookLibrary() {
                       <option value="largest">Largest first</option>
                     </select>
                     <FiChevronDown
-                      className={styles.sortChevron}
+                      className="book-library-sort-chevron"
                       aria-hidden="true"
                     />
                   </label>
 
                   <div
-                    className={styles.viewToggle}
+                    className="book-library-view-toggle"
                     role="group"
                     aria-label="Layout"
                   >
                     <button
                       type="button"
-                      className={styles.viewButton}
+                      className="book-library-view-button"
                       aria-pressed={view === "grid"}
                       aria-label="Grid view"
                       title="Grid view"
@@ -786,7 +785,7 @@ export default function BookLibrary() {
                     </button>
                     <button
                       type="button"
-                      className={styles.viewButton}
+                      className="book-library-view-button"
                       aria-pressed={view === "list"}
                       aria-label="List view"
                       title="List view"
@@ -800,12 +799,12 @@ export default function BookLibrary() {
             )}
 
             {libraryError && (
-              <div className={styles.errorBanner} role="alert">
+              <div className="book-library-error-banner" role="alert">
                 <FiAlertCircle aria-hidden="true" />
                 <span>{libraryError}</span>
                 <button
                   type="button"
-                  className={styles.errorDismiss}
+                  className="book-library-error-dismiss"
                   onClick={() => setLibraryError(null)}
                   aria-label="Dismiss error"
                 >
@@ -815,23 +814,23 @@ export default function BookLibrary() {
             )}
 
             {savedFiles.length === 0 ? (
-              <div className={styles.emptyState}>
-                <div className={styles.emptyArt} aria-hidden="true">
-                  <span className={styles.emptyBookGhost} />
-                  <span className={styles.emptyBookIcon}>
+              <div className="book-library-empty-state">
+                <div className="book-library-empty-art" aria-hidden="true">
+                  <span className="book-library-empty-book-ghost" />
+                  <span className="book-library-empty-book-icon">
                     <FiBookOpen />
                   </span>
                 </div>
-                <p className={styles.emptyKicker}>Start your collection</p>
-                <h2 className={styles.emptyTitle}>No books saved yet</h2>
-                <p className={styles.emptyText}>
+                <p className="book-library-empty-kicker">Start your collection</p>
+                <h2 className="book-library-empty-title">No books saved yet</h2>
+                <p className="book-library-empty-text">
                   Upload a PDF to read it in the built-in reader, or add books
                   and notes for later. Everything is stored privately in this
                   browser.
                 </p>
                 <button
                   type="button"
-                  className={styles.btnPrimary}
+                  className="book-library-btn-primary"
                   onClick={() => openUpload()}
                   aria-haspopup="dialog"
                   aria-expanded={uploadOpen}
@@ -839,16 +838,16 @@ export default function BookLibrary() {
                   <FiUploadCloud aria-hidden="true" />
                   Upload your first book
                 </button>
-                <p className={styles.emptyHint}>
+                <p className="book-library-empty-hint">
                   PDF, EPUB, TXT, MD, SVG, PNG, JPG, ZIP · up to{" "}
                   {formatBytes(MAX_LOCAL_FILE_BYTES)} each
                 </p>
               </div>
             ) : (
               <>
-                <div className={styles.resultsHead}>
-                  <h2 className={styles.resultsTitle}>{activeFolderLabel}</h2>
-                  <p className={styles.resultsCount} role="status">
+                <div className="book-library-results-head">
+                  <h2 className="book-library-results-title">{activeFolderLabel}</h2>
+                  <p className="book-library-results-count" role="status">
                     {visibleFiles.length === savedFiles.length
                       ? `${visibleFiles.length} ${
                           visibleFiles.length === 1 ? "book" : "books"
@@ -859,12 +858,12 @@ export default function BookLibrary() {
 
                 {visibleFiles.length === 0 ? (
                   query.trim() ? (
-                    <div className={styles.emptyState}>
-                      <span className={styles.emptyIcon} aria-hidden="true">
+                    <div className="book-library-empty-state">
+                      <span className="book-library-empty-icon" aria-hidden="true">
                         <FiSearch />
                       </span>
-                      <h2 className={styles.emptyTitle}>No matches found</h2>
-                      <p className={styles.emptyText}>
+                      <h2 className="book-library-empty-title">No matches found</h2>
+                      <p className="book-library-empty-text">
                         No books match “{query.trim()}”
                         {activeFolderLabel !== "All books"
                           ? ` in ${activeFolderLabel}`
@@ -873,45 +872,45 @@ export default function BookLibrary() {
                       </p>
                       <button
                         type="button"
-                        className={styles.btnSecondary}
+                        className="book-library-btn-secondary"
                         onClick={clearFilters}
                       >
                         Clear search &amp; filters
                       </button>
                     </div>
                   ) : activeFolder === "unfiled" ? (
-                    <div className={styles.emptyState}>
-                      <span className={styles.emptyIcon} aria-hidden="true">
+                    <div className="book-library-empty-state">
+                      <span className="book-library-empty-icon" aria-hidden="true">
                         <FiCheckCircle />
                       </span>
-                      <h2 className={styles.emptyTitle}>Everything is filed</h2>
-                      <p className={styles.emptyText}>
+                      <h2 className="book-library-empty-title">Everything is filed</h2>
+                      <p className="book-library-empty-text">
                         All your books live inside folders — nothing is left
                         unfiled.
                       </p>
                       <button
                         type="button"
-                        className={styles.btnSecondary}
+                        className="book-library-btn-secondary"
                         onClick={() => setFolderFilter("all")}
                       >
                         View all books
                       </button>
                     </div>
                   ) : (
-                    <div className={styles.emptyState}>
-                      <span className={styles.emptyIcon} aria-hidden="true">
+                    <div className="book-library-empty-state">
+                      <span className="book-library-empty-icon" aria-hidden="true">
                         <FiFolder />
                       </span>
-                      <h2 className={styles.emptyTitle}>
+                      <h2 className="book-library-empty-title">
                         “{activeFolderLabel}” is empty
                       </h2>
-                      <p className={styles.emptyText}>
+                      <p className="book-library-empty-text">
                         Upload a book to add it to this folder, or pick another
                         folder from the list to keep browsing.
                       </p>
                       <button
                         type="button"
-                        className={styles.btnPrimary}
+                        className="book-library-btn-primary"
                         onClick={() => openUpload(activeFolder)}
                         aria-haspopup="dialog"
                         aria-expanded={uploadOpen}
@@ -923,8 +922,8 @@ export default function BookLibrary() {
                   )
                 ) : (
                   <div
-                    className={`${styles.grid}${
-                      view === "list" ? ` ${styles.gridList}` : ""
+                    className={`book-library-grid${
+                      view === "list" ? ` book-library-grid-list` : ""
                     }`}
                   >
                     {visibleFiles.map((file) => (
