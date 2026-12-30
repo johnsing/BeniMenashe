@@ -173,10 +173,20 @@ export function isPdfFile(file: {
   );
 }
 
-export function dataUrlToBlob(
-  dataUrl: string,
-  fallbackMime = "application/pdf",
-): Blob | null {
+export function isEpubFile(file: {
+  name: string;
+  ext?: string;
+  mime?: string;
+}): boolean {
+  const ext = file.ext ?? fileExtension(file.name);
+  return (
+    ext === "EPUB" ||
+    file.mime === "application/epub+zip" ||
+    file.name.toLowerCase().endsWith(".epub")
+  );
+}
+
+export function dataUrlToArrayBuffer(dataUrl: string): ArrayBuffer | null {
   const comma = dataUrl.indexOf(",");
   if (comma < 0) return null;
 
@@ -189,12 +199,22 @@ export function dataUrlToBlob(
     for (let index = 0; index < binary.length; index += 1) {
       bytes[index] = binary.charCodeAt(index);
     }
-
-    const mime = /^data:([^;,]+)/.exec(header)?.[1] || fallbackMime;
-    return new Blob([bytes], { type: mime });
+    return bytes.buffer;
   } catch {
     return null;
   }
+}
+
+export function dataUrlToBlob(
+  dataUrl: string,
+  fallbackMime = "application/pdf",
+): Blob | null {
+  const buffer = dataUrlToArrayBuffer(dataUrl);
+  if (!buffer) return null;
+
+  const header = dataUrl.slice(0, dataUrl.indexOf(","));
+  const mime = /^data:([^;,]+)/.exec(header)?.[1] || fallbackMime;
+  return new Blob([buffer], { type: mime });
 }
 
 export function readFileAsDataUrl(file: File): Promise<string> {

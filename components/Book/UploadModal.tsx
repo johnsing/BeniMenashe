@@ -470,7 +470,7 @@ export default function UploadModal({
                 </p>
                 <p className="book-upload-drop-reader-badge">
                   <FiBookOpen aria-hidden="true" />
-                  PDFs open in the built-in reader
+                  EPUBs open in the built-in reader
                 </p>
               </div>
 

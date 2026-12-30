@@ -8,6 +8,7 @@ import {
   FiCheckCircle,
   FiChevronDown,
   FiDownload,
+  FiExternalLink,
   FiFileText,
   FiFolder,
   FiFolderPlus,
@@ -21,7 +22,7 @@ import {
   FiUploadCloud,
   FiX,
 } from "react-icons/fi";
-import PdfReader from "./PdfReader";
+import EpubReader from "./EpubReader";
 import UploadModal from "./UploadModal";
 import {
   MAX_LOCAL_FILE_BYTES,
@@ -29,7 +30,9 @@ import {
   type BookFolder,
   type BookLibrary as BookLibraryData,
   createRecordId,
+  dataUrlToBlob,
   formatBytes,
+  isEpubFile,
   isPdfFile,
   isStorageQuotaError,
   readBookLibrary,
@@ -79,20 +82,43 @@ function storageErrorMessage(error: unknown): string {
   return "Could not update local storage in this browser.";
 }
 
+function openPdfExternally(file: BookFile): boolean {
+  const blob = dataUrlToBlob(file.dataUrl, "application/pdf");
+  if (!blob) return false;
+
+  const pdfBlob =
+    blob.type === "application/pdf"
+      ? blob
+      : new Blob([blob], { type: "application/pdf" });
+  const url = URL.createObjectURL(pdfBlob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  return true;
+}
+
 function BookCard({
   file,
   folderName,
   view,
   onRead,
+  onOpenPdf,
   onDelete,
 }: {
   file: BookFile;
   folderName: string;
   view: ViewMode;
   onRead: (file: BookFile) => void;
+  onOpenPdf: (file: BookFile) => void;
   onDelete: (file: BookFile) => void;
 }) {
   const label = file.title || file.name;
+  const readable = isEpubFile(file);
   const pdf = isPdfFile(file);
   const isImage = IMAGE_EXTENSIONS.has(file.ext.toUpperCase());
   const palette = PALETTE_CLASS[paletteFor(file)];
@@ -109,7 +135,7 @@ function BookCard({
       <span className="book-library-cover-shade" aria-hidden="true" />
       <span className="book-library-cover-top">
         <span className="book-library-cover-badge">{file.ext}</span>
-        {pdf && (
+        {readable && (
           <span className="book-library-cover-hint">
             <FiBookOpen aria-hidden="true" />
             Read
@@ -118,7 +144,7 @@ function BookCard({
       </span>
       {!isImage && (
         <span className="book-library-cover-center">
-          {pdf ? (
+          {readable ? (
             <FiBookOpen className="book-library-cover-glyph" aria-hidden="true" />
           ) : (
             <FiFileText className="book-library-cover-glyph" aria-hidden="true" />
@@ -133,12 +159,12 @@ function BookCard({
     <article
       className={`book-library-card${view === "list" ? ` book-library-card-list` : ""}`}
     >
-      {pdf ? (
+      {readable ? (
         <button
           type="button"
           onClick={() => onRead(file)}
           className="book-library-cover-link book-library-cover-button"
-          aria-label={`Open ${label} in the PDF reader`}
+          aria-label={`Read ${label} in the EPUB reader`}
         >
           {cover}
         </button>
@@ -179,14 +205,23 @@ function BookCard({
         )}
 
         <div className="book-library-card-actions">
-          {pdf ? (
+          {readable ? (
             <button
               type="button"
               onClick={() => onRead(file)}
               className="book-library-read-button"
             >
               <FiBookOpen aria-hidden="true" />
-              Read PDF
+              Read EPUB
+            </button>
+          ) : pdf ? (
+            <button
+              type="button"
+              onClick={() => onOpenPdf(file)}
+              className="book-library-read-button"
+            >
+              <FiExternalLink aria-hidden="true" />
+              Open PDF
             </button>
           ) : (
             <a
@@ -198,7 +233,7 @@ function BookCard({
               Download
             </a>
           )}
-          {pdf && (
+          {(readable || pdf) && (
             <a
               href={file.dataUrl}
               download={file.name}
@@ -250,8 +285,8 @@ export default function BookLibrary() {
   const folders = useMemo(() => library?.folders ?? [], [library]);
   const savedFiles = useMemo(() => library?.files ?? [], [library]);
 
-  const pdfCount = useMemo(
-    () => savedFiles.filter(isPdfFile).length,
+  const epubCount = useMemo(
+    () => savedFiles.filter(isEpubFile).length,
     [savedFiles],
   );
 
@@ -300,11 +335,11 @@ export default function BookLibrary() {
         ? "Unfiled"
         : (activeFolderRecord?.name ?? "All books");
 
-  const recentPdf = useMemo(() => {
-    const pdfs = savedFiles
-      .filter(isPdfFile)
+  const recentEpub = useMemo(() => {
+    const epubs = savedFiles
+      .filter(isEpubFile)
       .sort((a, b) => b.createdAt - a.createdAt);
-    return pdfs[0] ?? null;
+    return epubs[0] ?? null;
   }, [savedFiles]);
 
   const visibleFiles = useMemo(() => {
@@ -354,6 +389,15 @@ export default function BookLibrary() {
     (next: BookLibraryData) => setLibrary(next),
     [],
   );
+  const handleOpenPdf = useCallback((file: BookFile) => {
+    if (!openPdfExternally(file)) {
+      setLibraryError(
+        "This PDF could not be opened in a new tab. Download it instead.",
+      );
+      return;
+    }
+    setLibraryError(null);
+  }, []);
 
   const openUpload = useCallback(
     (folderId?: string | null) => {
@@ -505,9 +549,9 @@ export default function BookLibrary() {
             <p className="book-library-kicker">Personal Collection</p>
             <h1 className="book-library-title">Book Library</h1>
             <p className="book-library-subtitle">
-              Keep your PDFs, sefarim and study notes together in one calm place.
-              Open any PDF in the built-in reader — files stay in this browser
-              and never leave your device.
+              Keep your EPUBs, PDFs, sefarim and study notes together in one calm
+              place. Open EPUB books in the built-in reader — files stay in this
+              browser and never leave your device.
             </p>
             <div className="book-library-hero-actions">
               <button
@@ -520,11 +564,11 @@ export default function BookLibrary() {
                 <FiUploadCloud aria-hidden="true" />
                 Upload Book
               </button>
-              {recentPdf && (
+              {recentEpub && (
                 <button
                   type="button"
                   className="book-library-btn-secondary"
-                  onClick={() => setReaderFile(recentPdf)}
+                  onClick={() => setReaderFile(recentEpub)}
                 >
                   <FiBookOpen aria-hidden="true" />
                   Continue reading
@@ -539,8 +583,8 @@ export default function BookLibrary() {
               <dd>{library ? savedFiles.length : "—"}</dd>
             </div>
             <div className="book-library-stat-tile">
-              <dt>PDFs</dt>
-              <dd>{library ? pdfCount : "—"}</dd>
+              <dt>EPUBs</dt>
+              <dd>{library ? epubCount : "—"}</dd>
             </div>
             <div className="book-library-stat-tile">
               <dt>Folders</dt>
@@ -824,9 +868,9 @@ export default function BookLibrary() {
                 <p className="book-library-empty-kicker">Start your collection</p>
                 <h2 className="book-library-empty-title">No books saved yet</h2>
                 <p className="book-library-empty-text">
-                  Upload a PDF to read it in the built-in reader, or add books
-                  and notes for later. Everything is stored privately in this
-                  browser.
+                  Upload an EPUB to read it in the built-in reader, or add PDFs,
+                  books and notes for later. Everything is stored privately in
+                  this browser.
                 </p>
                 <button
                   type="button"
@@ -933,6 +977,7 @@ export default function BookLibrary() {
                         folderName={folderNameFor(file)}
                         view={view}
                         onRead={setReaderFile}
+                        onOpenPdf={handleOpenPdf}
                         onDelete={handleDeleteFile}
                       />
                     ))}
@@ -945,7 +990,7 @@ export default function BookLibrary() {
       )}
 
       {readerFile && (
-        <PdfReader
+        <EpubReader
           key={readerFile.id}
           file={readerFile}
           onClose={closeReader}

@@ -1672,9 +1672,9 @@
   }
 }
 
-/* ==================== PdfReader ==================== */
+/* ==================== EpubReader ==================== */
 
-/* ---------- PDF reader modal ---------- */
+/* ---------- EPUB reader modal ---------- */
 
 .book-reader-overlay {
   position: fixed;
@@ -1735,7 +1735,7 @@
   min-width: 0;
 }
 
-.book-reader-pdf-badge {
+.book-reader-format-badge {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -1860,36 +1860,30 @@
   position: relative;
   flex: 1;
   min-height: 0;
-  background: #f1f5f9;
+  overflow: hidden;
+  background: var(--surface);
 }
 
-.book-reader-frame {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: transparent;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.book-reader-frame-loaded {
-  opacity: 1;
-}
-
-.book-reader-loading {
+.book-reader-status {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
+  padding: 1.5rem;
   background: var(--surface);
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
+  text-align: center;
+}
+
+.book-reader-status-error {
+  gap: 0.55rem;
+  color: var(--fg);
 }
 
 .book-reader-spinner {
@@ -2039,12 +2033,6 @@
   .book-reader-dialog {
     height: calc(100vh - 3rem);
     height: calc(100dvh - 3rem);
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .book-reader-viewer {
-    background: #0b0f17;
   }
 }
 
