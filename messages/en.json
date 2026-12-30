@@ -395,60 +395,21 @@
         }
       },
       "sky": {
-        "kicker": "Sun & Moon",
-        "title": "Sun & Moon Tracker",
-        "subtitle": "Sky positions for {location} on {date}",
-        "live": "Live",
-        "selectedDay": "Selected day",
         "now": "Now · {time}",
         "midday": "Midday · {time}",
-        "chartLabel": "Sun and moon altitude across {date}",
+        "chartLabel": "Sun altitude across {date}",
         "horizon": "Horizon",
-        "duration": "{hours} hr {minutes} min",
-        "aboveHorizon": "Above horizon",
-        "belowHorizon": "Below horizon",
-        "alwaysUp": "Always up",
-        "alwaysDown": "Always down",
-        "unavailableTitle": "Sky data unavailable",
-        "unavailableBody": "Location coordinates weren’t available for this calendar location.",
         "sun": {
-          "title": "Sun",
-          "subtitle": "Position and daylight"
-        },
-        "moon": {
-          "title": "Moon"
-        },
-        "phaseMeta": "{phase} · {percent} illuminated",
-        "fields": {
-          "sunrise": "Sunrise",
-          "sunset": "Sunset",
-          "dayLength": "Day length",
-          "solarNoon": "Solar noon",
-          "altitude": "Altitude",
-          "azimuth": "Azimuth",
-          "moonrise": "Moonrise",
-          "moonset": "Moonset",
-          "nextFullMoon": "Next full moon",
-          "nextNewMoon": "Next new moon"
-        },
-        "phases": {
-          "newMoon": "New moon",
-          "waxingCrescent": "Waxing crescent",
-          "firstQuarter": "First quarter",
-          "waxingGibbous": "Waxing gibbous",
-          "fullMoon": "Full moon",
-          "waningGibbous": "Waning gibbous",
-          "lastQuarter": "Last quarter",
-          "waningCrescent": "Waning crescent"
+          "title": "Sun"
         }
       }
     },
     "zmanim": {
-      "metaTitle": "Zmanim & Sun/Moon Tracker",
-      "metaDescription": "Halachic times, sunrise and sunset, and live sun and moon positions for your city from Hebcal.",
+      "metaTitle": "Zmanim & Sun Tracker",
+      "metaDescription": "Halachic times, sunrise and sunset, and the sun’s live position in the sky for your city from Hebcal.",
       "kicker": "Halachic Times · Hebcal",
       "title": "Zmanim & Sky",
-      "subtitle": "Halachic times, sun and moon positions for {location}.",
+      "subtitle": "Halachic times and the sun’s position for {location}.",
       "location": "São Paulo, Brazil",
       "dayNav": {
         "label": "Choose a day",

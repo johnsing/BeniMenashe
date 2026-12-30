@@ -1,12 +1,10 @@
-// app/[locale]/zmanim/page.tsx — halachic times and sun/moon tracker from Hebcal
+// app/[locale]/zmanim/page.tsx — halachic times and sun tracker from Hebcal
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import CalendarLocationPicker from "@/components/Calendar/CalendarLocationPicker";
-import CalendarSky, {
-  CalendarSkyChart,
-} from "@/components/Calendar/CalendarSky";
 import CalendarZmanim from "@/components/Calendar/CalendarZmanim";
+import SunHorizon from "@/components/Calendar/SunHorizon";
 import ZmanimDayNav from "@/components/Calendar/ZmanimDayNav";
 import {
   CALENDAR_LOCATION_COOKIE,
@@ -76,8 +74,8 @@ export default async function ZmanimPage({
               label={locationLabel}
             />
           </div>
-          <CalendarSkyChart
-            key={`sky-chart-${location.id}`}
+          <SunHorizon
+            key={`sun-horizon-${location.id}`}
             date={selectedDate}
             today={today}
             timeZone={timeZone}
@@ -98,16 +96,6 @@ export default async function ZmanimPage({
           initial={initialZmanim}
           locationId={location.id}
           locationName={locationLabel}
-        />
-
-        <CalendarSky
-          key={`sky-${location.id}`}
-          date={selectedDate}
-          today={today}
-          locationName={locationLabel}
-          timeZone={timeZone}
-          latitude={latitude}
-          longitude={longitude}
         />
       </main>
     </div>

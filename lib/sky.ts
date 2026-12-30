@@ -1,15 +1,12 @@
-// lib/sky.ts — local sun & moon calculations for the sun & moon tracker
+// lib/sky.ts — local sun calculations for the sun horizon tracker
 // Uses Astronomy Engine (MIT) to avoid third-party API calls.
 
 import {
   Body,
   Equator,
   Horizon,
-  Illumination,
-  MoonPhase,
   Observer,
   SearchHourAngle,
-  SearchMoonPhase,
   SearchRiseSet,
 } from "astronomy-engine";
 
@@ -19,16 +16,6 @@ export const SKY_CURVE_SAMPLES = 49;
 /** Altitude range mapped by the sky chart, in degrees. */
 export const SKY_ALTITUDE_MIN = -90;
 export const SKY_ALTITUDE_MAX = 90;
-
-export type MoonPhaseKey =
-  | "newMoon"
-  | "waxingCrescent"
-  | "firstQuarter"
-  | "waxingGibbous"
-  | "fullMoon"
-  | "waningGibbous"
-  | "lastQuarter"
-  | "waningCrescent";
 
 export interface SkyDayData {
   date: string;
@@ -47,13 +34,6 @@ export interface SkyDayData {
     alwaysDown: boolean;
     curve: number[];
   };
-  moon: {
-    riseMs: number | null;
-    setMs: number | null;
-    alwaysUp: boolean;
-    alwaysDown: boolean;
-    curve: number[];
-  };
 }
 
 export interface SkyInstant {
@@ -63,16 +43,6 @@ export interface SkyInstant {
     azimuth: number;
     isUp: boolean;
   };
-  moon: {
-    altitude: number;
-    azimuth: number;
-    isUp: boolean;
-    elongation: number;
-    illumination: number;
-    phaseKey: MoonPhaseKey;
-  };
-  nextNewMoonMs: number | null;
-  nextFullMoonMs: number | null;
 }
 
 interface DateParts {
@@ -267,20 +237,7 @@ function sampleAltitudeCurve(
   });
 }
 
-export function moonPhaseKeyFor(elongation: number): MoonPhaseKey {
-  const angle = ((elongation % 360) + 360) % 360;
-
-  if (angle < 22.5 || angle >= 337.5) return "newMoon";
-  if (angle < 67.5) return "waxingCrescent";
-  if (angle < 112.5) return "firstQuarter";
-  if (angle < 157.5) return "waxingGibbous";
-  if (angle < 202.5) return "fullMoon";
-  if (angle < 247.5) return "waningGibbous";
-  if (angle < 292.5) return "lastQuarter";
-  return "waningCrescent";
-}
-
-/** Compute the selected local day's solar/lunar events and altitude curves. */
+/** Compute the selected local day's solar events and altitude curve. */
 export function computeSkyDay(
   dateKey: string,
   latitude: number,
@@ -326,13 +283,6 @@ export function computeSkyDay(
       dayLengthMinutes = sunMiddayAltitude > 0 ? 1440 : 0;
     }
 
-    const moonRiseMs = findRiseSet(Body.Moon, observer, 1, startMs, endMs);
-    const moonSetMs = findRiseSet(Body.Moon, observer, -1, startMs, endMs);
-    const moonGone = moonRiseMs === null && moonSetMs === null;
-    const moonMiddayAltitude = moonGone
-      ? horizontalPosition(Body.Moon, middayMs, observer).altitude
-      : 0;
-
     return {
       date: dateKey,
       latitude,
@@ -350,54 +300,19 @@ export function computeSkyDay(
         alwaysDown: sunPolar && sunMiddayAltitude <= 0,
         curve: sampleAltitudeCurve(Body.Sun, observer, startMs, endMs),
       },
-      moon: {
-        riseMs: moonRiseMs,
-        setMs: moonSetMs,
-        alwaysUp: moonGone && moonMiddayAltitude > 0,
-        alwaysDown: moonGone && moonMiddayAltitude <= 0,
-        curve: sampleAltitudeCurve(Body.Moon, observer, startMs, endMs),
-      },
     };
   } catch {
     return null;
   }
 }
 
-/**
- * Compute positions and lunar phase at an instant for an already-computed day.
- * Next-phase searches begin at `phaseFromMs` (defaults to `atMs`).
- */
-export function computeSkyInstant(
-  day: SkyDayData,
-  atMs: number,
-  phaseFromMs = atMs,
-): SkyInstant {
+/** Compute the sun's position at an instant for an already-computed day. */
+export function computeSkyInstant(day: SkyDayData, atMs: number): SkyInstant {
   const observer = new Observer(day.latitude, day.longitude, 0);
-  const at = new Date(atMs);
-
   const sun = horizontalPosition(Body.Sun, atMs, observer);
-  const moon = horizontalPosition(Body.Moon, atMs, observer);
-
-  const elongation = ((MoonPhase(at) % 360) + 360) % 360;
-  const illumination = Math.min(
-    1,
-    Math.max(0, Illumination(Body.Moon, at).phase_fraction),
-  );
-
-  const nextNew = SearchMoonPhase(0, new Date(phaseFromMs), 40);
-  const nextFull = SearchMoonPhase(180, new Date(phaseFromMs), 40);
 
   return {
     atMs,
     sun: { ...sun, isUp: sun.altitude > 0 },
-    moon: {
-      ...moon,
-      isUp: moon.altitude > 0,
-      elongation,
-      illumination,
-      phaseKey: moonPhaseKeyFor(elongation),
-    },
-    nextNewMoonMs: nextNew ? nextNew.date.getTime() : null,
-    nextFullMoonMs: nextFull ? nextFull.date.getTime() : null,
   };
 }
