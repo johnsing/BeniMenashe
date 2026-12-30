@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import CalendarLocationPicker from "@/components/Calendar/CalendarLocationPicker";
-import CalendarSky from "@/components/Calendar/CalendarSky";
+import CalendarSky, {
+  CalendarSkyChart,
+} from "@/components/Calendar/CalendarSky";
 import CalendarZmanim from "@/components/Calendar/CalendarZmanim";
 import ZmanimDayNav from "@/components/Calendar/ZmanimDayNav";
 import {
@@ -64,7 +66,7 @@ export default async function ZmanimPage({
   return (
     <div className="page-shell">
       <main className="cal-page zmanim-page">
-        <section className="cal-hero">
+        <section className="cal-hero zmanim-hero">
           <div className="cal-hero-copy">
             <p className="cal-kicker">{t("kicker")}</p>
             <h1>{t("title")}</h1>
@@ -74,6 +76,14 @@ export default async function ZmanimPage({
               label={locationLabel}
             />
           </div>
+          <CalendarSkyChart
+            key={`sky-chart-${location.id}`}
+            date={selectedDate}
+            today={today}
+            timeZone={timeZone}
+            latitude={latitude}
+            longitude={longitude}
+          />
           <span className="cal-hero-mark" aria-hidden="true">
             זְמַנִּים
           </span>

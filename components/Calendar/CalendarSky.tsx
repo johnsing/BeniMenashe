@@ -195,19 +195,16 @@ function MoonDisc({
   );
 }
 
-export default function CalendarSky({
+function useSkyModel({
   date,
   today,
-  locationName,
   timeZone,
   latitude,
   longitude,
-}: CalendarSkyProps) {
-  const t = useTranslations("Social.calendar.sky");
+}: Omit<CalendarSkyProps, "locationName">) {
   const locale = useLocale();
   const rawId = useId();
   const uid = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
-  const headingId = `${uid}-title`;
   const isToday = date === today;
 
   const [now, setNow] = useState<number | null>(null);
@@ -279,9 +276,211 @@ export default function CalendarSky({
     };
   }, [dayData, instant]);
 
-  const dateLabel = formatLongDate(date, locale);
+  return {
+    dateLabel: formatLongDate(date, locale),
+    dayData,
+    geometry,
+    instant,
+    isToday,
+    liveNow,
+    locale,
+    uid,
+  };
+}
 
-  if (!dayData || !instant || !geometry) {
+type CalendarSkyChartProps = Omit<CalendarSkyProps, "locationName">;
+
+export function CalendarSkyChart({
+  date,
+  today,
+  timeZone,
+  latitude,
+  longitude,
+}: CalendarSkyChartProps) {
+  const t = useTranslations("Social.calendar.sky");
+  const {
+    dateLabel,
+    dayData,
+    geometry,
+    instant,
+    isToday,
+    liveNow,
+    locale,
+    uid,
+  } = useSkyModel({ date, today, timeZone, latitude, longitude });
+
+  if (!dayData || !instant || !geometry) return null;
+
+  const referenceTime = formatClockTime(instant.atMs, locale, timeZone);
+  const referenceLabel =
+    liveNow !== null
+      ? t("now", { time: referenceTime })
+      : t("midday", { time: referenceTime });
+
+  const axisTicks = [0, 0.25, 0.5, 0.75, 1].map((fraction, index) => {
+    if (index === 4) return "24:00";
+    const ms = dayData.startMs + (dayData.endMs - dayData.startMs) * fraction;
+    return formatTickTime(ms, timeZone);
+  });
+
+  const sunFillId = `${uid}-sun-fill`;
+  const moonFillId = `${uid}-moon-fill`;
+  const dayFillId = `${uid}-day-fill`;
+  const aboveClipId = `${uid}-above`;
+
+  return (
+    <div className="cal-sky-stage cal-hero-sky">
+      <div className="cal-sky-stage-top">
+        <div className="cal-sky-legend">
+          <span>
+            <i className="cal-sky-swatch is-sun" aria-hidden="true" />
+            {t("sun.title")}
+          </span>
+          <span>
+            <i className="cal-sky-swatch is-moon" aria-hidden="true" />
+            {t("moon.title")}
+          </span>
+        </div>
+        <span className={`cal-sky-ref${isToday ? " is-live" : ""}`}>
+          {referenceLabel}
+        </span>
+      </div>
+
+      <div className="cal-sky-plot" dir="ltr">
+        <svg
+          className="cal-sky-chart"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          role="img"
+          aria-label={t("chartLabel", { date: dateLabel })}
+        >
+          <defs>
+            <linearGradient id={sunFillId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#f5c518" stopOpacity="0.34" />
+              <stop offset="100%" stopColor="#f5c518" stopOpacity="0.02" />
+            </linearGradient>
+            <linearGradient id={moonFillId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#bfdbfe" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#bfdbfe" stopOpacity="0.01" />
+            </linearGradient>
+            <linearGradient id={dayFillId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#f6c453" stopOpacity="0.15" />
+              <stop offset="100%" stopColor="#f6c453" stopOpacity="0.02" />
+            </linearGradient>
+            <clipPath id={aboveClipId}>
+              <rect x="0" y="0" width="100" height={CHART_HORIZON_Y} />
+            </clipPath>
+          </defs>
+
+          {geometry.sunBand && (
+            <rect
+              x={geometry.sunBand.x}
+              y="0"
+              width={geometry.sunBand.width}
+              height={CHART_HORIZON_Y}
+              fill={`url(#${dayFillId})`}
+            />
+          )}
+
+          <rect
+            x="0"
+            y={CHART_HORIZON_Y}
+            width="100"
+            height={100 - CHART_HORIZON_Y}
+            fill="rgba(2, 6, 23, 0.3)"
+          />
+
+          <g clipPath={`url(#${aboveClipId})`}>
+            <path d={geometry.moonArea} fill={`url(#${moonFillId})`} />
+            <path d={geometry.sunArea} fill={`url(#${sunFillId})`} />
+          </g>
+
+          <line
+            x1="0"
+            x2="100"
+            y1={CHART_HORIZON_Y}
+            y2={CHART_HORIZON_Y}
+            className="cal-sky-horizon-line"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d={geometry.moonPath}
+            className="cal-sky-moon-line"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d={geometry.sunPath}
+            className="cal-sky-sun-line"
+            vectorEffect="non-scaling-stroke"
+          />
+          <line
+            x1={geometry.refX}
+            x2={geometry.refX}
+            y1="0"
+            y2="100"
+            className="cal-sky-now-line"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+
+        <span
+          className="cal-sky-horizon-label"
+          style={{ top: percent(CHART_HORIZON_Y) }}
+          dir="auto"
+        >
+          {t("horizon")}
+        </span>
+
+        <span
+          className={`cal-sky-marker is-sun${
+            instant.sun.isUp ? "" : " is-below"
+          }`}
+          style={{
+            left: percent(geometry.refX),
+            top: percent(geometry.sunY),
+          }}
+          aria-hidden="true"
+        />
+        <span
+          className={`cal-sky-marker is-moon${
+            instant.moon.isUp ? "" : " is-below"
+          }`}
+          style={{
+            left: percent(geometry.refX),
+            top: percent(geometry.moonY),
+          }}
+          aria-hidden="true"
+        />
+      </div>
+
+      <div className="cal-sky-axis" dir="ltr" aria-hidden="true">
+        {axisTicks.map((label, index) => (
+          <span key={index}>{label}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function CalendarSky({
+  date,
+  today,
+  locationName,
+  timeZone,
+  latitude,
+  longitude,
+}: CalendarSkyProps) {
+  const t = useTranslations("Social.calendar.sky");
+  const { dateLabel, dayData, instant, isToday, locale, uid } = useSkyModel({
+    date,
+    today,
+    timeZone,
+    latitude,
+    longitude,
+  });
+  const headingId = `${uid}-title`;
+
+  if (!dayData || !instant) {
     return (
       <section className="cal-sky" aria-labelledby={headingId}>
         <header className="cal-sky-head">
@@ -321,18 +520,6 @@ export default function CalendarSky({
     return "—";
   };
 
-  const referenceTime = formatClockTime(instant.atMs, locale, timeZone);
-  const referenceLabel =
-    liveNow !== null
-      ? t("now", { time: referenceTime })
-      : t("midday", { time: referenceTime });
-
-  const axisTicks = [0, 0.25, 0.5, 0.75, 1].map((fraction, index) => {
-    if (index === 4) return "24:00";
-    const ms = dayData.startMs + (dayData.endMs - dayData.startMs) * fraction;
-    return formatTickTime(ms, timeZone);
-  });
-
   const phaseName = t(`phases.${instant.moon.phaseKey}`);
   const illumination = new Intl.NumberFormat(intlLocale(locale), {
     style: "percent",
@@ -355,11 +542,6 @@ export default function CalendarSky({
     ? t("aboveHorizon")
     : t("belowHorizon");
 
-  const sunFillId = `${uid}-sun-fill`;
-  const moonFillId = `${uid}-moon-fill`;
-  const dayFillId = `${uid}-day-fill`;
-  const aboveClipId = `${uid}-above`;
-
   return (
     <section className="cal-sky" aria-labelledby={headingId}>
       <header className="cal-sky-head">
@@ -375,137 +557,6 @@ export default function CalendarSky({
           {isToday ? t("live") : t("selectedDay")}
         </span>
       </header>
-
-      <div className="cal-sky-stage">
-        <div className="cal-sky-stage-top">
-          <div className="cal-sky-legend">
-            <span>
-              <i className="cal-sky-swatch is-sun" aria-hidden="true" />
-              {t("sun.title")}
-            </span>
-            <span>
-              <i className="cal-sky-swatch is-moon" aria-hidden="true" />
-              {t("moon.title")}
-            </span>
-          </div>
-          <span className={`cal-sky-ref${isToday ? " is-live" : ""}`}>
-            {referenceLabel}
-          </span>
-        </div>
-
-        <div className="cal-sky-plot" dir="ltr">
-          <svg
-            className="cal-sky-chart"
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            role="img"
-            aria-label={t("chartLabel", { date: dateLabel })}
-          >
-            <defs>
-              <linearGradient id={sunFillId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#f5c518" stopOpacity="0.34" />
-                <stop offset="100%" stopColor="#f5c518" stopOpacity="0.02" />
-              </linearGradient>
-              <linearGradient id={moonFillId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#bfdbfe" stopOpacity="0.2" />
-                <stop offset="100%" stopColor="#bfdbfe" stopOpacity="0.01" />
-              </linearGradient>
-              <linearGradient id={dayFillId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#f6c453" stopOpacity="0.15" />
-                <stop offset="100%" stopColor="#f6c453" stopOpacity="0.02" />
-              </linearGradient>
-              <clipPath id={aboveClipId}>
-                <rect x="0" y="0" width="100" height={CHART_HORIZON_Y} />
-              </clipPath>
-            </defs>
-
-            {geometry.sunBand && (
-              <rect
-                x={geometry.sunBand.x}
-                y="0"
-                width={geometry.sunBand.width}
-                height={CHART_HORIZON_Y}
-                fill={`url(#${dayFillId})`}
-              />
-            )}
-
-            <rect
-              x="0"
-              y={CHART_HORIZON_Y}
-              width="100"
-              height={100 - CHART_HORIZON_Y}
-              fill="rgba(2, 6, 23, 0.3)"
-            />
-
-            <g clipPath={`url(#${aboveClipId})`}>
-              <path d={geometry.moonArea} fill={`url(#${moonFillId})`} />
-              <path d={geometry.sunArea} fill={`url(#${sunFillId})`} />
-            </g>
-
-            <line
-              x1="0"
-              x2="100"
-              y1={CHART_HORIZON_Y}
-              y2={CHART_HORIZON_Y}
-              className="cal-sky-horizon-line"
-              vectorEffect="non-scaling-stroke"
-            />
-            <path
-              d={geometry.moonPath}
-              className="cal-sky-moon-line"
-              vectorEffect="non-scaling-stroke"
-            />
-            <path
-              d={geometry.sunPath}
-              className="cal-sky-sun-line"
-              vectorEffect="non-scaling-stroke"
-            />
-            <line
-              x1={geometry.refX}
-              x2={geometry.refX}
-              y1="0"
-              y2="100"
-              className="cal-sky-now-line"
-              vectorEffect="non-scaling-stroke"
-            />
-          </svg>
-
-          <span
-            className="cal-sky-horizon-label"
-            style={{ top: percent(CHART_HORIZON_Y) }}
-            dir="auto"
-          >
-            {t("horizon")}
-          </span>
-
-          <span
-            className={`cal-sky-marker is-sun${
-              instant.sun.isUp ? "" : " is-below"
-            }`}
-            style={{
-              left: percent(geometry.refX),
-              top: percent(geometry.sunY),
-            }}
-            aria-hidden="true"
-          />
-          <span
-            className={`cal-sky-marker is-moon${
-              instant.moon.isUp ? "" : " is-below"
-            }`}
-            style={{
-              left: percent(geometry.refX),
-              top: percent(geometry.moonY),
-            }}
-            aria-hidden="true"
-          />
-        </div>
-
-        <div className="cal-sky-axis" dir="ltr" aria-hidden="true">
-          {axisTicks.map((label, index) => (
-            <span key={index}>{label}</span>
-          ))}
-        </div>
-      </div>
 
       <div className="cal-sky-panels">
         <section className="cal-sky-panel" aria-labelledby={`${uid}-sun`}>
