@@ -1,8 +1,8 @@
 "use client";
 
 import {
+  FiBook,
   FiBookOpen,
-  FiCalendar,
   FiClock,
   FiHome,
   FiMessageSquare,
@@ -30,6 +30,12 @@ export default function MobileNav() {
       active:
         pathname.startsWith("/library") &&
         !pathname.startsWith("/library/parashat"),
+    },
+    {
+      href: "/book",
+      label: t("bookShort"),
+      Icon: FiBook,
+      active: pathname.startsWith("/book"),
     },
     {
       href: "/calendar",
